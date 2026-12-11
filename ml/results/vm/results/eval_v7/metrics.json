@@ -1,0 +1,129 @@
+{
+  "model_versions": {
+    "pipeline": "0.1.0",
+    "extractor": "rules+gazetteer-v1",
+    "ocr": "none",
+    "reuse": "phash256-v1",
+    "matcher": "xgb-v1",
+    "risk": "noisy-or-v0",
+    "ner": "banglabert-ner-v1",
+    "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+  },
+  "n_campaigns": 1000,
+  "seed": 7,
+  "fault_counts": {
+    "hospital_mismatch": 66,
+    "amount_inflated": 68,
+    "duplicate_appeal": 59,
+    "doc_reuse": 60,
+    "name_mismatch": 61,
+    "diagnosis_mismatch": 47,
+    "payment_shared": 56
+  },
+  "clean_campaigns": 583,
+  "risk_level_counts": {
+    "low_concern": 575,
+    "high_concern": 363,
+    "review_required": 62
+  },
+  "triage": {
+    "precision": 0.962,
+    "recall": 0.981,
+    "f1": 0.971,
+    "tp": 409,
+    "fp": 16,
+    "fn": 8,
+    "tn": 567,
+    "false_positive_rate": 0.027
+  },
+  "per_fault": {
+    "hospital_mismatch": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 66,
+      "fp": 0,
+      "fn": 0
+    },
+    "amount_inflated": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 68,
+      "fp": 0,
+      "fn": 0
+    },
+    "name_mismatch": {
+      "precision": 0.923,
+      "recall": 0.984,
+      "f1": 0.952,
+      "tp": 60,
+      "fp": 5,
+      "fn": 1
+    },
+    "diagnosis_mismatch": {
+      "precision": 0.889,
+      "recall": 0.851,
+      "f1": 0.87,
+      "tp": 40,
+      "fp": 5,
+      "fn": 7
+    },
+    "doc_reuse": {
+      "precision": 0.938,
+      "recall": 1.0,
+      "f1": 0.968,
+      "tp": 60,
+      "fp": 4,
+      "fn": 0
+    },
+    "payment_shared": {
+      "precision": 0.933,
+      "recall": 1.0,
+      "f1": 0.966,
+      "tp": 56,
+      "fp": 4,
+      "fn": 0
+    },
+    "duplicate_appeal": {
+      "precision": 0.908,
+      "recall": 1.0,
+      "f1": 0.952,
+      "tp": 59,
+      "fp": 6,
+      "fn": 0
+    }
+  },
+  "repeat_campaigns": {
+    "n": 61,
+    "linked_correctly": 61,
+    "wrongly_flagged": 8
+  },
+  "extraction": {
+    "bn": {
+      "hospital": 1.0,
+      "amount": 1.0,
+      "illness": 0.995,
+      "name": 1.0,
+      "phone": 1.0,
+      "n": 405
+    },
+    "banglish": {
+      "hospital": 1.0,
+      "amount": 1.0,
+      "illness": 0.99,
+      "name": 1.0,
+      "phone": 1.0,
+      "n": 210
+    },
+    "en": {
+      "hospital": 1.0,
+      "amount": 1.0,
+      "illness": 0.997,
+      "name": 1.0,
+      "phone": 1.0,
+      "n": 326
+    }
+  },
+  "throughput_campaigns_per_sec": 28.1
+}

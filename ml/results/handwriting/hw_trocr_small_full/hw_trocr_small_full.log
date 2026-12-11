@@ -1,0 +1,53 @@
+[data] train 4463 test 1115 device cuda
+[data] lexicon 1440; test words seen in train 0.613
+Loading weights:   0%|          | 0/360 [00:00<?, ?it/s]Loading weights: 100%|██████████| 360/360 [00:00<00:00, 52408.78it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: /home/suza/AASTHA/checkpoints/hf/trocr-small-handwritten
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.weight | MISSING | 
+encoder.pooler.dense.bias   | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[model] /home/suza/AASTHA/checkpoints/hf/trocr-small-handwritten params 62M start/pad/eos 2/1/2
+[zero-shot] {'exact': 0.17309417040358743, 'cer': 0.5122184300341297, 'lexicon_snapped_exact': 0.2609865470852018, 'n': 1115}
+/home/suza/AASTHA/kaggle_kernels/hw-trocr-rxhand/run.py:150: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[ep 0] loss 3.568 val {'exact': 0.45067264573991034, 'cer': 0.21104862719153158, 'lexicon_snapped_exact': 0.7107623318385651, 'n': 446}  2.1m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.67it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.67it/s]
+[ep 1] loss 1.006 val {'exact': 0.5717488789237668, 'cer': 0.15911346344690705, 'lexicon_snapped_exact': 0.7645739910313901, 'n': 446}  3.7m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.02it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.02it/s]
+[ep 2] loss 0.699 val {'exact': 0.5986547085201793, 'cer': 0.13959642739000994, 'lexicon_snapped_exact': 0.7825112107623319, 'n': 446}  5.3m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.02it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.02it/s]
+[ep 3] loss 0.535 val {'exact': 0.6434977578475336, 'cer': 0.12834932186569634, 'lexicon_snapped_exact': 0.7982062780269058, 'n': 446}  6.9m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.93it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.93it/s]
+[ep 4] loss 0.434 val {'exact': 0.6591928251121076, 'cer': 0.10916308303010255, 'lexicon_snapped_exact': 0.8116591928251121, 'n': 446}  8.5m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.03it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.03it/s]
+[ep 5] loss 0.349 val {'exact': 0.7174887892376681, 'cer': 0.0959311941779689, 'lexicon_snapped_exact': 0.8295964125560538, 'n': 446}  10.2m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.92it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.92it/s]
+[ep 6] loss 0.296 val {'exact': 0.6995515695067265, 'cer': 0.10618590803837248, 'lexicon_snapped_exact': 0.8116591928251121, 'n': 446}  11.8m
+[ep 7] loss 0.238 val {'exact': 0.7443946188340808, 'cer': 0.09096923585841879, 'lexicon_snapped_exact': 0.8408071748878924, 'n': 446}  13.4m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]
+[ep 8] loss 0.201 val {'exact': 0.7376681614349776, 'cer': 0.0942772080714522, 'lexicon_snapped_exact': 0.8452914798206278, 'n': 446}  15.0m
+[ep 9] loss 0.165 val {'exact': 0.7242152466367713, 'cer': 0.08766126364538537, 'lexicon_snapped_exact': 0.8385650224215246, 'n': 446}  16.6m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]
+[ep 10] loss 0.142 val {'exact': 0.7309417040358744, 'cer': 0.08369169698974528, 'lexicon_snapped_exact': 0.8340807174887892, 'n': 446}  18.2m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.88it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.88it/s]
+[ep 11] loss 0.112 val {'exact': 0.7511210762331838, 'cer': 0.0869996692027787, 'lexicon_snapped_exact': 0.8408071748878924, 'n': 446}  19.8m
+[ep 12] loss 0.090 val {'exact': 0.7354260089686099, 'cer': 0.08501488587495865, 'lexicon_snapped_exact': 0.8408071748878924, 'n': 446}  21.5m
+[ep 13] loss 0.079 val {'exact': 0.7466367713004485, 'cer': 0.08104531921931855, 'lexicon_snapped_exact': 0.8475336322869955, 'n': 446}  23.1m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.06it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.06it/s]
+[ep 14] loss 0.060 val {'exact': 0.757847533632287, 'cer': 0.08402249421104863, 'lexicon_snapped_exact': 0.8542600896860987, 'n': 446}  24.7m
+[ep 15] loss 0.045 val {'exact': 0.7556053811659192, 'cer': 0.07641415812107179, 'lexicon_snapped_exact': 0.8565022421524664, 'n': 446}  26.3m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.95it/s]
+[ep 16] loss 0.038 val {'exact': 0.7600896860986547, 'cer': 0.07343698312934172, 'lexicon_snapped_exact': 0.8632286995515696, 'n': 446}  27.9m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.76it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.76it/s]
+[ep 17] loss 0.032 val {'exact': 0.7668161434977578, 'cer': 0.0701290109163083, 'lexicon_snapped_exact': 0.8565022421524664, 'n': 446}  29.5m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]
+[ep 18] loss 0.023 val {'exact': 0.773542600896861, 'cer': 0.06946741647370162, 'lexicon_snapped_exact': 0.8587443946188341, 'n': 446}  31.2m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]
+[ep 19] loss 0.019 val {'exact': 0.7757847533632287, 'cer': 0.06880582203109493, 'lexicon_snapped_exact': 0.8542600896860987, 'n': 446}  32.8m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.50it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.50it/s]
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 4649.09it/s]
+[test] {'exact': 0.536322869955157, 'cer': 0.23713310580204777, 'lexicon_snapped_exact': 0.45201793721973094, 'n': 1115}
+[done] 33.2 min

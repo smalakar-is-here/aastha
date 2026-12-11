@@ -1,0 +1,191 @@
+{
+  "train": {
+    "campaigns": 3000,
+    "pairs": 566315,
+    "avg_candidates": 186.8
+  },
+  "test": {
+    "campaigns": 1000,
+    "pairs": 65044,
+    "avg_candidates": 63.0
+  },
+  "classes": [
+    "none",
+    "same_case_consistent",
+    "document_reuse",
+    "payment_shared",
+    "payment_redirect"
+  ],
+  "best_iteration": 78,
+  "train_label_counts": {
+    "none": 565435,
+    "payment_redirect": 239,
+    "document_reuse": 207,
+    "same_case_consistent": 207,
+    "payment_shared": 227
+  },
+  "test_label_counts": {
+    "none": 64759,
+    "same_case_consistent": 63,
+    "payment_redirect": 66,
+    "payment_shared": 71,
+    "document_reuse": 85
+  },
+  "matcher": {
+    "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 64759.0
+    },
+    "same_case_consistent": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 63.0
+    },
+    "document_reuse": {
+      "precision": 0.859,
+      "recall": 1.0,
+      "f1-score": 0.924,
+      "support": 85.0
+    },
+    "payment_shared": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 71.0
+    },
+    "payment_redirect": {
+      "precision": 0.88,
+      "recall": 1.0,
+      "f1-score": 0.936,
+      "support": 66.0
+    },
+    "similar_text": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    }
+  },
+  "rules": {
+    "none": {
+      "precision": 1.0,
+      "recall": 0.999,
+      "f1-score": 0.999,
+      "support": 64759.0
+    },
+    "same_case_consistent": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 63.0
+    },
+    "document_reuse": {
+      "precision": 0.857,
+      "recall": 0.988,
+      "f1-score": 0.918,
+      "support": 85.0
+    },
+    "payment_shared": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 71.0
+    },
+    "payment_redirect": {
+      "precision": 0.595,
+      "recall": 1.0,
+      "f1-score": 0.746,
+      "support": 66.0
+    },
+    "similar_text": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    }
+  },
+  "macro_f1_links": {
+    "matcher": 0.965,
+    "rules": 0.916
+  },
+  "macro_f1_fraud_relations": {
+    "matcher": 0.953,
+    "rules": 0.888
+  },
+  "confusion_matcher": {
+    "labels": [
+      "none",
+      "same_case_consistent",
+      "document_reuse",
+      "payment_shared",
+      "payment_redirect",
+      "similar_text"
+    ],
+    "matrix": [
+      [
+        64736,
+        0,
+        14,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        63,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        85,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        71,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        66,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "feature_gain": {
+    "doc_reused": 4041.38,
+    "same_payment": 1657.74,
+    "a_has_docs": 1280.78,
+    "min_doc_hamming": 875.48,
+    "name_sim": 341.57,
+    "text_sim": 258.01,
+    "same_hospital": 245.7,
+    "name_vs_other_docs": 116.41,
+    "same_diagnosis": 35.23,
+    "amount_ratio": 19.64,
+    "cross_source": 0.67
+  }
+}

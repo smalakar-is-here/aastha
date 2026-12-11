@@ -1,0 +1,51 @@
+{
+  "exp": "hw_trocr_rxhand",
+  "mode": "probe",
+  "code_version": "dev",
+  "seed": 0,
+  "dataset": "RxHandBD Zenodo 18478741 (RxHandBD.zip)",
+  "model": "trocr-small-handwritten",
+  "gen": {
+    "max_new_tokens": 24,
+    "num_beams": 4
+  },
+  "epochs": 2,
+  "split_sizes": {
+    "train": 512,
+    "val": 64,
+    "test": 128
+  },
+  "lexicon_size": 1440,
+  "test_words_seen_in_train": 0.6134529147982063,
+  "zero_shot_test": {
+    "exact": 0.140625,
+    "cer": 0.5,
+    "lexicon_snapped_exact": 0.21875,
+    "n": 128
+  },
+  "test": {
+    "exact": 0.2734375,
+    "cer": 0.33608490566037735,
+    "lexicon_snapped_exact": 0.296875,
+    "n": 128
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 5.593346891924739,
+      "val_exact": 0.140625,
+      "val_cer": 0.39908256880733944,
+      "val_lexicon_snapped_exact": 0.5625,
+      "val_n": 64
+    },
+    {
+      "epoch": 1,
+      "train_loss": 1.8525282014161348,
+      "val_exact": 0.3125,
+      "val_cer": 0.3073394495412844,
+      "val_lexicon_snapped_exact": 0.59375,
+      "val_n": 64
+    }
+  ],
+  "runtime_min": 0.6
+}

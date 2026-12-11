@@ -1,0 +1,110 @@
+{
+  "exp": "ner_banglabert",
+  "mode": "probe",
+  "code_version": "dev",
+  "seed": 0,
+  "model": "banglabert",
+  "labels": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC"
+  ],
+  "epochs": 1,
+  "batch": 16,
+  "lr": 3e-05,
+  "max_len": 192,
+  "datasets": {
+    "bner": "mdzahidulhaquealvi/b-ner (ner_sentences.csv), seeded 80/10/10 split",
+    "bluge": "nahidhub/bluge-bengali-named-entity-recognition-ner (official splits)"
+  },
+  "split_sizes": {
+    "bner": {
+      "train": 16590,
+      "val": 2074,
+      "test": 300
+    },
+    "bluge": {
+      "train": 11580,
+      "val": 1447,
+      "test": 300
+    }
+  },
+  "test_sentences_seen_in_train": {
+    "bner": 0,
+    "bluge": 17
+  },
+  "best_val_micro_f1": 0.5602,
+  "test": {
+    "bner": {
+      "micro": {
+        "p": 0.6193,
+        "r": 0.5824,
+        "f1": 0.6003,
+        "support": 352
+      },
+      "per_type": {
+        "PER": {
+          "p": 0.6478,
+          "r": 0.7803,
+          "f1": 0.7079,
+          "support": 132
+        },
+        "ORG": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "support": 79
+        },
+        "LOC": {
+          "p": 0.593,
+          "r": 0.7234,
+          "f1": 0.6518,
+          "support": 141
+        }
+      },
+      "n_sent": 300
+    },
+    "bluge": {
+      "micro": {
+        "p": 0.4351,
+        "r": 0.3946,
+        "f1": 0.4139,
+        "support": 408
+      },
+      "per_type": {
+        "PER": {
+          "p": 0.5301,
+          "r": 0.533,
+          "f1": 0.5315,
+          "support": 182
+        },
+        "ORG": {
+          "p": 0.0,
+          "r": 0.0,
+          "f1": 0.0,
+          "support": 103
+        },
+        "LOC": {
+          "p": 0.3422,
+          "r": 0.5203,
+          "f1": 0.4129,
+          "support": 123
+        }
+      },
+      "n_sent": 300
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.6512829611301422,
+      "val_micro_f1": 0.5602
+    }
+  ],
+  "metric": "strict entity span F1 (IOB2), same function for all sets",
+  "runtime_min": 1.7
+}

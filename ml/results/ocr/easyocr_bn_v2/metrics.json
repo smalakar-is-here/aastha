@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "backend": "easyocr",
+    "seed": 11,
+    "docs": 120,
+    "sec_per_doc": 1.95
+  },
+  "summary": {
+    "bn/clean": {
+      "n": 40,
+      "cer": 0.045,
+      "ocr_hospital": 1.0,
+      "ocr_amount": 0.875,
+      "ocr_name": 1.0,
+      "oracle_hospital": 1.0,
+      "oracle_amount": 1.0,
+      "oracle_name": 1.0
+    },
+    "bn/scan": {
+      "n": 40,
+      "cer": 0.043,
+      "ocr_hospital": 1.0,
+      "ocr_amount": 0.475,
+      "ocr_name": 1.0,
+      "oracle_hospital": 1.0,
+      "oracle_amount": 1.0,
+      "oracle_name": 1.0
+    },
+    "bn/photo": {
+      "n": 40,
+      "cer": 0.035,
+      "ocr_hospital": 1.0,
+      "ocr_amount": 0.15,
+      "ocr_name": 1.0,
+      "oracle_hospital": 1.0,
+      "oracle_amount": 1.0,
+      "oracle_name": 1.0
+    }
+  }
+}

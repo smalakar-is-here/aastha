@@ -1,0 +1,64 @@
+{
+  "exp": "hw_cls_dhp",
+  "mode": "probe",
+  "code_version": "dev",
+  "dataset": "mamun1113/doctors-handwritten-prescription-bd-dataset",
+  "model": "convnext_tiny (ImageNet-1k) fine-tuned",
+  "classes": 78,
+  "split_sizes": {
+    "train": 1248,
+    "val": 156,
+    "test": 156
+  },
+  "leakage_test_dupes_in_train": 22,
+  "runs": [
+    {
+      "seed": 0,
+      "best_val_top1": 0.6346153846153846,
+      "test": {
+        "top1": 0.6410256410256411,
+        "top5": 0.9038461538461539,
+        "macro_f1": 0.6039072039072038,
+        "n": 156
+      },
+      "test_no_train_dupes": {
+        "top1": 0.6554054054054054,
+        "top5": 0.9054054054054054,
+        "macro_f1": 0.6030525030525029,
+        "n": 148
+      },
+      "history": [
+        {
+          "epoch": 0,
+          "train_loss": 4.30768494728284,
+          "val_top1": 0.09615384615384616
+        },
+        {
+          "epoch": 1,
+          "train_loss": 3.4507439931233725,
+          "val_top1": 0.3269230769230769
+        },
+        {
+          "epoch": 2,
+          "train_loss": 2.12832571604313,
+          "val_top1": 0.532051282051282
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.4447879332762499,
+          "val_top1": 0.6025641025641025
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.242076195203341,
+          "val_top1": 0.6346153846153846
+        }
+      ]
+    }
+  ],
+  "test_top1_mean": 0.6410256410256411,
+  "test_top1_std": 0.0,
+  "test_nodup_top1_mean": 0.6554054054054054,
+  "test_nodup_top1_std": 0.0,
+  "runtime_min": 1.5
+}

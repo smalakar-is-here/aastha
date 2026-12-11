@@ -1,0 +1,13 @@
+{
+  "id": "__USER__/aastha-hw-cls-dhp",
+  "title": "aastha-hw-cls-dhp",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["mamun1113/doctors-handwritten-prescription-bd-dataset"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

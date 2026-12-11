@@ -1,0 +1,31 @@
+[data] bner: train 16590 val 2074 test 2074 | test-in-train 0
+[data] bluge: train 11580 val 1447 test 1449 | test-in-train 17
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 28702.16it/s]
+[transformers] [1mElectraForTokenClassification LOAD REPORT[0m from: /home/suza/AASTHA/checkpoints/hf/banglabert
+Key                                               | Status     | 
+--------------------------------------------------+------------+-
+discriminator_predictions.dense.weight            | UNEXPECTED | 
+discriminator_predictions.dense_prediction.weight | UNEXPECTED | 
+discriminator_predictions.dense.bias              | UNEXPECTED | 
+discriminator_predictions.dense_prediction.bias   | UNEXPECTED | 
+classifier.bias                                   | MISSING    | 
+classifier.weight                                 | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/home/suza/AASTHA/kaggle_kernels/ner-banglabert/run.py:191: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[ep 0] loss 0.3240 val micro-F1 0.7604  6.3m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.28it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.28it/s]
+[ep 1] loss 0.1193 val micro-F1 0.7888  9.4m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.77it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.77it/s]
+[ep 2] loss 0.0846 val micro-F1 0.7943  12.4m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.70it/s]
+[ep 3] loss 0.0600 val micro-F1 0.7995  15.4m
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.74it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.73it/s]
+[ep 4] loss 0.0438 val micro-F1 0.7964  18.5m
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6012.10it/s]
+[test] bner micro-F1 0.8584 PER 0.8752 ORG 0.7641 LOC 0.8922
+[test] bluge micro-F1 0.7517 PER 0.7525 ORG 0.713 LOC 0.7794
+[done] 18.7 min

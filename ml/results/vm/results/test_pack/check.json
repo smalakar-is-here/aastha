@@ -1,0 +1,260 @@
+{
+ "bills": [
+  {
+   "file": "bills/bill_en_clean.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "National Institute of Kidney Diseases and Urology",
+    "amount": 510000.0,
+    "name": "Ayesha Mondal"
+   },
+   "expected": {
+    "hospital": "National Institute of Kidney Diseases and Urology",
+    "amount": 510000,
+    "name": "Ayesha Mondal",
+    "diagnosis": "liver disease"
+   }
+  },
+  {
+   "file": "bills/bill_en_scan.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "Sher-e-Bangla Medical College Hospital",
+    "amount": 760000.0,
+    "name": "Anik Sheikh"
+   },
+   "expected": {
+    "hospital": "Sher-e-Bangla Medical College Hospital",
+    "amount": 760000,
+    "name": "Anik Sheikh",
+    "diagnosis": "brain disease"
+   }
+  },
+  {
+   "file": "bills/bill_en_photo.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "Square Hospital",
+    "amount": 475000.0,
+    "name": "Nusrat Begum"
+   },
+   "expected": {
+    "hospital": "Square Hospital",
+    "amount": 475000,
+    "name": "Nusrat Begum",
+    "diagnosis": "heart disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_clean.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "Bangladesh Specialized Hospital",
+    "amount": 265000.0,
+    "name": "সাব্বির আলী"
+   },
+   "expected": {
+    "hospital": "Bangladesh Specialized Hospital",
+    "amount": 265000,
+    "name": "সাব্বির আলী",
+    "diagnosis": "heart disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_scan.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "Shaheed Suhrawardy Medical College Hospital",
+    "amount": 345000.0,
+    "name": "সুমাইয়া শেখ"
+   },
+   "expected": {
+    "hospital": "Shaheed Suhrawardy Medical College Hospital",
+    "amount": 345000,
+    "name": "সুমাইয়া শেখ",
+    "diagnosis": "brain disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_photo.jpg",
+   "hospital_ok": true,
+   "amount_ok": true,
+   "got": {
+    "hospital": "Mymensingh Medical College Hospital",
+    "amount": 240000.0,
+    "name": "জান্নাত উদ্দিন"
+   },
+   "expected": {
+    "hospital": "Mymensingh Medical College Hospital",
+    "amount": 240000,
+    "name": "জান্নাত উদ্দিন",
+    "diagnosis": "liver disease"
+   }
+  }
+ ],
+ "medicine": [
+  {
+   "file": "handwriting/medicine_Baclon.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Baclon",
+    "Beklo",
+    "Ketocon",
+    "Vifas",
+    "Etizin"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Provair.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Provair",
+    "Progut",
+    "Esonix",
+    "Monas",
+    "Baclofen"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Sergel.png",
+   "top1_ok": false,
+   "top5_ok": true,
+   "top5": [
+    "Maxpro",
+    "Progut",
+    "Sergel",
+    "Azyth",
+    "Conaz"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Maxima.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Maxima",
+    "Metsina",
+    "Provair",
+    "Rhinil",
+    "Ritch"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Romycin.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Romycin",
+    "Renova",
+    "Zithrin",
+    "Esonix",
+    "Metsina"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Metro.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Metro",
+    "Montex",
+    "Amodis",
+    "Azyth",
+    "Esoral"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Telfast.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Telfast",
+    "Beklo",
+    "Trilock",
+    "Ketozol",
+    "Omastin"
+   ]
+  },
+  {
+   "file": "handwriting/medicine_Napa.png",
+   "top1_ok": true,
+   "top5_ok": true,
+   "top5": [
+    "Napa",
+    "Ace",
+    "Trilock",
+    "Leptic",
+    "Nizoder"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "file": "handwriting/word_algin.jpg",
+   "read": "Alrin",
+   "expected": "algin",
+   "exact": false
+  },
+  {
+   "file": "handwriting/word_Klobid.jpg",
+   "read": "Klobid",
+   "expected": "Klobid",
+   "exact": true
+  },
+  {
+   "file": "handwriting/word_Tryptin.jpg",
+   "read": "Tryptin",
+   "expected": "Tryptin",
+   "exact": true
+  },
+  {
+   "file": "handwriting/word_Flugal.jpg",
+   "read": "Flugal",
+   "expected": "Flugal",
+   "exact": true
+  },
+  {
+   "file": "handwriting/word_Methicap.jpg",
+   "read": "Methicap",
+   "expected": "Methicap",
+   "exact": true
+  },
+  {
+   "file": "handwriting/word_Clonapex.jpg",
+   "read": "Clonapex",
+   "expected": "Clonapex",
+   "exact": true
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "consistent appeal (expect Low)",
+   "level": "low_concern",
+   "score": 0.0,
+   "signals": []
+  },
+  {
+   "name": "inflated amount (expect High)",
+   "level": "high_concern",
+   "score": 0.8,
+   "signals": [
+    "AMOUNT_EXCEEDS_EVIDENCE"
+   ]
+  },
+  {
+   "name": "wrong hospital (expect Review/High)",
+   "level": "high_concern",
+   "score": 0.7,
+   "signals": [
+    "HOSPITAL_MISMATCH"
+   ]
+  }
+ ]
+}
