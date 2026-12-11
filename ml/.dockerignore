@@ -1,0 +1,11 @@
+data/
+results/
+experiments/
+notebooks/
+models/
+tests/
+scripts/
+**/__pycache__
+**/*.pyc
+*.egg-info
+.pytest_cache

@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "doctors_handwritten_bd": {
+      "n": 780,
+      "lexicon_size": 78,
+      "raw_exact": 0.101,
+      "raw_cer": 0.502,
+      "lexicon_snapped_exact": 0.542
+    },
+    "rxhandbd": {
+      "n": 1115,
+      "lexicon_size": 1294,
+      "raw_exact": 0.01,
+      "raw_cer": 0.773,
+      "lexicon_snapped_exact": 0.048
+    }
+  },
+  "examples": {
+    "doctors_handwritten_bd": [
+      {
+        "gt": "aceta",
+        "ocr": "Aeb_",
+        "snapped": "ace"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Acel_",
+        "snapped": "ace"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Aezh",
+        "snapped": "az"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Akcak",
+        "snapped": "aceta"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "4eelo",
+        "snapped": "beklo"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Acet",
+        "snapped": "aceta"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Acak",
+        "snapped": "aceta"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Aeak",
+        "snapped": "aceta"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "Aeok",
+        "snapped": "ace"
+      },
+      {
+        "gt": "aceta",
+        "ocr": "heek",
+        "snapped": "beklo"
+      },
+      {
+        "gt": "ace",
+        "ocr": "Ai",
+        "snapped": "amodis"
+      },
+      {
+        "gt": "ace",
+        "ocr": "KL",
+        "snapped": "beklo"
+      },
+      {
+        "gt": "ace",
+        "ocr": "Acl_",
+        "snapped": "baclon"
+      },
+      {
+        "gt": "ace",
+        "ocr": "~486 _",
+        "snapped": "napa extend"
+      },
+      {
+        "gt": "ace",
+        "ocr": "Ace",
+        "snapped": "ace"
+      }
+    ],
+    "rxhandbd": [
+      {
+        "gt": "nexcital",
+        "ocr": "Muok",
+        "snapped": "megulol"
+      },
+      {
+        "gt": "inderen",
+        "ocr": "hkra",
+        "snapped": "othera"
+      },
+      {
+        "gt": "indever",
+        "ocr": "hndtrn",
+        "snapped": "nitr"
+      },
+      {
+        "gt": "losita",
+        "ocr": "Lok",
+        "snapped": "angilock"
+      },
+      {
+        "gt": "rivotril",
+        "ocr": "~Rwal",
+        "snapped": "coral"
+      },
+      {
+        "gt": "asynta",
+        "ocr": "Alyk",
+        "snapped": "tal"
+      },
+      {
+        "gt": "napa",
+        "ocr": "MM",
+        "snapped": "milam"
+      },
+      {
+        "gt": "econate",
+        "ocr": "forb",
+        "snapped": "faenor"
+      },
+      {
+        "gt": "exeptim",
+        "ocr": "Fglm",
+        "snapped": "fluma"
+      },
+      {
+        "gt": "napa",
+        "ocr": "NpA",
+        "snapped": "napa"
+      },
+      {
+        "gt": "kacin",
+        "ocr": "Koc:",
+        "snapped": "keto"
+      },
+      {
+        "gt": "lubilay",
+        "ocr": "Lhl",
+        "snapped": "billi"
+      },
+      {
+        "gt": "t-cef",
+        "ocr": "14",
+        "snapped": "b126"
+      },
+      {
+        "gt": "algin",
+        "ocr": "#jn",
+        "snapped": "tajenta"
+      },
+      {
+        "gt": "dexter",
+        "ocr": "Jyk",
+        "snapped": "inj"
+      }
+    ]
+  }
+}

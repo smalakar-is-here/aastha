@@ -1,0 +1,130 @@
+{
+  "exp": "ner_banglabert",
+  "mode": "full",
+  "code_version": "dev",
+  "seed": 0,
+  "model": "banglabert",
+  "labels": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC"
+  ],
+  "epochs": 5,
+  "batch": 16,
+  "lr": 3e-05,
+  "max_len": 192,
+  "datasets": {
+    "bner": "mdzahidulhaquealvi/b-ner (ner_sentences.csv), seeded 80/10/10 split",
+    "bluge": "nahidhub/bluge-bengali-named-entity-recognition-ner (official splits)"
+  },
+  "split_sizes": {
+    "bner": {
+      "train": 16590,
+      "val": 2074,
+      "test": 2074
+    },
+    "bluge": {
+      "train": 11580,
+      "val": 1447,
+      "test": 1449
+    }
+  },
+  "test_sentences_seen_in_train": {
+    "bner": 0,
+    "bluge": 17
+  },
+  "best_val_micro_f1": 0.7995,
+  "test": {
+    "bner": {
+      "micro": {
+        "p": 0.8491,
+        "r": 0.8679,
+        "f1": 0.8584,
+        "support": 2354
+      },
+      "per_type": {
+        "PER": {
+          "p": 0.8579,
+          "r": 0.8932,
+          "f1": 0.8752,
+          "support": 852
+        },
+        "ORG": {
+          "p": 0.7597,
+          "r": 0.7686,
+          "f1": 0.7641,
+          "support": 510
+        },
+        "LOC": {
+          "p": 0.8873,
+          "r": 0.8972,
+          "f1": 0.8922,
+          "support": 992
+        }
+      },
+      "n_sent": 2074
+    },
+    "bluge": {
+      "micro": {
+        "p": 0.7881,
+        "r": 0.7185,
+        "f1": 0.7517,
+        "support": 1879
+      },
+      "per_type": {
+        "PER": {
+          "p": 0.8533,
+          "r": 0.673,
+          "f1": 0.7525,
+          "support": 838
+        },
+        "ORG": {
+          "p": 0.6943,
+          "r": 0.7327,
+          "f1": 0.713,
+          "support": 434
+        },
+        "LOC": {
+          "p": 0.7879,
+          "r": 0.771,
+          "f1": 0.7794,
+          "support": 607
+        }
+      },
+      "n_sent": 1449
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 0.32401958167074857,
+      "val_micro_f1": 0.7604
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.11934224890586262,
+      "val_micro_f1": 0.7888
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08459499281075344,
+      "val_micro_f1": 0.7943
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.05999699221331095,
+      "val_micro_f1": 0.7995
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.043802781729688704,
+      "val_micro_f1": 0.7964
+    }
+  ],
+  "metric": "strict entity span F1 (IOB2), same function for all sets",
+  "runtime_min": 18.7
+}

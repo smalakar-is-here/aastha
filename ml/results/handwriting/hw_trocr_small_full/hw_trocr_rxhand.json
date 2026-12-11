@@ -1,0 +1,195 @@
+{
+  "exp": "hw_trocr_rxhand",
+  "mode": "full",
+  "code_version": "dev",
+  "seed": 0,
+  "dataset": "RxHandBD Zenodo 18478741 (RxHandBD.zip)",
+  "model": "trocr-small-handwritten",
+  "gen": {
+    "max_new_tokens": 24,
+    "num_beams": 4
+  },
+  "epochs": 20,
+  "split_sizes": {
+    "train": 4017,
+    "val": 446,
+    "test": 1115
+  },
+  "lexicon_size": 1440,
+  "test_words_seen_in_train": 0.6134529147982063,
+  "zero_shot_test": {
+    "exact": 0.17309417040358743,
+    "cer": 0.5122184300341297,
+    "lexicon_snapped_exact": 0.2609865470852018,
+    "n": 1115
+  },
+  "test": {
+    "exact": 0.536322869955157,
+    "cer": 0.23713310580204777,
+    "lexicon_snapped_exact": 0.45201793721973094,
+    "n": 1115
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 3.567813307284359,
+      "val_exact": 0.45067264573991034,
+      "val_cer": 0.21104862719153158,
+      "val_lexicon_snapped_exact": 0.7107623318385651,
+      "val_n": 446
+    },
+    {
+      "epoch": 1,
+      "train_loss": 1.0064700369934636,
+      "val_exact": 0.5717488789237668,
+      "val_cer": 0.15911346344690705,
+      "val_lexicon_snapped_exact": 0.7645739910313901,
+      "val_n": 446
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6992988238237293,
+      "val_exact": 0.5986547085201793,
+      "val_cer": 0.13959642739000994,
+      "val_lexicon_snapped_exact": 0.7825112107623319,
+      "val_n": 446
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5346716295230198,
+      "val_exact": 0.6434977578475336,
+      "val_cer": 0.12834932186569634,
+      "val_lexicon_snapped_exact": 0.7982062780269058,
+      "val_n": 446
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4342918283680818,
+      "val_exact": 0.6591928251121076,
+      "val_cer": 0.10916308303010255,
+      "val_lexicon_snapped_exact": 0.8116591928251121,
+      "val_n": 446
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3490742970391574,
+      "val_exact": 0.7174887892376681,
+      "val_cer": 0.0959311941779689,
+      "val_lexicon_snapped_exact": 0.8295964125560538,
+      "val_n": 446
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2955428875270355,
+      "val_exact": 0.6995515695067265,
+      "val_cer": 0.10618590803837248,
+      "val_lexicon_snapped_exact": 0.8116591928251121,
+      "val_n": 446
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.23804899896921747,
+      "val_exact": 0.7443946188340808,
+      "val_cer": 0.09096923585841879,
+      "val_lexicon_snapped_exact": 0.8408071748878924,
+      "val_n": 446
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2012210046627607,
+      "val_exact": 0.7376681614349776,
+      "val_cer": 0.0942772080714522,
+      "val_lexicon_snapped_exact": 0.8452914798206278,
+      "val_n": 446
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.16530926024682255,
+      "val_exact": 0.7242152466367713,
+      "val_cer": 0.08766126364538537,
+      "val_lexicon_snapped_exact": 0.8385650224215246,
+      "val_n": 446
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1418454641953066,
+      "val_exact": 0.7309417040358744,
+      "val_cer": 0.08369169698974528,
+      "val_lexicon_snapped_exact": 0.8340807174887892,
+      "val_n": 446
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1122147435757454,
+      "val_exact": 0.7511210762331838,
+      "val_cer": 0.0869996692027787,
+      "val_lexicon_snapped_exact": 0.8408071748878924,
+      "val_n": 446
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0902727950374555,
+      "val_exact": 0.7354260089686099,
+      "val_cer": 0.08501488587495865,
+      "val_lexicon_snapped_exact": 0.8408071748878924,
+      "val_n": 446
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.07901544466547936,
+      "val_exact": 0.7466367713004485,
+      "val_cer": 0.08104531921931855,
+      "val_lexicon_snapped_exact": 0.8475336322869955,
+      "val_n": 446
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.05964454277965845,
+      "val_exact": 0.757847533632287,
+      "val_cer": 0.08402249421104863,
+      "val_lexicon_snapped_exact": 0.8542600896860987,
+      "val_n": 446
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0448432866012236,
+      "val_exact": 0.7556053811659192,
+      "val_cer": 0.07641415812107179,
+      "val_lexicon_snapped_exact": 0.8565022421524664,
+      "val_n": 446
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.03798490930817079,
+      "val_exact": 0.7600896860986547,
+      "val_cer": 0.07343698312934172,
+      "val_lexicon_snapped_exact": 0.8632286995515696,
+      "val_n": 446
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0320328988692124,
+      "val_exact": 0.7668161434977578,
+      "val_cer": 0.0701290109163083,
+      "val_lexicon_snapped_exact": 0.8565022421524664,
+      "val_n": 446
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.023033142400014056,
+      "val_exact": 0.773542600896861,
+      "val_cer": 0.06946741647370162,
+      "val_lexicon_snapped_exact": 0.8587443946188341,
+      "val_n": 446
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.018780125495680863,
+      "val_exact": 0.7757847533632287,
+      "val_cer": 0.06880582203109493,
+      "val_lexicon_snapped_exact": 0.8542600896860987,
+      "val_n": 446
+    }
+  ],
+  "runtime_min": 33.2
+}

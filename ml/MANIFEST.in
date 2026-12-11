@@ -1,0 +1,2 @@
+include src/aastha_ml/document_ai/data/*.json
+recursive-include src/aastha_ml/demo/samples *

@@ -1,0 +1,175 @@
+{
+ "bills": [
+  {
+   "file": "bills/bill_en_clean.jpg",
+   "lang": "en",
+   "quality": "clean",
+   "expected": {
+    "hospital": "National Institute of Kidney Diseases and Urology",
+    "amount": 510000,
+    "name": "Ayesha Mondal",
+    "diagnosis": "liver disease"
+   }
+  },
+  {
+   "file": "bills/bill_en_scan.jpg",
+   "lang": "en",
+   "quality": "scan",
+   "expected": {
+    "hospital": "Sher-e-Bangla Medical College Hospital",
+    "amount": 760000,
+    "name": "Anik Sheikh",
+    "diagnosis": "brain disease"
+   }
+  },
+  {
+   "file": "bills/bill_en_photo.jpg",
+   "lang": "en",
+   "quality": "photo",
+   "expected": {
+    "hospital": "Square Hospital",
+    "amount": 475000,
+    "name": "Nusrat Begum",
+    "diagnosis": "heart disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_clean.jpg",
+   "lang": "bn",
+   "quality": "clean",
+   "expected": {
+    "hospital": "Bangladesh Specialized Hospital",
+    "amount": 265000,
+    "name": "সাব্বির আলী",
+    "diagnosis": "heart disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_scan.jpg",
+   "lang": "bn",
+   "quality": "scan",
+   "expected": {
+    "hospital": "Shaheed Suhrawardy Medical College Hospital",
+    "amount": 345000,
+    "name": "সুমাইয়া শেখ",
+    "diagnosis": "brain disease"
+   }
+  },
+  {
+   "file": "bills/bill_bn_photo.jpg",
+   "lang": "bn",
+   "quality": "photo",
+   "expected": {
+    "hospital": "Mymensingh Medical College Hospital",
+    "amount": 240000,
+    "name": "জান্নাত উদ্দিন",
+    "diagnosis": "liver disease"
+   }
+  }
+ ],
+ "medicine_crops": [
+  {
+   "file": "handwriting/medicine_Baclon.png",
+   "mode": "medicine",
+   "expected": "Baclon",
+   "generic": "Baclofen"
+  },
+  {
+   "file": "handwriting/medicine_Provair.png",
+   "mode": "medicine",
+   "expected": "Provair",
+   "generic": "Montelukast Sodium"
+  },
+  {
+   "file": "handwriting/medicine_Sergel.png",
+   "mode": "medicine",
+   "expected": "Sergel",
+   "generic": "Esomeprazole"
+  },
+  {
+   "file": "handwriting/medicine_Maxima.png",
+   "mode": "medicine",
+   "expected": "Maxima",
+   "generic": "Esomeprazole"
+  },
+  {
+   "file": "handwriting/medicine_Romycin.png",
+   "mode": "medicine",
+   "expected": "Romycin",
+   "generic": "Azithromycin Dihydrate (Ophthalmic)"
+  },
+  {
+   "file": "handwriting/medicine_Metro.png",
+   "mode": "medicine",
+   "expected": "Metro",
+   "generic": "Metronidazole"
+  },
+  {
+   "file": "handwriting/medicine_Telfast.png",
+   "mode": "medicine",
+   "expected": "Telfast",
+   "generic": "Fexofenadine Hydrochloride"
+  },
+  {
+   "file": "handwriting/medicine_Napa.png",
+   "mode": "medicine",
+   "expected": "Napa",
+   "generic": "Paracetamol"
+  }
+ ],
+ "word_crops": [
+  {
+   "file": "handwriting/word_algin.jpg",
+   "mode": "word",
+   "expected": "algin"
+  },
+  {
+   "file": "handwriting/word_Klobid.jpg",
+   "mode": "word",
+   "expected": "Klobid"
+  },
+  {
+   "file": "handwriting/word_Tryptin.jpg",
+   "mode": "word",
+   "expected": "Tryptin"
+  },
+  {
+   "file": "handwriting/word_Flugal.jpg",
+   "mode": "word",
+   "expected": "Flugal"
+  },
+  {
+   "file": "handwriting/word_Methicap.jpg",
+   "mode": "word",
+   "expected": "Methicap"
+  },
+  {
+   "file": "handwriting/word_Clonapex.jpg",
+   "mode": "word",
+   "expected": "Clonapex"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "consistent appeal (expect Low)",
+   "bill": "bills/bill_en_clean.jpg",
+   "payment": "01712345678",
+   "text": "My father Ayesha Mondal is admitted at National Institute of Kidney Diseases and Urology for liver cirrhosis treatment. The hospital estimate is Tk 5,10,000. Please help us. bKash 01712345678",
+   "expect": "Low risk, no warning signals"
+  },
+  {
+   "name": "inflated amount (expect High)",
+   "bill": "bills/bill_bn_scan.jpg",
+   "payment": "01898765432",
+   "text": "আমার ভাই সুমাইয়া শেখ ব্রেইন টিউমার অপারেশন এর জন্য হাসপাতালে ভর্তি। চিকিৎসায় মোট 10,35,000 টাকা লাগবে। দয়া করে সাহায্য করুন। বিকাশ 01898765432",
+   "expect": "AMOUNT_EXCEEDS_EVIDENCE: appeal asks ~3x what the bill shows"
+  },
+  {
+   "name": "wrong hospital (expect Review/High)",
+   "bill": "bills/bill_en_photo.jpg",
+   "payment": "01555000111",
+   "text": "amar maa Nusrat Begum ke National Institute of Kidney Diseases and Urology e vorti kora hoyeche, heart bypass surgery lagbe. Total Tk 4,75,000 dorkar. Nagad 01555000111",
+   "expect": "HOSPITAL_MISMATCH: appeal says National Institute of Kidney Diseases and Urology, bill says Square Hospital"
+  }
+ ]
+}

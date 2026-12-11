@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data & models (never commit PII or large artifacts)
+ml/data/raw/*
+ml/data/interim/*
+ml/data/processed/*
+ml/data/external/*
+!**/.gitkeep
+
+# Secrets
+.env
+kaggle.json
+.claude/settings.local.json
+
+# Node (mermaid renderer)
+node_modules/
+
+# VM mirrors and temp (large)
+ml/checkpoints/*
+!ml/checkpoints/README.md
+!ml/checkpoints/easyocr/
+tmp/
+
+# Large or regenerable artefacts (kept in the Drive workspace, not in git)
+ml/dist/
+ml/results/**/dataset.jsonl
+ml/results/**/predictions.jsonl
+ml/results/**/*.pkl
+ml/results/vm/logs/
+docs/presentation/archive/
+*.tar.gz
+.secrets/
+
+# Claude Code skill pack and local settings (not part of the project)
+.claude/

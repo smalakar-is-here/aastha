@@ -1,0 +1,64 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  930.1MB
+Step 1/13 : FROM aastha-base:noble
+ ---> 46ba30e44564
+Step 2/13 : ENV GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_NO_INDEX=1     AASTHA_OCR_BACKEND=easyocr AASTHA_DEMO=1 AASTHA_MODELS_DIR=/models AASTHA_TORCH_THREADS=4     USE_HUB_KERNELS=NO HF_HUB_OFFLINE=1 EASYOCR_MODULE_PATH=/opt/easyocr     PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/src
+ ---> Using cache
+ ---> a9eba27800a0
+Step 3/13 : COPY wheelhouse /tmp/wheelhouse
+ ---> Using cache
+ ---> 5b47ab5009de
+Step 4/13 : RUN python3 -m venv /opt/venv &&     pip install --find-links /tmp/wheelhouse --no-deps -r /tmp/wheelhouse/requirements.txt &&     pip check && rm -rf /tmp/wheelhouse
+ ---> Using cache
+ ---> 5d3f2bdc596d
+Step 5/13 : COPY easyocr_model /opt/easyocr/model
+ ---> Using cache
+ ---> e2c1575cf6d2
+Step 6/13 : WORKDIR /app
+ ---> Using cache
+ ---> aa69c771e153
+Step 7/13 : COPY pyproject.toml MANIFEST.in README.md ./
+ ---> Using cache
+ ---> 52388ab724ad
+Step 8/13 : COPY src ./src
+ ---> 2b9d29d30c97
+Step 9/13 : RUN useradd -m aastha && chown -R aastha /opt/easyocr
+ ---> Running in c9d7a56d2211
+ ---> Removed intermediate container c9d7a56d2211
+ ---> 3c7bab7fc7a7
+Step 10/13 : USER aastha
+ ---> Running in 1f4a04603bf6
+ ---> Removed intermediate container 1f4a04603bf6
+ ---> 00369870f016
+Step 11/13 : EXPOSE 8000
+ ---> Running in e6ee659d19d5
+ ---> Removed intermediate container e6ee659d19d5
+ ---> 26a48a325aba
+Step 12/13 : HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+ ---> Running in 8b114001b953
+ ---> Removed intermediate container 8b114001b953
+ ---> cc9539042942
+Step 13/13 : CMD ["uvicorn", "aastha_ml.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Running in 0727891ced56
+ ---> Removed intermediate container 0727891ced56
+ ---> ec6201cdd126
+Successfully built ec6201cdd126
+Successfully tagged aastha-ml:0.1.0
+Successfully tagged aastha-ml:latest
+up after 70s: {'status': 'ok', 'cases_registered': 0, 'ocr': 'easyocr', 'ocr_available': True, 'ner_available': True, 'handwriting': {'medicine_classifier': True, 'word_reader': True}}
+PASS health ocr
+PASS health ner
+PASS health handwriting  {'medicine_classifier': True, 'word_reader': True}
+PASS docs
+PASS models  {'pipeline': '0.1.0', 'extractor': 'rules+gazetteer-v1', 'ocr': 'easyocr', 'reuse': 'phash256-v1', 'matcher': 'xgb-v1', 'risk': 'noisy-or-v0', 'ner': 'banglabert-ner-v1', 'handwriting': 'convnext-medcls-v1+trocr-small-rxhand-v1'}
+PASS demo
+PASS analyze  {"patient_name": "রফিকুল ইসলাম", "hospital": null, "amount_bdt": 250000.0, "diagnosis": null, "date": null, "phone_hmac": "pay_bd7d6086f6e19526cc80ece3"}
+PASS patient name (Bangla)
+PASS extract  {'patient_name': 'Rafiqul Islam', 'hospital': 'Dhaka Medical College Hospital', 'amount_bdt': 250000.0, 'diagnosis': None, 'date': None, 'phone_hmac': None}
+PASS handwriting word  read='Dancel' top5=['Dancel', 'Progut', 'Sergel', 'Flexilax', 'Disopan']
+PASS handwriting medicine top-5 has true label 'Dancel'
+
+ALL PASS

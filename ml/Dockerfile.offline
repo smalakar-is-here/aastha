@@ -1,0 +1,30 @@
+# Offline build of the Aastha ML image, for the university VM `uiu` (no access to Docker Hub or PyPI).
+# Base: Ubuntu 24.04 rootfs from debootstrap over the HTTP apt mirror, imported as aastha-base:noble.
+# Python packages come from a relayed wheelhouse (wheelhouse/), EasyOCR weights from easyocr_model/.
+# Build context layout (prepared by ml/scripts/build_image_uiu.sh):
+#   pyproject.toml MANIFEST.in README.md src/ wheelhouse/ easyocr_model/
+# Run: docker run -p 8000:8000 -v /path/to/models:/models:ro -e AASTHA_HMAC_KEY=... aastha-ml:<tag>
+FROM aastha-base:noble
+
+ENV GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_NO_INDEX=1 \
+    AASTHA_OCR_BACKEND=easyocr AASTHA_DEMO=1 AASTHA_MODELS_DIR=/models AASTHA_TORCH_THREADS=4 \
+    USE_HUB_KERNELS=NO HF_HUB_OFFLINE=1 EASYOCR_MODULE_PATH=/opt/easyocr \
+    PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/src
+
+# 1) dependencies: exact pinned set (requirements.txt = the working H200 venv, CPU torch), no resolver
+COPY wheelhouse /tmp/wheelhouse
+RUN python3 -m venv /opt/venv && \
+    pip install --find-links /tmp/wheelhouse --no-deps -r /tmp/wheelhouse/requirements.txt && \
+    pip check && rm -rf /tmp/wheelhouse
+COPY easyocr_model /opt/easyocr/model
+
+# 2) the package (on PYTHONPATH: an offline `pip install .` would need setuptools from PyPI)
+WORKDIR /app
+COPY pyproject.toml MANIFEST.in README.md ./
+COPY src ./src
+RUN useradd -m aastha && chown -R aastha /opt/easyocr
+
+USER aastha
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+CMD ["uvicorn", "aastha_ml.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

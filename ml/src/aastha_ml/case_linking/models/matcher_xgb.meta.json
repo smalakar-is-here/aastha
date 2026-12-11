@@ -1,0 +1,30 @@
+{
+  "version": "xgb-v1",
+  "features": [
+    "name_sim",
+    "name_vs_other_docs",
+    "same_hospital",
+    "same_diagnosis",
+    "same_payment",
+    "both_have_payment",
+    "min_doc_hamming",
+    "doc_reused",
+    "text_sim",
+    "amount_ratio",
+    "cross_source",
+    "a_has_docs"
+  ],
+  "classes": [
+    "none",
+    "same_case_consistent",
+    "document_reuse",
+    "payment_shared",
+    "payment_redirect"
+  ],
+  "best_iteration": 78,
+  "trained_on": "synthetic n=3000 seed=101",
+  "test_metrics": {
+    "matcher": 0.965,
+    "rules": 0.916
+  }
+}

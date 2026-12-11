@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aastha-ml"
+version = "0.1.0"
+description = "Aastha ML service: evidence verification, reuse detection, case linking, risk scoring"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2", "fastapi", "uvicorn", "python-multipart",
+  "pillow", "imagehash", "numpy", "rapidfuzz", "networkx",
+]
+
+[project.optional-dependencies]
+ml = ["torch", "transformers", "xgboost", "catboost", "shap", "scikit-learn", "pandas"]
+ocr = ["easyocr", "torch", "torchvision"]
+nlp = ["transformers>=4.45", "torch", "torchvision", "sentencepiece"]
+demo = ["gradio>=5"]
+serve = ["xgboost>=2", "scikit-learn", "pandas"]
+dev = ["pytest", "httpx", "faker"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"aastha_ml.document_ai" = ["data/*.json"]
+"aastha_ml.case_linking" = ["models/*.json"]
+"aastha_ml.demo" = ["samples/*", "samples/*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

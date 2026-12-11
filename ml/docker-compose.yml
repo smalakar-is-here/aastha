@@ -1,0 +1,12 @@
+# Local run for the backend team:  docker compose up --build
+services:
+  aastha-ml:
+    build: .
+    image: aastha-ml:latest
+    ports: ["8000:8000"]
+    environment:
+      AASTHA_HMAC_KEY: ${AASTHA_HMAC_KEY:-dev-only-change-me}
+      AASTHA_DEMO: "1"
+    volumes:
+      - ./models:/models:ro   # fine-tuned NER + handwriting models (scripts/stage_models.py)
+    restart: unless-stopped
