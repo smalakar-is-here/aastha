@@ -19,6 +19,9 @@ This is software, not research. We use pretrained models and existing libraries,
 - **CPU VM `uiu`** (`mdsu@10.100.110.16`, jump via H200; 8 CPU, 31 GB, no GPU): **builds the Docker image**. Has `docker.io` and `debootstrap` (installed with sudo). `~/AASTHA/{build,models,dist,logs}`; images `aastha-base:noble` (debootstrap noble minbase) and `aastha-ml:0.1.0`. Same Fortinet block as the H200 (PyPI, Docker Hub, GitHub, HF, Kaggle are DNS-blocked; apt over HTTP works), so the build is fully offline from a pinned wheelhouse relayed through workspace `tmp/wheelhouse2`.
 - **Local PC:** no compute, **no local Docker, no files on C: or E:**. Only the G: workspace and the two VMs are used.
 
+## Repository
+- Private GitHub repo: https://github.com/smalakar-is-here/aastha (`main`). Models/weights via Git LFS; Docker image on release `v0.1.0`. `.claude/`, datasets, checkpoints, `ml/dist/`, `tmp/` are not pushed. Commit and push after each task (the Drive workspace stays the working copy).
+
 ## Scripts (`ml/scripts/`)
 - `push_to_vm.sh` · `sync_from_vm.sh` (full incremental mirror of the H200 project) · `sync_data_from_vm.sh` · `relay_to_vm.sh` · `kaggle_push.sh`
 - `uiu.sh` (run a command on uiu; `-s` gives a sudo helper that reads the password from the file, never printed) · `build_image_uiu.sh` (build + smoke test + export to `ml/dist/`) · `smoke_test.py` · `stage_models.py`

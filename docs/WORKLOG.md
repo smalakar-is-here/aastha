@@ -4,6 +4,9 @@ Newest first. One entry per task: what was done, where it ran, and the outputs, 
 
 ---
 
+## 2026-12-11: Pushed to GitHub (private)
+- **Where:** local git in the workspace → GitHub. **Done:** private repo https://github.com/smalakar-is-here/aastha (branch `main`). Code, docs, results and model cards in git; serving models, EasyOCR weights and the slide deck in Git LFS (~1.2 GB); Docker image attached to release `v0.1.0`. Excluded: `.claude/` (skill pack), downloaded datasets (third-party licences), training checkpoints, regenerable eval datasets, `ml/dist/`, `tmp/`. Secret scan found no passwords/keys/tokens. Root README has a teammate quick start.
+
 ## 2026-12-11: Test pack, demo test-files tab, telemetry off
 - **Where:** pack generated and checked on the H200; image rebuilt and redeployed on uiu.
 - **Done:** `ml/scripts/make_test_pack.py` builds 6 rendered bills (en/bn × clean/scan/photo), 8 real medicine-name crops and 6 real prescription words (test sets, unseen in training), and 3 appeal+bill scenarios, each with expected values. `check_test_pack.py` ran them through the service code: bills hospital 6/6, amount 6/6; medicine top-1 7/8, top-5 8/8; words exact 5/6; scenarios consistent→Low, inflated amount→High (AMOUNT_EXCEEDS_EVIDENCE), wrong hospital→High (HOSPITAL_MISMATCH). Pack ships in the image (`demo/samples/`) as clickable examples and a "Test files" zip tab; copy on uiu at `~/AASTHA/test_files` (Desktop shortcut). Gradio analytics/HF telemetry disabled (privacy; the call hung behind the firewall). Empty inputs now show a hint instead of red errors.
