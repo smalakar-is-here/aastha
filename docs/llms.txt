@@ -1,0 +1,15 @@
+# Project Aastha (আস্থা)
+
+> AI-Assisted Fundraising Verification and Blockchain-Based Accountability Platform for Bangladesh (UIU CSE Software Engineering Lab, Group 7 — Team Anirban).
+
+## Core Capabilities (v0.3.0-rc1)
+- **MoNCE-Tri v3**: Monotonic evidence-graph conformal risk triage (F1 0.9820, AUROC 0.9839, Brier 0.0154, ECE 0.0041, 0/100,000 monotonicity violations, Bangla/Latin parity gap -0.26 pp at alpha=3%).
+- **AttestationGuard**: HMAC-SHA256 cryptographic link verification neutralizing Sybil fake-benign-link attacks (6/6 adaptive red-team vectors blocked; 40,000 hill-climbing probes with 0 risk drops).
+- **CW-ALG v3**: Confusion-weighted adaptive lexicon gating for open-vocabulary Bangladeshi handwritten prescriptions (77.48% exact match and 11.79% CER at 80% selective coverage; AURC 0.14543).
+- **Matcher-XGBoost SNR Gate**: Payment-redirect edge gate (>= 0.994) pruning 5/5 clean false positives with 471.72x CPU speedup (0.0644 ms p50).
+- **Milestone Escrow & Governance**: Solidity escrow + 2-of-3 EIP-712 multi-sig (Polygon PoS BDT 0.54-0.67/campaign, Arbitrum BDT 5.51-6.30, Hyperledger Fabric 0 gas); 97.32% flood-surge fraud loss prevented.
+
+## Links
+- Live Interactive Demo: https://smalakar-is-here.github.io/aastha/
+- Open-Source Repository: https://github.com/smalakar-is-here/aastha
+- Release v0.3.0-rc1: https://github.com/smalakar-is-here/aastha/releases/tag/v0.3.0-rc1
