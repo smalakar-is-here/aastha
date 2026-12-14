@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smalakar-is-here.github.io/aastha/sitemap.xml

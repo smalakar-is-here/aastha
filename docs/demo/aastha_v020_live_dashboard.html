@@ -3,7 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aastha — Role-Based Verification &amp; Escrow Platform</title>
+  <title>Aastha — Medical Fundraising Verification &amp; Escrow</title>
+  <meta name="description" content="Project Aastha: AI-assisted medical fundraising verification (MoNCE-Tri v3, CW-ALG v3) and milestone blockchain escrow for Bangladesh. Verify before you donate; track after you donate." />
+  <meta name="theme-color" content="#0B6E5C" />
+  <link rel="canonical" href="https://smalakar-is-here.github.io/aastha/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E5C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Project Aastha" />
+  <meta property="og:title" content="Aastha — AI-Assisted Medical Fundraising Verification &amp; Escrow" />
+  <meta property="og:description" content="Interactive 4-role verification platform with MoNCE-Tri v3 monotonic triage, CW-ALG v3 handwritten prescription gating, HMAC Sybil defense, and milestone escrow." />
+  <meta property="og:url" content="https://smalakar-is-here.github.io/aastha/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Aastha — Medical Fundraising Verification &amp; Escrow" />
+  <meta name="twitter:description" content="Verify Bangladeshi medical appeals with monotonic conformal risk triage, handwritten prescription OCR gating, and milestone escrow." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Project Aastha",
+    "alternateName": "আস্থা",
+    "url": "https://smalakar-is-here.github.io/aastha/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "softwareVersion": "0.3.0-rc1",
+    "description": "AI-assisted medical fundraising verification and blockchain milestone escrow platform for Bangladesh featuring MoNCE-Tri v3, CW-ALG v3, and AttestationGuard HMAC-SHA256 Sybil defense.",
+    "author": {
+      "@type": "Organization",
+      "name": "Team Anirban — UIU CSE Software Engineering Lab, Group 7",
+      "url": "https://github.com/smalakar-is-here/aastha"
+    },
+    "codeRepository": "https://github.com/smalakar-is-here/aastha"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
@@ -84,7 +115,7 @@
     .role-view.active { display: block; }
 
     .page-intro { max-width: 70ch; margin-bottom: 26px; }
-    .page-intro h1 {
+    .page-intro h1, .page-intro .hero-h {
       font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.4rem);
       font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 10px;
     }
@@ -399,7 +430,7 @@
     <!-- ==================== ROLE 2: FUNDRAISER (Submit Real Appeal + Docs) ==================== -->
     <section id="role-fundraiser" class="role-view" aria-label="Fundraiser workspace">
       <div class="page-intro">
-        <h1>Submit a medical appeal with verifiable clinical evidence.</h1>
+        <h2 class="hero-h">Submit a medical appeal with verifiable clinical evidence.</h2>
         <p>Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.</p>
       </div>
 
@@ -509,7 +540,7 @@
     <!-- ==================== ROLE 3: MODERATOR (HITL Queue + MoNCE-Tri v3 + CW-ALG v3) ==================== -->
     <section id="role-moderator" class="role-view" aria-label="Moderator workspace">
       <div class="page-intro">
-        <h1>Review appeals with monotonic risk guarantees and clinical OCR gating.</h1>
+        <h2 class="hero-h">Review appeals with monotonic risk guarantees and clinical OCR gating.</h2>
         <p>Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.</p>
       </div>
 
@@ -650,6 +681,9 @@
                 </div>
               </div>
               <div class="sybil-alert" id="sybilAlert">No forged benign links detected.</div>
+              <div class="sybil-alert" id="counterfactualBox" style="margin-top:8px; border-left-color: var(--ink-muted); background: var(--canvas);">
+                <strong>Counterfactual recourse:</strong> Calculating minimum change required for approval...
+              </div>
             </div>
 
             <div class="sheet-section">
@@ -764,7 +798,7 @@
     <!-- ==================== ROLE 4: AUDITOR (Live Hash Ledger + Escrow + Surge + Benchmarks) ==================== -->
     <section id="role-auditor" class="role-view" aria-label="Auditor workspace">
       <div class="page-intro">
-        <h1>Audit every escrow milestone, receipt hash, and system benchmark.</h1>
+        <h2 class="hero-h">Audit every escrow milestone, receipt hash, and system benchmark.</h2>
         <p>Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.</p>
       </div>
 
@@ -777,7 +811,13 @@
       <div id="aud-ledger" class="subpanel active">
         <div class="sheet" style="margin-bottom:24px;">
           <div class="sheet-section">
-            <h2 class="section-title">Live cryptographic audit trail (zero PII on-chain)</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+              <h2 class="section-title" style="margin:0;">Live cryptographic audit trail (zero PII on-chain)</h2>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" id="btnExportAudit" style="padding:6px 11px; font-size:0.8rem;">Export audit JSON</button>
+                <button type="button" class="btn-secondary" id="btnResetDemo" style="padding:6px 11px; font-size:0.8rem;">Reset session data</button>
+              </div>
+            </div>
             <p class="section-desc">Every submission, moderator approval, and donor BDT contribution in this session appends a hashed event below.</p>
             <table class="data-table">
               <thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>Campaign</th><th>Anchored digest</th></tr></thead>
@@ -979,7 +1019,7 @@
         return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
 
-      function pushAudit(actor, event, campaign, digest) {
+      let pushAudit = function (actor, event, campaign, digest) {
         auditLog.unshift({ time: nowHHMM(), actor, event, campaign, digest: '0x' + digest.slice(0, 8) + '...' + digest.slice(-4) });
         renderAuditLedger();
         updateBadges();
@@ -1000,7 +1040,7 @@
         auditor: document.getElementById('role-auditor')
       };
 
-      function switchRole(role) {
+      let switchRole = function (role) {
         roleBtns.forEach(b => b.classList.toggle('active', b.dataset.role === role));
         Object.keys(roleViews).forEach(k => roleViews[k].classList.toggle('active', k === role));
       }
@@ -1396,6 +1436,19 @@
           ['Submission burst velocity', modState.velocity.toFixed(2), '+1 monotonic', modState.velocity >= 0.60 ? ['Burst flag', 'pill-bad'] : ['Steady', 'pill-ok']],
           ['Benign link attestation', modState.sybilMode === 'none' ? 'None' : modState.sybilK + ' (' + modState.sybilMode + ')', 'HMAC-SHA256', modState.sybilMode === 'forged' && modState.sybilK > 0 ? ['Blocked', 'pill-bad'] : modState.sybilMode === 'hmac' && modState.sybilK > 0 ? ['Signed', 'pill-ok'] : ['Idle', 'pill-ok']]
         ];
+        const cfEl = document.getElementById('counterfactualBox');
+        if (monce < qLow) {
+          cfEl.innerHTML = '<strong>Counterfactual recourse:</strong> Already in the Auto-approve conformal region (' + monce.toFixed(3) + ' < ' + qLow.toFixed(2) + '). No evidence adjustment needed.';
+        } else {
+          const gap = (monce - qLow + 0.01).toFixed(3);
+          const levers = [];
+          if (snrActive) levers.push('resolve payment redirect below 0.994');
+          if (modState.reuse >= 0.45) levers.push('provide original un-reused hospital bill');
+          if (modState.mismatch >= 0.40) levers.push('reconcile claimed BDT amount with itemized invoice');
+          if (!levers.length) levers.push('obtain 2 HMAC-signed hospital endorsements');
+          cfEl.innerHTML = '<strong>Counterfactual recourse (v0.3.0-rc1):</strong> Reduce risk by ' + gap + ' to enter Auto-approve — ' + levers.join('; ') + '.';
+        }
+
         document.getElementById('signalTableBody').innerHTML = rows.map(r =>
           '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><span class="pill ' + r[3][1] + '">' + r[3][0] + '</span></td></tr>'
         ).join('');
@@ -1601,6 +1654,70 @@
         document.getElementById('surgeAutoVal').textContent = d.auto;
         document.getElementById('surgeAutoNote').textContent = d.aNote;
       }));
+
+      // ===== URL HASH ROUTING, LOCALSTORAGE PERSISTENCE & JSON AUDIT EXPORT =====
+      const STORAGE_KEY = 'aastha_v030_workspace_v1';
+      function saveWorkspace() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ campaigns, auditLog }));
+        } catch (e) { /* sandbox-safe ignore */ }
+      }
+      function loadWorkspace() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.campaigns) && parsed.campaigns.length) {
+            campaigns.length = 0;
+            parsed.campaigns.forEach(c => campaigns.push(c));
+          }
+          if (Array.isArray(parsed.auditLog) && parsed.auditLog.length) {
+            auditLog.length = 0;
+            parsed.auditLog.forEach(a => auditLog.push(a));
+          }
+        } catch (e) { /* sandbox-safe ignore */ }
+      }
+
+      const origPushAudit = pushAudit;
+      pushAudit = function (actor, event, campaign, digest) {
+        origPushAudit(actor, event, campaign, digest);
+        saveWorkspace();
+      };
+
+      const origSwitchRole = switchRole;
+      switchRole = function (role) {
+        origSwitchRole(role);
+        try { if (window.location.hash !== '#' + role) history.replaceState(null, '', '#' + role); } catch (e) {}
+      };
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '').replace('#', '');
+        if (roleViews[h]) origSwitchRole(h);
+      });
+
+      document.getElementById('btnExportAudit').addEventListener('click', () => {
+        const payload = {
+          platform: 'Project Aastha v0.3.0-rc1',
+          exported_at: new Date().toISOString(),
+          campaigns_count: campaigns.length,
+          audit_events: auditLog
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'aastha_audit_bundle.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported cryptographic audit bundle (JSON)');
+      });
+
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        window.location.reload();
+      });
+
+      loadWorkspace();
+      const initialHash = (window.location.hash || '').replace('#', '');
+      if (roleViews[initialHash]) origSwitchRole(initialHash);
 
       // Initial render across all 4 roles
       renderDonorCampaigns();
