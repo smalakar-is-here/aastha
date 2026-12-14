@@ -1,0 +1,1996 @@
+{
+  "meta": {
+    "project": "Project AASTHA \u2014 Track 5: 100-Worker Evolutionary MoNCE-Tri Swarm & 1,000-Split Mondrian Conformal Auditor",
+    "author": "Swagotam Malakar (UIU CSE)",
+    "date": "2026-12-14",
+    "track": "Track_5_Heavy_Swarm_MoNCE_100W",
+    "dataset": "/working_dir/c_3f3111af2b6d0239/downloads/eval_v7_predictions.jsonl",
+    "n_campaigns": 1000,
+    "n_positive": 417,
+    "n_clean": 583,
+    "n_bangla": 427,
+    "n_latin": 573,
+    "n_features": 38,
+    "strictly_inductive": true,
+    "zero_test_test_leakage": true,
+    "nested_inner_cv_selection": true,
+    "cpu_count_detected": 2,
+    "worker_pool_size": 2,
+    "swarm_agents": 100,
+    "swarm_generations": 10,
+    "swarm_total_evaluations": 1000,
+    "mondrian_bootstrap_splits_per_alpha": 1000,
+    "mondrian_alphas": [
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "total_runtime_sec": 368.81
+  },
+  "base_monotonic_families_5fold_cv": {
+    "lgbm": {
+      "f1": 0.9808,
+      "precision": 0.9808,
+      "recall": 0.9808,
+      "clean_fpr": 0.0137,
+      "bn_clean_fpr": 0.0277,
+      "lat_clean_fpr": 0.003,
+      "script_gap_pp": 2.46,
+      "auroc": 0.9821,
+      "auprc": 0.9834,
+      "brier": 0.0163,
+      "ece": 0.0062,
+      "nll": 0.0864,
+      "rec_at_1pct_fpr": 0.7482,
+      "rec_at_2pct_fpr": 0.9808
+    },
+    "xgb": {
+      "f1": 0.9761,
+      "precision": 0.9715,
+      "recall": 0.9808,
+      "clean_fpr": 0.0206,
+      "bn_clean_fpr": 0.0316,
+      "lat_clean_fpr": 0.0121,
+      "script_gap_pp": 1.95,
+      "auroc": 0.9797,
+      "auprc": 0.9789,
+      "brier": 0.02,
+      "ece": 0.0077,
+      "nll": 0.0993,
+      "rec_at_1pct_fpr": 0.7314,
+      "rec_at_2pct_fpr": 0.9041
+    },
+    "hgb": {
+      "f1": 0.9808,
+      "precision": 0.9808,
+      "recall": 0.9808,
+      "clean_fpr": 0.0137,
+      "bn_clean_fpr": 0.0277,
+      "lat_clean_fpr": 0.003,
+      "script_gap_pp": 2.46,
+      "auroc": 0.982,
+      "auprc": 0.9831,
+      "brier": 0.0164,
+      "ece": 0.0061,
+      "nll": 0.0871,
+      "rec_at_1pct_fpr": 0.7482,
+      "rec_at_2pct_fpr": 0.9808
+    },
+    "mlogreg": {
+      "f1": 0.982,
+      "precision": 0.9832,
+      "recall": 0.9808,
+      "clean_fpr": 0.012,
+      "bn_clean_fpr": 0.0277,
+      "lat_clean_fpr": 0.0,
+      "script_gap_pp": 2.77,
+      "auroc": 0.9812,
+      "auprc": 0.9804,
+      "brier": 0.0155,
+      "ece": 0.0069,
+      "nll": 0.0861,
+      "rec_at_1pct_fpr": 0.7698,
+      "rec_at_2pct_fpr": 0.9808
+    }
+  },
+  "swarm_champion": {
+    "found_at_generation": 8,
+    "found_by_agent_id": 33,
+    "inner_cv_composite_objective": 0.492539,
+    "calibration_family": "beta",
+    "stacking_weights_simplex": {
+      "lgbm": 0.0,
+      "xgb": 0.0,
+      "hgb": 0.2089,
+      "mlogreg": 0.7911
+    },
+    "logit_space_mix": 0.0386,
+    "calibration_parameters": {
+      "a_slope_logp": 0.9751,
+      "b_slope_log1mp": 1.0595,
+      "c_intercept": -0.1328,
+      "iso_blend_alpha": 0.0
+    },
+    "nested_inner_cv_metrics": {
+      "f1": 0.9793,
+      "precision": 0.9779,
+      "recall": 0.9808,
+      "clean_fpr": 0.0159,
+      "bn_clean_fpr": 0.0296,
+      "lat_clean_fpr": 0.0053,
+      "script_gap_pp": 2.43,
+      "auroc": 0.9866,
+      "auprc": 0.9848,
+      "brier": 0.017,
+      "ece": 0.0028,
+      "nll": 0.0818,
+      "rec_at_1pct_fpr": 0.9107,
+      "rec_at_2pct_fpr": 0.9808
+    },
+    "outer_5fold_cv_metrics_seed42": {
+      "f1": 0.982,
+      "precision": 0.9832,
+      "recall": 0.9808,
+      "clean_fpr": 0.012,
+      "bn_clean_fpr": 0.0277,
+      "lat_clean_fpr": 0.0,
+      "script_gap_pp": 2.77,
+      "auroc": 0.9818,
+      "auprc": 0.9822,
+      "brier": 0.0155,
+      "ece": 0.0068,
+      "nll": 0.0852,
+      "rec_at_1pct_fpr": 0.7698,
+      "rec_at_2pct_fpr": 0.9808
+    },
+    "v2_reference_5fold_cv_metrics_seed42": {
+      "f1": 0.9808,
+      "precision": 0.9808,
+      "recall": 0.9808,
+      "clean_fpr": 0.0137,
+      "bn_clean_fpr": 0.0277,
+      "lat_clean_fpr": 0.003,
+      "script_gap_pp": 2.46,
+      "auroc": 0.9824,
+      "auprc": 0.9838,
+      "brier": 0.0162,
+      "ece": 0.0043,
+      "nll": 0.0849,
+      "rec_at_1pct_fpr": 0.7842,
+      "rec_at_2pct_fpr": 0.9808
+    },
+    "delta_vs_v2_seed42": {
+      "f1": 0.0012,
+      "auroc": -0.0006,
+      "auprc": -0.0016,
+      "brier": -0.0007,
+      "ece": 0.0025,
+      "nll": 0.0003,
+      "rec_at_1pct_fpr": -0.0144,
+      "clean_fpr": -0.0017
+    }
+  },
+  "swarm_best_per_calibration_family": {
+    "platt": {
+      "inner_obj": 0.492482,
+      "gen": 7,
+      "agent_id": 48,
+      "weights": {
+        "lgbm": 0.0,
+        "xgb": 0.0,
+        "hgb": 0.1632,
+        "mlogreg": 0.8368
+      },
+      "logit_mix": 0.3914,
+      "cal_params": {
+        "a": 1.038,
+        "b": 1.038,
+        "c": -0.0742,
+        "iso_alpha": 0.0
+      },
+      "inner_cv_metrics": {
+        "f1": 0.9793,
+        "precision": 0.9779,
+        "recall": 0.9808,
+        "clean_fpr": 0.0159,
+        "bn_clean_fpr": 0.0296,
+        "lat_clean_fpr": 0.0053,
+        "script_gap_pp": 2.43,
+        "auroc": 0.9865,
+        "auprc": 0.9849,
+        "brier": 0.017,
+        "ece": 0.0029,
+        "nll": 0.0823,
+        "rec_at_1pct_fpr": 0.9107,
+        "rec_at_2pct_fpr": 0.9808
+      },
+      "outer_cv_metrics": {
+        "f1": 0.982,
+        "precision": 0.9832,
+        "recall": 0.9808,
+        "clean_fpr": 0.012,
+        "bn_clean_fpr": 0.0277,
+        "lat_clean_fpr": 0.0,
+        "script_gap_pp": 2.77,
+        "auroc": 0.9818,
+        "auprc": 0.9822,
+        "brier": 0.0155,
+        "ece": 0.0076,
+        "nll": 0.0857,
+        "rec_at_1pct_fpr": 0.7698,
+        "rec_at_2pct_fpr": 0.9808
+      }
+    },
+    "beta": {
+      "inner_obj": 0.492539,
+      "gen": 8,
+      "agent_id": 33,
+      "weights": {
+        "lgbm": 0.0,
+        "xgb": 0.0,
+        "hgb": 0.2089,
+        "mlogreg": 0.7911
+      },
+      "logit_mix": 0.0386,
+      "cal_params": {
+        "a": 0.9751,
+        "b": 1.0595,
+        "c": -0.1328,
+        "iso_alpha": 0.0
+      },
+      "inner_cv_metrics": {
+        "f1": 0.9793,
+        "precision": 0.9779,
+        "recall": 0.9808,
+        "clean_fpr": 0.0159,
+        "bn_clean_fpr": 0.0296,
+        "lat_clean_fpr": 0.0053,
+        "script_gap_pp": 2.43,
+        "auroc": 0.9866,
+        "auprc": 0.9848,
+        "brier": 0.017,
+        "ece": 0.0028,
+        "nll": 0.0818,
+        "rec_at_1pct_fpr": 0.9107,
+        "rec_at_2pct_fpr": 0.9808
+      },
+      "outer_cv_metrics": {
+        "f1": 0.982,
+        "precision": 0.9832,
+        "recall": 0.9808,
+        "clean_fpr": 0.012,
+        "bn_clean_fpr": 0.0277,
+        "lat_clean_fpr": 0.0,
+        "script_gap_pp": 2.77,
+        "auroc": 0.9818,
+        "auprc": 0.9822,
+        "brier": 0.0155,
+        "ece": 0.0068,
+        "nll": 0.0852,
+        "rec_at_1pct_fpr": 0.7698,
+        "rec_at_2pct_fpr": 0.9808
+      }
+    },
+    "iso_platt": {
+      "inner_obj": 0.492494,
+      "gen": 9,
+      "agent_id": 18,
+      "weights": {
+        "lgbm": 0.0,
+        "xgb": 0.0,
+        "hgb": 0.2091,
+        "mlogreg": 0.7909
+      },
+      "logit_mix": 0.0,
+      "cal_params": {
+        "a": 1.0162,
+        "b": 1.0162,
+        "c": -0.0587,
+        "iso_alpha": 0.0
+      },
+      "inner_cv_metrics": {
+        "f1": 0.9793,
+        "precision": 0.9779,
+        "recall": 0.9808,
+        "clean_fpr": 0.0159,
+        "bn_clean_fpr": 0.0296,
+        "lat_clean_fpr": 0.0053,
+        "script_gap_pp": 2.43,
+        "auroc": 0.9866,
+        "auprc": 0.9848,
+        "brier": 0.017,
+        "ece": 0.0029,
+        "nll": 0.0819,
+        "rec_at_1pct_fpr": 0.9107,
+        "rec_at_2pct_fpr": 0.9808
+      },
+      "outer_cv_metrics": {
+        "f1": 0.982,
+        "precision": 0.9832,
+        "recall": 0.9808,
+        "clean_fpr": 0.012,
+        "bn_clean_fpr": 0.0277,
+        "lat_clean_fpr": 0.0,
+        "script_gap_pp": 2.77,
+        "auroc": 0.9818,
+        "auprc": 0.9822,
+        "brier": 0.0155,
+        "ece": 0.0067,
+        "nll": 0.085,
+        "rec_at_1pct_fpr": 0.7698,
+        "rec_at_2pct_fpr": 0.9808
+      }
+    },
+    "iso_beta": {
+      "inner_obj": 0.492482,
+      "gen": 8,
+      "agent_id": 23,
+      "weights": {
+        "lgbm": 0.003,
+        "xgb": 0.0,
+        "hgb": 0.1366,
+        "mlogreg": 0.8604
+      },
+      "logit_mix": 0.1945,
+      "cal_params": {
+        "a": 1.0269,
+        "b": 1.0391,
+        "c": -0.0743,
+        "iso_alpha": 0.0034
+      },
+      "inner_cv_metrics": {
+        "f1": 0.9793,
+        "precision": 0.9779,
+        "recall": 0.9808,
+        "clean_fpr": 0.0159,
+        "bn_clean_fpr": 0.0296,
+        "lat_clean_fpr": 0.0053,
+        "script_gap_pp": 2.43,
+        "auroc": 0.9865,
+        "auprc": 0.9849,
+        "brier": 0.017,
+        "ece": 0.0029,
+        "nll": 0.0822,
+        "rec_at_1pct_fpr": 0.9107,
+        "rec_at_2pct_fpr": 0.9808
+      },
+      "outer_cv_metrics": {
+        "f1": 0.982,
+        "precision": 0.9832,
+        "recall": 0.9808,
+        "clean_fpr": 0.012,
+        "bn_clean_fpr": 0.0277,
+        "lat_clean_fpr": 0.0,
+        "script_gap_pp": 2.77,
+        "auroc": 0.9818,
+        "auprc": 0.9822,
+        "brier": 0.0155,
+        "ece": 0.0073,
+        "nll": 0.0856,
+        "rec_at_1pct_fpr": 0.7698,
+        "rec_at_2pct_fpr": 0.9808
+      }
+    }
+  },
+  "swarm_generation_convergence": [
+    {
+      "generation": 0,
+      "n_evals_cum": 100,
+      "gen_mean_inner_obj": 0.479879,
+      "gen_max_inner_obj": 0.488212,
+      "global_best_inner_obj": 0.488212,
+      "global_best_cal_family": "beta",
+      "global_best_outer_brier": 0.0156,
+      "global_best_outer_ece": 0.0028,
+      "global_best_outer_f1": 0.9808,
+      "global_best_outer_auroc": 0.9819,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 1,
+      "n_evals_cum": 200,
+      "gen_mean_inner_obj": 0.482395,
+      "gen_max_inner_obj": 0.490176,
+      "global_best_inner_obj": 0.490176,
+      "global_best_cal_family": "beta",
+      "global_best_outer_brier": 0.0159,
+      "global_best_outer_ece": 0.0069,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.982,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 2,
+      "n_evals_cum": 300,
+      "gen_mean_inner_obj": 0.482018,
+      "gen_max_inner_obj": 0.489497,
+      "global_best_inner_obj": 0.490176,
+      "global_best_cal_family": "beta",
+      "global_best_outer_brier": 0.0159,
+      "global_best_outer_ece": 0.0069,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.982,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 3,
+      "n_evals_cum": 400,
+      "gen_mean_inner_obj": 0.482105,
+      "gen_max_inner_obj": 0.491024,
+      "global_best_inner_obj": 0.491024,
+      "global_best_cal_family": "iso_beta",
+      "global_best_outer_brier": 0.0154,
+      "global_best_outer_ece": 0.0029,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 4,
+      "n_evals_cum": 500,
+      "gen_mean_inner_obj": 0.486975,
+      "gen_max_inner_obj": 0.492419,
+      "global_best_inner_obj": 0.492419,
+      "global_best_cal_family": "iso_platt",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0057,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 5,
+      "n_evals_cum": 600,
+      "gen_mean_inner_obj": 0.486566,
+      "gen_max_inner_obj": 0.491834,
+      "global_best_inner_obj": 0.492419,
+      "global_best_cal_family": "iso_platt",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0057,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 6,
+      "n_evals_cum": 700,
+      "gen_mean_inner_obj": 0.487491,
+      "gen_max_inner_obj": 0.492314,
+      "global_best_inner_obj": 0.492419,
+      "global_best_cal_family": "iso_platt",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0057,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 7,
+      "n_evals_cum": 800,
+      "gen_mean_inner_obj": 0.487426,
+      "gen_max_inner_obj": 0.492482,
+      "global_best_inner_obj": 0.492482,
+      "global_best_cal_family": "platt",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0076,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 8,
+      "n_evals_cum": 900,
+      "gen_mean_inner_obj": 0.488827,
+      "gen_max_inner_obj": 0.492539,
+      "global_best_inner_obj": 0.492539,
+      "global_best_cal_family": "beta",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0068,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    },
+    {
+      "generation": 9,
+      "n_evals_cum": 1000,
+      "gen_mean_inner_obj": 0.490084,
+      "gen_max_inner_obj": 0.492494,
+      "global_best_inner_obj": 0.492539,
+      "global_best_cal_family": "beta",
+      "global_best_outer_brier": 0.0155,
+      "global_best_outer_ece": 0.0068,
+      "global_best_outer_f1": 0.982,
+      "global_best_outer_auroc": 0.9818,
+      "global_best_outer_r1": 0.7698
+    }
+  ],
+  "monotonicity_verification": {
+    "swarm_champion_signal_violations_10k": 0,
+    "total_signal_perturbations": 10000,
+    "swarm_champion_benign_edge_violations_1k": 0,
+    "total_benign_perturbations": 1000,
+    "unconstrained_lgbm_signal_violations_10k": 1404,
+    "passed_zero_violation_audit": true
+  },
+  "mondrian_conformal_1000split_bootstrap": {
+    "0.005": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0025,
+          "std": 0.0098,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0019,
+            0.0031
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.006,
+          "std": 0.0078,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0055,
+            0.0065
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.35,
+          "std": 1.27,
+          "median": 0.0,
+          "ci95_empirical": [
+            -3.03,
+            3.33
+          ],
+          "ci95_mean": [
+            -0.43,
+            -0.28
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 0.78,
+          "std": 1.05,
+          "median": 0.61,
+          "ci95_empirical": [
+            0.0,
+            3.33
+          ],
+          "ci95_mean": [
+            0.72,
+            0.85
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 38.88,
+          "std": 2.96,
+          "median": 38.32,
+          "ci95_empirical": [
+            36.33,
+            47.52
+          ],
+          "ci95_mean": [
+            38.69,
+            39.06
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.8054,
+          "std": 0.0305,
+          "median": 0.799,
+          "ci95_empirical": [
+            0.7656,
+            0.8996
+          ],
+          "ci95_mean": [
+            0.8035,
+            0.8073
+          ]
+        },
+        "human_review_pct": {
+          "mean": 61.12,
+          "std": 2.96,
+          "median": 61.68,
+          "ci95_empirical": [
+            52.48,
+            63.67
+          ],
+          "ci95_mean": [
+            60.94,
+            61.31
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0006,
+          "std": 0.0039,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0006
+          ],
+          "ci95_mean": [
+            0.0004,
+            0.0009
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0045,
+          "std": 0.0061,
+          "median": 0.0034,
+          "ci95_empirical": [
+            0.0,
+            0.0205
+          ],
+          "ci95_mean": [
+            0.0041,
+            0.0049
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 93.6,
+        "pct_splits_lat_fpr_le_alpha": 48.8
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0078,
+          "std": 0.0112,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0071,
+            0.0085
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0062,
+          "std": 0.0086,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0057,
+            0.0068
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": 0.16,
+          "std": 1.41,
+          "median": 0.0,
+          "ci95_empirical": [
+            -2.5,
+            3.33
+          ],
+          "ci95_mean": [
+            0.07,
+            0.24
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 0.96,
+          "std": 1.05,
+          "median": 0.61,
+          "ci95_empirical": [
+            0.0,
+            3.94
+          ],
+          "ci95_mean": [
+            0.89,
+            1.02
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 42.69,
+          "std": 4.08,
+          "median": 41.92,
+          "ci95_empirical": [
+            37.72,
+            51.71
+          ],
+          "ci95_mean": [
+            42.44,
+            42.94
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.808,
+          "std": 0.0307,
+          "median": 0.8038,
+          "ci95_empirical": [
+            0.7703,
+            0.9043
+          ],
+          "ci95_mean": [
+            0.8061,
+            0.8099
+          ]
+        },
+        "human_review_pct": {
+          "mean": 57.31,
+          "std": 4.08,
+          "median": 58.08,
+          "ci95_empirical": [
+            48.29,
+            62.28
+          ],
+          "ci95_mean": [
+            57.06,
+            57.56
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0049,
+          "std": 0.0063,
+          "median": 0.0048,
+          "ci95_empirical": [
+            0.0,
+            0.0193
+          ],
+          "ci95_mean": [
+            0.0045,
+            0.0053
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0069,
+          "std": 0.0068,
+          "median": 0.0034,
+          "ci95_empirical": [
+            0.0,
+            0.024
+          ],
+          "ci95_mean": [
+            0.0065,
+            0.0073
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 52.3,
+        "pct_splits_lat_fpr_le_alpha": 48.8
+      }
+    },
+    "0.01": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0025,
+          "std": 0.0098,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0019,
+            0.0031
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.006,
+          "std": 0.0078,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0055,
+            0.0065
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.35,
+          "std": 1.27,
+          "median": 0.0,
+          "ci95_empirical": [
+            -3.03,
+            3.33
+          ],
+          "ci95_mean": [
+            -0.43,
+            -0.28
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 0.78,
+          "std": 1.05,
+          "median": 0.61,
+          "ci95_empirical": [
+            0.0,
+            3.33
+          ],
+          "ci95_mean": [
+            0.72,
+            0.85
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 38.88,
+          "std": 2.96,
+          "median": 38.32,
+          "ci95_empirical": [
+            36.33,
+            47.52
+          ],
+          "ci95_mean": [
+            38.69,
+            39.06
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.8054,
+          "std": 0.0305,
+          "median": 0.799,
+          "ci95_empirical": [
+            0.7656,
+            0.8996
+          ],
+          "ci95_mean": [
+            0.8035,
+            0.8073
+          ]
+        },
+        "human_review_pct": {
+          "mean": 61.12,
+          "std": 2.96,
+          "median": 61.68,
+          "ci95_empirical": [
+            52.48,
+            63.67
+          ],
+          "ci95_mean": [
+            60.94,
+            61.31
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0006,
+          "std": 0.0039,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0006
+          ],
+          "ci95_mean": [
+            0.0004,
+            0.0009
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0045,
+          "std": 0.0061,
+          "median": 0.0034,
+          "ci95_empirical": [
+            0.0,
+            0.0205
+          ],
+          "ci95_mean": [
+            0.0041,
+            0.0049
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 93.6,
+        "pct_splits_lat_fpr_le_alpha": 73.3
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0078,
+          "std": 0.0112,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0071,
+            0.0085
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0062,
+          "std": 0.0086,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0057,
+            0.0068
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": 0.16,
+          "std": 1.41,
+          "median": 0.0,
+          "ci95_empirical": [
+            -2.5,
+            3.33
+          ],
+          "ci95_mean": [
+            0.07,
+            0.24
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 0.96,
+          "std": 1.05,
+          "median": 0.61,
+          "ci95_empirical": [
+            0.0,
+            3.94
+          ],
+          "ci95_mean": [
+            0.89,
+            1.02
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 42.69,
+          "std": 4.08,
+          "median": 41.92,
+          "ci95_empirical": [
+            37.72,
+            51.71
+          ],
+          "ci95_mean": [
+            42.44,
+            42.94
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.808,
+          "std": 0.0307,
+          "median": 0.8038,
+          "ci95_empirical": [
+            0.7703,
+            0.9043
+          ],
+          "ci95_mean": [
+            0.8061,
+            0.8099
+          ]
+        },
+        "human_review_pct": {
+          "mean": 57.31,
+          "std": 4.08,
+          "median": 58.08,
+          "ci95_empirical": [
+            48.29,
+            62.28
+          ],
+          "ci95_mean": [
+            57.06,
+            57.56
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0049,
+          "std": 0.0063,
+          "median": 0.0048,
+          "ci95_empirical": [
+            0.0,
+            0.0193
+          ],
+          "ci95_mean": [
+            0.0045,
+            0.0053
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0069,
+          "std": 0.0068,
+          "median": 0.0034,
+          "ci95_empirical": [
+            0.0,
+            0.024
+          ],
+          "ci95_mean": [
+            0.0065,
+            0.0073
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 74.6,
+        "pct_splits_lat_fpr_le_alpha": 73.3
+      }
+    },
+    "0.02": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0025,
+          "std": 0.0098,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0019,
+            0.0031
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0107,
+          "std": 0.009,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0102,
+            0.0113
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.83,
+          "std": 1.32,
+          "median": -0.61,
+          "ci95_empirical": [
+            -3.03,
+            2.91
+          ],
+          "ci95_mean": [
+            -0.91,
+            -0.74
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 1.18,
+          "std": 1.02,
+          "median": 1.21,
+          "ci95_empirical": [
+            0.0,
+            3.03
+          ],
+          "ci95_mean": [
+            1.12,
+            1.24
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 50.69,
+          "std": 17.22,
+          "median": 46.51,
+          "ci95_empirical": [
+            36.93,
+            92.61
+          ],
+          "ci95_mean": [
+            49.63,
+            51.76
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.8054,
+          "std": 0.0305,
+          "median": 0.799,
+          "ci95_empirical": [
+            0.7656,
+            0.8996
+          ],
+          "ci95_mean": [
+            0.8035,
+            0.8073
+          ]
+        },
+        "human_review_pct": {
+          "mean": 49.31,
+          "std": 17.22,
+          "median": 53.49,
+          "ci95_empirical": [
+            7.39,
+            63.07
+          ],
+          "ci95_mean": [
+            48.24,
+            50.37
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0102,
+          "std": 0.0112,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0287
+          ],
+          "ci95_mean": [
+            0.0095,
+            0.0109
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0072,
+          "std": 0.0067,
+          "median": 0.0068,
+          "ci95_empirical": [
+            0.0,
+            0.024
+          ],
+          "ci95_mean": [
+            0.0067,
+            0.0076
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 93.6,
+        "pct_splits_lat_fpr_le_alpha": 82.2
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0078,
+          "std": 0.0112,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0394
+          ],
+          "ci95_mean": [
+            0.0071,
+            0.0085
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0121,
+          "std": 0.0121,
+          "median": 0.0061,
+          "ci95_empirical": [
+            0.0,
+            0.0424
+          ],
+          "ci95_mean": [
+            0.0113,
+            0.0128
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.43,
+          "std": 1.63,
+          "median": -0.42,
+          "ci95_empirical": [
+            -3.64,
+            2.91
+          ],
+          "ci95_mean": [
+            -0.53,
+            -0.33
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 1.21,
+          "std": 1.16,
+          "median": 0.85,
+          "ci95_empirical": [
+            0.0,
+            4.24
+          ],
+          "ci95_mean": [
+            1.14,
+            1.28
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 56.56,
+          "std": 15.1,
+          "median": 51.0,
+          "ci95_empirical": [
+            41.52,
+            93.01
+          ],
+          "ci95_mean": [
+            55.62,
+            57.5
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.808,
+          "std": 0.0307,
+          "median": 0.8038,
+          "ci95_empirical": [
+            0.7703,
+            0.9043
+          ],
+          "ci95_mean": [
+            0.8061,
+            0.8099
+          ]
+        },
+        "human_review_pct": {
+          "mean": 43.44,
+          "std": 15.1,
+          "median": 49.0,
+          "ci95_empirical": [
+            6.99,
+            58.48
+          ],
+          "ci95_mean": [
+            42.5,
+            44.38
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0136,
+          "std": 0.0101,
+          "median": 0.0096,
+          "ci95_empirical": [
+            0.0,
+            0.0335
+          ],
+          "ci95_mean": [
+            0.0129,
+            0.0142
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0102,
+          "std": 0.0085,
+          "median": 0.0103,
+          "ci95_empirical": [
+            0.0,
+            0.0308
+          ],
+          "ci95_mean": [
+            0.0097,
+            0.0107
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 86.7,
+        "pct_splits_lat_fpr_le_alpha": 82.2
+      }
+    },
+    "0.03": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0101,
+          "std": 0.0165,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0551
+          ],
+          "ci95_mean": [
+            0.0091,
+            0.0111
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0137,
+          "std": 0.0082,
+          "median": 0.0152,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0132,
+            0.0142
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.36,
+          "std": 1.82,
+          "median": -0.61,
+          "ci95_empirical": [
+            -2.44,
+            4.12
+          ],
+          "ci95_mean": [
+            -0.47,
+            -0.25
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 1.54,
+          "std": 1.04,
+          "median": 1.76,
+          "ci95_empirical": [
+            0.0,
+            4.12
+          ],
+          "ci95_mean": [
+            1.48,
+            1.61
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 79.65,
+          "std": 19.42,
+          "median": 91.62,
+          "ci95_empirical": [
+            41.5,
+            100.0
+          ],
+          "ci95_mean": [
+            78.45,
+            80.85
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.832,
+          "std": 0.0563,
+          "median": 0.8086,
+          "ci95_empirical": [
+            0.7703,
+            0.9809
+          ],
+          "ci95_mean": [
+            0.8285,
+            0.8355
+          ]
+        },
+        "human_review_pct": {
+          "mean": 20.35,
+          "std": 19.42,
+          "median": 8.38,
+          "ci95_empirical": [
+            0.0,
+            58.5
+          ],
+          "ci95_mean": [
+            19.15,
+            21.55
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0182,
+          "std": 0.0086,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0,
+            0.0335
+          ],
+          "ci95_mean": [
+            0.0177,
+            0.0188
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0121,
+          "std": 0.0086,
+          "median": 0.0103,
+          "ci95_empirical": [
+            0.0,
+            0.0308
+          ],
+          "ci95_mean": [
+            0.0116,
+            0.0127
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 82.3,
+        "pct_splits_lat_fpr_le_alpha": 96.8
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.015,
+          "std": 0.015,
+          "median": 0.0079,
+          "ci95_empirical": [
+            0.0,
+            0.0551
+          ],
+          "ci95_mean": [
+            0.0141,
+            0.0159
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0176,
+          "std": 0.0141,
+          "median": 0.0152,
+          "ci95_empirical": [
+            0.0,
+            0.0545
+          ],
+          "ci95_mean": [
+            0.0167,
+            0.0185
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.26,
+          "std": 2.03,
+          "median": -0.42,
+          "ci95_empirical": [
+            -4.31,
+            4.12
+          ],
+          "ci95_mean": [
+            -0.39,
+            -0.14
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 1.56,
+          "std": 1.33,
+          "median": 1.21,
+          "ci95_empirical": [
+            0.0,
+            4.91
+          ],
+          "ci95_mean": [
+            1.48,
+            1.64
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 82.06,
+          "std": 16.81,
+          "median": 92.22,
+          "ci95_empirical": [
+            49.9,
+            100.0
+          ],
+          "ci95_mean": [
+            81.02,
+            83.1
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.8359,
+          "std": 0.0556,
+          "median": 0.8134,
+          "ci95_empirical": [
+            0.7751,
+            0.9809
+          ],
+          "ci95_mean": [
+            0.8324,
+            0.8393
+          ]
+        },
+        "human_review_pct": {
+          "mean": 17.94,
+          "std": 16.81,
+          "median": 7.78,
+          "ci95_empirical": [
+            0.0,
+            50.1
+          ],
+          "ci95_mean": [
+            16.9,
+            18.98
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0209,
+          "std": 0.0111,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0,
+            0.0431
+          ],
+          "ci95_mean": [
+            0.0202,
+            0.0216
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0165,
+          "std": 0.0105,
+          "median": 0.0137,
+          "ci95_empirical": [
+            0.0,
+            0.0411
+          ],
+          "ci95_mean": [
+            0.0158,
+            0.0171
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 82.3,
+        "pct_splits_lat_fpr_le_alpha": 78.9
+      }
+    },
+    "0.05": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0321,
+          "std": 0.0152,
+          "median": 0.0394,
+          "ci95_empirical": [
+            0.0,
+            0.0551
+          ],
+          "ci95_mean": [
+            0.0311,
+            0.033
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.015,
+          "std": 0.0068,
+          "median": 0.0152,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0146,
+            0.0155
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": 1.7,
+          "std": 1.65,
+          "median": 1.94,
+          "ci95_empirical": [
+            -1.46,
+            4.48
+          ],
+          "ci95_mean": [
+            1.6,
+            1.81
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 1.99,
+          "std": 1.29,
+          "median": 1.94,
+          "ci95_empirical": [
+            0.06,
+            4.48
+          ],
+          "ci95_mean": [
+            1.91,
+            2.07
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 99.17,
+          "std": 1.48,
+          "median": 100.0,
+          "ci95_empirical": [
+            95.81,
+            100.0
+          ],
+          "ci95_mean": [
+            99.08,
+            99.26
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.9599,
+          "std": 0.0376,
+          "median": 0.9761,
+          "ci95_empirical": [
+            0.8804,
+            0.9952
+          ],
+          "ci95_mean": [
+            0.9575,
+            0.9622
+          ]
+        },
+        "human_review_pct": {
+          "mean": 0.83,
+          "std": 1.48,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            4.19
+          ],
+          "ci95_mean": [
+            0.74,
+            0.92
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0205,
+          "std": 0.0088,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0048,
+            0.0431
+          ],
+          "ci95_mean": [
+            0.02,
+            0.0211
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0224,
+          "std": 0.0077,
+          "median": 0.024,
+          "ci95_empirical": [
+            0.0068,
+            0.0343
+          ],
+          "ci95_mean": [
+            0.022,
+            0.0229
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 91.8,
+        "pct_splits_lat_fpr_le_alpha": 100.0
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.039,
+          "std": 0.0249,
+          "median": 0.0394,
+          "ci95_empirical": [
+            0.0,
+            0.0945
+          ],
+          "ci95_mean": [
+            0.0374,
+            0.0405
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0421,
+          "std": 0.0221,
+          "median": 0.0394,
+          "ci95_empirical": [
+            0.0061,
+            0.0909
+          ],
+          "ci95_mean": [
+            0.0408,
+            0.0435
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.31,
+          "std": 3.3,
+          "median": -0.49,
+          "ci95_empirical": [
+            -6.37,
+            6.54
+          ],
+          "ci95_mean": [
+            -0.52,
+            -0.11
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 2.63,
+          "std": 2.02,
+          "median": 2.24,
+          "ci95_empirical": [
+            0.12,
+            7.27
+          ],
+          "ci95_mean": [
+            2.51,
+            2.76
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 99.28,
+          "std": 1.28,
+          "median": 100.0,
+          "ci95_empirical": [
+            96.41,
+            100.0
+          ],
+          "ci95_mean": [
+            99.2,
+            99.36
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.961,
+          "std": 0.0356,
+          "median": 0.9761,
+          "ci95_empirical": [
+            0.8852,
+            0.9952
+          ],
+          "ci95_mean": [
+            0.9588,
+            0.9632
+          ]
+        },
+        "human_review_pct": {
+          "mean": 0.72,
+          "std": 1.28,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            3.59
+          ],
+          "ci95_mean": [
+            0.64,
+            0.8
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0221,
+          "std": 0.0099,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0048,
+            0.0478
+          ],
+          "ci95_mean": [
+            0.0215,
+            0.0227
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0408,
+          "std": 0.0167,
+          "median": 0.0377,
+          "ci95_empirical": [
+            0.0137,
+            0.0753
+          ],
+          "ci95_mean": [
+            0.0397,
+            0.0418
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 72.1,
+        "pct_splits_lat_fpr_le_alpha": 71.0
+      }
+    },
+    "0.1": {
+      "probability": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0351,
+          "std": 0.0119,
+          "median": 0.0394,
+          "ci95_empirical": [
+            0.0079,
+            0.0551
+          ],
+          "ci95_mean": [
+            0.0344,
+            0.0358
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.015,
+          "std": 0.0068,
+          "median": 0.0152,
+          "ci95_empirical": [
+            0.0,
+            0.0303
+          ],
+          "ci95_mean": [
+            0.0146,
+            0.0155
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": 2.01,
+          "std": 1.35,
+          "median": 2.12,
+          "ci95_empirical": [
+            -0.85,
+            4.48
+          ],
+          "ci95_mean": [
+            1.92,
+            2.09
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 2.09,
+          "std": 1.22,
+          "median": 2.12,
+          "ci95_empirical": [
+            0.12,
+            4.48
+          ],
+          "ci95_mean": [
+            2.01,
+            2.17
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "median": 100.0,
+          "ci95_empirical": [
+            100.0,
+            100.0
+          ],
+          "ci95_mean": [
+            100.0,
+            100.0
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.9809,
+          "std": 0.0066,
+          "median": 0.9809,
+          "ci95_empirical": [
+            0.9713,
+            0.9952
+          ],
+          "ci95_mean": [
+            0.9805,
+            0.9813
+          ]
+        },
+        "human_review_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0
+          ],
+          "ci95_mean": [
+            0.0,
+            0.0
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0191,
+          "std": 0.0066,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0048,
+            0.0287
+          ],
+          "ci95_mean": [
+            0.0187,
+            0.0195
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0238,
+          "std": 0.0065,
+          "median": 0.024,
+          "ci95_empirical": [
+            0.0103,
+            0.0343
+          ],
+          "ci95_mean": [
+            0.0234,
+            0.0242
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 100.0,
+        "pct_splits_lat_fpr_le_alpha": 100.0
+      },
+      "rank_smoothed": {
+        "n_splits": 1000,
+        "bangla_clean_fpr": {
+          "mean": 0.0863,
+          "std": 0.0368,
+          "median": 0.0866,
+          "ci95_empirical": [
+            0.0236,
+            0.1654
+          ],
+          "ci95_mean": [
+            0.0841,
+            0.0886
+          ]
+        },
+        "latin_clean_fpr": {
+          "mean": 0.0926,
+          "std": 0.0329,
+          "median": 0.0909,
+          "ci95_empirical": [
+            0.0364,
+            0.1697
+          ],
+          "ci95_mean": [
+            0.0906,
+            0.0947
+          ]
+        },
+        "fpr_parity_gap_pp": {
+          "mean": -0.63,
+          "std": 4.88,
+          "median": -0.97,
+          "ci95_empirical": [
+            -9.88,
+            9.5
+          ],
+          "ci95_mean": [
+            -0.93,
+            -0.33
+          ]
+        },
+        "abs_fpr_parity_gap_pp": {
+          "mean": 3.93,
+          "std": 2.97,
+          "median": 3.33,
+          "ci95_empirical": [
+            0.19,
+            11.14
+          ],
+          "ci95_mean": [
+            3.74,
+            4.11
+          ]
+        },
+        "auto_triage_rate_pct": {
+          "mean": 100.0,
+          "std": 0.0,
+          "median": 100.0,
+          "ci95_empirical": [
+            100.0,
+            100.0
+          ],
+          "ci95_mean": [
+            100.0,
+            100.0
+          ]
+        },
+        "auto_flag_recall": {
+          "mean": 0.9809,
+          "std": 0.0066,
+          "median": 0.9809,
+          "ci95_empirical": [
+            0.9713,
+            0.9952
+          ],
+          "ci95_mean": [
+            0.9805,
+            0.9813
+          ]
+        },
+        "human_review_pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "ci95_empirical": [
+            0.0,
+            0.0
+          ],
+          "ci95_mean": [
+            0.0,
+            0.0
+          ]
+        },
+        "missed_fraud_rate": {
+          "mean": 0.0191,
+          "std": 0.0066,
+          "median": 0.0191,
+          "ci95_empirical": [
+            0.0048,
+            0.0287
+          ],
+          "ci95_mean": [
+            0.0187,
+            0.0195
+          ]
+        },
+        "false_block_rate": {
+          "mean": 0.0899,
+          "std": 0.0248,
+          "median": 0.089,
+          "ci95_empirical": [
+            0.0445,
+            0.1438
+          ],
+          "ci95_mean": [
+            0.0884,
+            0.0914
+          ]
+        },
+        "pct_splits_bn_fpr_le_alpha": 66.4,
+        "pct_splits_lat_fpr_le_alpha": 61.9
+      }
+    }
+  }
+}

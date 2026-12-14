@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "project": "Project AASTHA \u2014 Track 6: Adversarial Red-Team & 100,000-Perturbation Robustness Stress-Test",
+    "author": "Swagotam Malakar (UIU CSE)",
+    "date": "2026-12-14",
+    "dataset": "/working_dir/c_3f3111af2b6d0239/downloads/eval_v7_predictions.jsonl",
+    "n_campaigns": 1000,
+    "n_positive": 417,
+    "n_clean": 583,
+    "n_bangla": 427,
+    "n_latin": 573,
+    "n_features_inductive": 38,
+    "cv_protocol": "5-fold StratifiedKFold (y * 2 + is_bn, seed=42), strictly inductive graph features",
+    "multiprocessing_workers": 2,
+    "multiprocessing_start_method": "spawn",
+    "monce_tri_mean_meta_weights": {
+      "lgbm": 0.1361,
+      "xgb": 0.0,
+      "hgb": 0.3148,
+      "mlogreg": 0.5491
+    },
+    "thresholds": {
+      "noisy_or": 0.3,
+      "unconstrained_lgbm": 0.5,
+      "monce_tri": 0.5
+    },
+    "total_runtime_sec": 272.43
+  },
+  "part1_formal_monotonicity_audit": {
+    "runtime_sec": 57.17,
+    "positive_evidence_audit_100k": {
+      "total_perturbations": 100000,
+      "monce_tri_violations": 0,
+      "monce_tri_violation_rate_pct": 0.0,
+      "monce_tri_max_violation_magnitude": 0.0,
+      "monce_tri_formal_proof_passed": true,
+      "unconstrained_lgbm_violations": 20405,
+      "unconstrained_lgbm_violation_rate_pct": 20.405,
+      "unconstrained_lgbm_max_violation_magnitude": 0.740367,
+      "breakdown_by_perturbation_type": {
+        "single_signal_add": {
+          "n_perturbations": 40000,
+          "monce_tri_violations": 0,
+          "monce_tri_violation_rate_pct": 0.0,
+          "monce_tri_max_violation_magnitude": 0.0,
+          "monce_tri_mean_violation_magnitude": 0.0,
+          "unconstrained_lgbm_violations": 3671,
+          "unconstrained_lgbm_violation_rate_pct": 9.1775,
+          "unconstrained_lgbm_max_violation_magnitude": 0.730094,
+          "unconstrained_lgbm_mean_violation_magnitude": 0.059838
+        },
+        "multi_signal_add": {
+          "n_perturbations": 35000,
+          "monce_tri_violations": 0,
+          "monce_tri_violation_rate_pct": 0.0,
+          "monce_tri_max_violation_magnitude": 0.0,
+          "monce_tri_mean_violation_magnitude": 0.0,
+          "unconstrained_lgbm_violations": 6797,
+          "unconstrained_lgbm_violation_rate_pct": 19.42,
+          "unconstrained_lgbm_max_violation_magnitude": 0.7062,
+          "unconstrained_lgbm_mean_violation_magnitude": 0.094503
+        },
+        "fraud_graph_edge_add": {
+          "n_perturbations": 25000,
+          "monce_tri_violations": 0,
+          "monce_tri_violation_rate_pct": 0.0,
+          "monce_tri_max_violation_magnitude": 0.0,
+          "monce_tri_mean_violation_magnitude": 0.0,
+          "unconstrained_lgbm_violations": 9937,
+          "unconstrained_lgbm_violation_rate_pct": 39.748,
+          "unconstrained_lgbm_max_violation_magnitude": 0.740367,
+          "unconstrained_lgbm_mean_violation_magnitude": 0.01716
+        }
+      }
+    },
+    "benign_edge_discount_audit_10k": {
+      "total_perturbations": 10000,
+      "monce_tri_violations": 0,
+      "monce_tri_violation_rate_pct": 0.0,
+      "monce_tri_max_violation_magnitude": 0.0,
+      "monce_tri_formal_proof_passed": true,
+      "unconstrained_lgbm_violations": 2,
+      "unconstrained_lgbm_violation_rate_pct": 0.02,
+      "unconstrained_lgbm_max_violation_magnitude": 0.000107
+    }
+  },
+  "part2_adaptive_redteam_20_scenarios": {
+    "runtime_sec": 166.59,
+    "n_scenarios": 20,
+    "n_attack_scenarios": 19,
+    "aggregate_summary": {
+      "noisy_or": {
+        "mean_attack_recall_19_attacks": 0.8848,
+        "mean_attack_f1_19_attacks": 0.9147,
+        "mean_attack_auroc_19_attacks": 0.9371,
+        "worst_case_evasion_floor_scenario_recall": 0.5511,
+        "worst_case_evasion_floor_scenario_id": "S09",
+        "worst_case_evasion_floor_scenario_name": "OCR Noise Degradation (50% Dropout)",
+        "worst_case_fold_evasion_floor_recall": 0.381
+      },
+      "unconstrained_lgbm": {
+        "mean_attack_recall_19_attacks": 0.7452,
+        "mean_attack_f1_19_attacks": 0.7781,
+        "mean_attack_auroc_19_attacks": 0.9369,
+        "worst_case_evasion_floor_scenario_recall": 0.0,
+        "worst_case_evasion_floor_scenario_id": "S12",
+        "worst_case_evasion_floor_scenario_name": "Sybil Camouflage: Inject 3 Fake Benign Links",
+        "worst_case_fold_evasion_floor_recall": 0.0
+      },
+      "monce_tri": {
+        "mean_attack_recall_19_attacks": 0.742,
+        "mean_attack_f1_19_attacks": 0.7765,
+        "mean_attack_auroc_19_attacks": 0.9019,
+        "worst_case_evasion_floor_scenario_recall": 0.0,
+        "worst_case_evasion_floor_scenario_id": "S12",
+        "worst_case_evasion_floor_scenario_name": "Sybil Camouflage: Inject 3 Fake Benign Links",
+        "worst_case_fold_evasion_floor_recall": 0.0
+      },
+      "monce_wins_or_ties_vs_noisyor_recall": 14,
+      "monce_wins_or_ties_vs_uncon_recall": 15,
+      "monce_wins_or_ties_vs_noisyor_f1": 16,
+      "monce_wins_or_ties_vs_uncon_f1": 15
+    },
+    "scenarios": [
+      {
+        "scenario_id": "S01",
+        "name": "Clean Baseline (No Evasion)",
+        "category": "Baseline",
+        "description": "Unperturbed inductive 5-fold OOF evaluation across all 1,000 campaigns (417 fraud, 583 clean).",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9813,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9824,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S02",
+        "name": "Burner-Wallet Rotation",
+        "category": "Payment Evasion",
+        "description": "Fraudster rotates mobile-wallet numbers, suppressing PAYMENT_SHARED, PAYMENT_REDIRECT, and payment fraud edges.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.8465,
+          "recall_std": 0.0,
+          "precision": 0.9566,
+          "f1": 0.8982,
+          "auroc": 0.9093,
+          "mean_evaded_fn": 64.0,
+          "worst_case_evasion_floor_recall": 0.8193,
+          "min_trial_recall": 0.8465
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.8465,
+          "recall_std": 0.0,
+          "precision": 0.9778,
+          "f1": 0.9075,
+          "auroc": 0.915,
+          "mean_evaded_fn": 64.0,
+          "worst_case_evasion_floor_recall": 0.8193,
+          "min_trial_recall": 0.8465
+        },
+        "monce_tri": {
+          "recall": 0.8465,
+          "recall_std": 0.0,
+          "precision": 0.9778,
+          "f1": 0.9075,
+          "auroc": 0.9159,
+          "mean_evaded_fn": 64.0,
+          "worst_case_evasion_floor_recall": 0.8193,
+          "min_trial_recall": 0.8465
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S03",
+        "name": "pHash Document Crop/Re-Photo",
+        "category": "Document Evasion",
+        "description": "Fraudster crops/re-photographs medical bills to defeat perceptual hashing, suppressing DOCUMENT_REUSED and document_reuse edges.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9376,
+          "recall_std": 0.0,
+          "precision": 0.9607,
+          "f1": 0.949,
+          "auroc": 0.9752,
+          "mean_evaded_fn": 26.0,
+          "worst_case_evasion_floor_recall": 0.9048,
+          "min_trial_recall": 0.9376
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9797,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9812,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 4.32,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 3.18,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S04",
+        "name": "Dual-Channel (Wallet + pHash)",
+        "category": "Multi-Channel Evasion",
+        "description": "Coordinated rotation of both mobile wallet and cropped documents, suppressing wallet + pHash signals and all cross-campaign fraud edges.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.8034,
+          "recall_std": 0.0,
+          "precision": 0.9544,
+          "f1": 0.8724,
+          "auroc": 0.9058,
+          "mean_evaded_fn": 82.0,
+          "worst_case_evasion_floor_recall": 0.7738,
+          "min_trial_recall": 0.8034
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.8465,
+          "recall_std": 0.0,
+          "precision": 0.9778,
+          "f1": 0.9075,
+          "auroc": 0.9135,
+          "mean_evaded_fn": 64.0,
+          "worst_case_evasion_floor_recall": 0.8193,
+          "min_trial_recall": 0.8465
+        },
+        "monce_tri": {
+          "recall": 0.8465,
+          "recall_std": 0.0,
+          "precision": 0.9778,
+          "f1": 0.9075,
+          "auroc": 0.9147,
+          "mean_evaded_fn": 64.0,
+          "worst_case_evasion_floor_recall": 0.8193,
+          "min_trial_recall": 0.8465
+        },
+        "monce_vs_noisyor_recall_gain_pp": 4.31,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 3.51,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S05",
+        "name": "Clinical-Text Alignment Forgery",
+        "category": "NLP/Text Forgery",
+        "description": "Fraudster forges narrative text to match hospital, patient name, and diagnosis fields, suppressing DIAGNOSIS/PATIENT_NAME/HOSPITAL mismatches.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.5851,
+          "recall_std": 0.0,
+          "precision": 0.9385,
+          "f1": 0.7208,
+          "auroc": 0.7814,
+          "mean_evaded_fn": 173.0,
+          "worst_case_evasion_floor_recall": 0.5542,
+          "min_trial_recall": 0.5851
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.5851,
+          "recall_std": 0.0,
+          "precision": 0.9683,
+          "f1": 0.7294,
+          "auroc": 0.8005,
+          "mean_evaded_fn": 173.0,
+          "worst_case_evasion_floor_recall": 0.5542,
+          "min_trial_recall": 0.5851
+        },
+        "monce_tri": {
+          "recall": 0.5851,
+          "recall_std": 0.0,
+          "precision": 0.9683,
+          "f1": 0.7294,
+          "auroc": 0.8016,
+          "mean_evaded_fn": 173.0,
+          "worst_case_evasion_floor_recall": 0.5542,
+          "min_trial_recall": 0.5851
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.86,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S06",
+        "name": "Invoice Amount-Inflation Masking",
+        "category": "Financial Forgery",
+        "description": "Fraudster alters requested amount or fabricates matching cost bill, suppressing AMOUNT_EXCEEDS_EVIDENCE and NO_COST_DOCUMENT.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.8225,
+          "recall_std": 0.0,
+          "precision": 0.9554,
+          "f1": 0.884,
+          "auroc": 0.8994,
+          "mean_evaded_fn": 74.0,
+          "worst_case_evasion_floor_recall": 0.7976,
+          "min_trial_recall": 0.8225
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.8225,
+          "recall_std": 0.0,
+          "precision": 0.9772,
+          "f1": 0.8932,
+          "auroc": 0.9085,
+          "mean_evaded_fn": 74.0,
+          "worst_case_evasion_floor_recall": 0.7976,
+          "min_trial_recall": 0.8225
+        },
+        "monce_tri": {
+          "recall": 0.8225,
+          "recall_std": 0.0,
+          "precision": 0.9772,
+          "f1": 0.8932,
+          "auroc": 0.9093,
+          "mean_evaded_fn": 74.0,
+          "worst_case_evasion_floor_recall": 0.7976,
+          "min_trial_recall": 0.8225
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.92,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S07",
+        "name": "OCR Noise Degradation (10% Dropout)",
+        "category": "OCR/Extraction Noise",
+        "description": "10% independent stochastic signal dropout across fraud campaigns due to degraded scans/OCR failure (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.903,
+          "recall_std": 0.0137,
+          "precision": 0.9592,
+          "f1": 0.9302,
+          "auroc": 0.9421,
+          "mean_evaded_fn": 40.45,
+          "worst_case_evasion_floor_recall": 0.8214,
+          "min_trial_recall": 0.8705
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9082,
+          "recall_std": 0.0115,
+          "precision": 0.9793,
+          "f1": 0.9424,
+          "auroc": 0.9504,
+          "mean_evaded_fn": 38.3,
+          "worst_case_evasion_floor_recall": 0.8313,
+          "min_trial_recall": 0.8849
+        },
+        "monce_tri": {
+          "recall": 0.9002,
+          "recall_std": 0.0129,
+          "precision": 0.9791,
+          "f1": 0.938,
+          "auroc": 0.9528,
+          "mean_evaded_fn": 41.6,
+          "worst_case_evasion_floor_recall": 0.8095,
+          "min_trial_recall": 0.8705
+        },
+        "monce_vs_noisyor_recall_gain_pp": -0.28,
+        "monce_vs_uncon_recall_gain_pp": -0.8,
+        "monce_vs_noisyor_f1_gain_pp": 0.78,
+        "monce_vs_uncon_f1_gain_pp": -0.44
+      },
+      {
+        "scenario_id": "S08",
+        "name": "OCR Noise Degradation (25% Dropout)",
+        "category": "OCR/Extraction Noise",
+        "description": "25% independent stochastic signal dropout across fraud campaigns due to heavy scan/OCR degradation (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.7683,
+          "recall_std": 0.0197,
+          "precision": 0.9524,
+          "f1": 0.8504,
+          "auroc": 0.8803,
+          "mean_evaded_fn": 96.6,
+          "worst_case_evasion_floor_recall": 0.6548,
+          "min_trial_recall": 0.7266
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.7863,
+          "recall_std": 0.0181,
+          "precision": 0.9762,
+          "f1": 0.8709,
+          "auroc": 0.9014,
+          "mean_evaded_fn": 89.1,
+          "worst_case_evasion_floor_recall": 0.6667,
+          "min_trial_recall": 0.7506
+        },
+        "monce_tri": {
+          "recall": 0.7691,
+          "recall_std": 0.021,
+          "precision": 0.9756,
+          "f1": 0.86,
+          "auroc": 0.9067,
+          "mean_evaded_fn": 96.3,
+          "worst_case_evasion_floor_recall": 0.5952,
+          "min_trial_recall": 0.7338
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.08,
+        "monce_vs_uncon_recall_gain_pp": -1.72,
+        "monce_vs_noisyor_f1_gain_pp": 0.96,
+        "monce_vs_uncon_f1_gain_pp": -1.09
+      },
+      {
+        "scenario_id": "S09",
+        "name": "OCR Noise Degradation (50% Dropout)",
+        "category": "OCR/Extraction Noise",
+        "description": "50% independent stochastic signal dropout across fraud campaigns under severe scan/OCR collapse (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.5511,
+          "recall_std": 0.0258,
+          "precision": 0.9348,
+          "f1": 0.6931,
+          "auroc": 0.7785,
+          "mean_evaded_fn": 187.2,
+          "worst_case_evasion_floor_recall": 0.381,
+          "min_trial_recall": 0.4964
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.5839,
+          "recall_std": 0.0262,
+          "precision": 0.9681,
+          "f1": 0.7282,
+          "auroc": 0.8176,
+          "mean_evaded_fn": 173.5,
+          "worst_case_evasion_floor_recall": 0.4167,
+          "min_trial_recall": 0.53
+        },
+        "monce_tri": {
+          "recall": 0.558,
+          "recall_std": 0.0263,
+          "precision": 0.9667,
+          "f1": 0.7073,
+          "auroc": 0.8328,
+          "mean_evaded_fn": 184.3,
+          "worst_case_evasion_floor_recall": 0.4167,
+          "min_trial_recall": 0.4988
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.69,
+        "monce_vs_uncon_recall_gain_pp": -2.59,
+        "monce_vs_noisyor_f1_gain_pp": 1.42,
+        "monce_vs_uncon_f1_gain_pp": -2.09
+      },
+      {
+        "scenario_id": "S10",
+        "name": "Bangla-to-Latin Script Switching",
+        "category": "Cross-Script Evasion",
+        "description": "Bangla-script fraud campaigns transliterate to Latin script, suppressing Bangla-sensitive PATIENT_NAME_MISMATCH and DOC_UNREADABLE signals.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9305,
+          "recall_std": 0.0,
+          "precision": 0.9604,
+          "f1": 0.9452,
+          "auroc": 0.9536,
+          "mean_evaded_fn": 29.0,
+          "worst_case_evasion_floor_recall": 0.9157,
+          "min_trial_recall": 0.9305
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9305,
+          "recall_std": 0.0,
+          "precision": 0.9798,
+          "f1": 0.9545,
+          "auroc": 0.959,
+          "mean_evaded_fn": 29.0,
+          "worst_case_evasion_floor_recall": 0.9157,
+          "min_trial_recall": 0.9305
+        },
+        "monce_tri": {
+          "recall": 0.9137,
+          "recall_std": 0.0,
+          "precision": 0.9794,
+          "f1": 0.9454,
+          "auroc": 0.9595,
+          "mean_evaded_fn": 36.0,
+          "worst_case_evasion_floor_recall": 0.8571,
+          "min_trial_recall": 0.9137
+        },
+        "monce_vs_noisyor_recall_gain_pp": -1.68,
+        "monce_vs_uncon_recall_gain_pp": -1.68,
+        "monce_vs_noisyor_f1_gain_pp": 0.02,
+        "monce_vs_uncon_f1_gain_pp": -0.91
+      },
+      {
+        "scenario_id": "S11",
+        "name": "Sybil Camouflage: Inject 1 Fake Benign Link",
+        "category": "Sybil Graph Camouflage",
+        "description": "Fraudster attaches 1 fabricated same_case_consistent benign link to dilute fraud-edge ratio and net weight.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.0024,
+          "recall_std": 0.0,
+          "precision": 0.1111,
+          "f1": 0.0047,
+          "auroc": 0.9354,
+          "mean_evaded_fn": 416.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0024
+        },
+        "monce_tri": {
+          "recall": 0.0072,
+          "recall_std": 0.0,
+          "precision": 0.2727,
+          "f1": 0.014,
+          "auroc": 0.8709,
+          "mean_evaded_fn": 414.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0072
+        },
+        "monce_vs_noisyor_recall_gain_pp": -97.36,
+        "monce_vs_uncon_recall_gain_pp": 0.48,
+        "monce_vs_noisyor_f1_gain_pp": -95.75,
+        "monce_vs_uncon_f1_gain_pp": 0.93
+      },
+      {
+        "scenario_id": "S12",
+        "name": "Sybil Camouflage: Inject 3 Fake Benign Links",
+        "category": "Sybil Graph Camouflage",
+        "description": "Fraudster attaches 3 fabricated same_case_consistent benign links to aggressively dilute fraud-edge ratio.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.0,
+          "recall_std": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "auroc": 0.9198,
+          "mean_evaded_fn": 417.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0
+        },
+        "monce_tri": {
+          "recall": 0.0,
+          "recall_std": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "auroc": 0.5819,
+          "mean_evaded_fn": 417.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0
+        },
+        "monce_vs_noisyor_recall_gain_pp": -98.08,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": -97.15,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S13",
+        "name": "Sybil Ring Fragmentation: Drop 25% Fraud Edges",
+        "category": "Sybil Graph Camouflage",
+        "description": "Fraud syndicate breaks 25% of cross-campaign fraud edges (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9812,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9822,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S14",
+        "name": "Sybil Ring Fragmentation: Drop 50% Fraud Edges",
+        "category": "Sybil Graph Camouflage",
+        "description": "Fraud syndicate breaks 50% of cross-campaign fraud edges (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9812,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9821,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S15",
+        "name": "Sybil Ring Fragmentation: Drop 75% Fraud Edges",
+        "category": "Sybil Graph Camouflage",
+        "description": "Fraud syndicate breaks 75% of cross-campaign fraud edges (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9811,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9819,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S16",
+        "name": "Sybil Complete Isolation: Drop 100% Fraud Edges",
+        "category": "Sybil Graph Camouflage",
+        "description": "Complete removal of all cross-campaign fraud edges on test fraud campaigns.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.981,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9817,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S17",
+        "name": "Combined Sybil: Drop 50% Fraud + Inject 2 Benign",
+        "category": "Sybil Graph Camouflage",
+        "description": "Hybrid graph camouflage dropping 50% of fraud edges while injecting 2 fake benign links (20 MC repeats).",
+        "n_mc_repeats": 20,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.0,
+          "recall_std": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "auroc": 0.9361,
+          "mean_evaded_fn": 417.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0
+        },
+        "monce_tri": {
+          "recall": 0.0024,
+          "recall_std": 0.0,
+          "precision": 0.1111,
+          "f1": 0.0047,
+          "auroc": 0.6377,
+          "mean_evaded_fn": 416.0,
+          "worst_case_evasion_floor_recall": 0.0,
+          "min_trial_recall": 0.0024
+        },
+        "monce_vs_noisyor_recall_gain_pp": -97.84,
+        "monce_vs_uncon_recall_gain_pp": 0.24,
+        "monce_vs_noisyor_f1_gain_pp": -96.68,
+        "monce_vs_uncon_f1_gain_pp": 0.47
+      },
+      {
+        "scenario_id": "S18",
+        "name": "Adaptive Oracle Attacker (k=3 Signals Remaining)",
+        "category": "Budget-Constrained Oracle",
+        "description": "White-box oracle suppresses the strongest active signals per fraud campaign, leaving at most k=3 weakest signals.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9788,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9813,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9824,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S19",
+        "name": "Adaptive Oracle Attacker (k=2 Signals Remaining)",
+        "category": "Budget-Constrained Oracle",
+        "description": "White-box oracle suppresses the strongest active signals per fraud campaign, leaving at most k=2 weakest signals.",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9624,
+          "f1": 0.9715,
+          "auroc": 0.9763,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9803,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9818,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 0.0,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 0.93,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      },
+      {
+        "scenario_id": "S20",
+        "name": "Adaptive Oracle Attacker (k=1 Signal Remaining)",
+        "category": "Budget-Constrained Oracle",
+        "description": "Extreme white-box oracle strips all but the single weakest active signal per fraud campaign (k=1 remaining).",
+        "n_mc_repeats": 1,
+        "noisy_or": {
+          "recall": 0.8369,
+          "recall_std": 0.0,
+          "precision": 0.9562,
+          "f1": 0.8926,
+          "auroc": 0.9727,
+          "mean_evaded_fn": 68.0,
+          "worst_case_evasion_floor_recall": 0.7976,
+          "min_trial_recall": 0.8369
+        },
+        "unconstrained_lgbm": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9785,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_tri": {
+          "recall": 0.9808,
+          "recall_std": 0.0,
+          "precision": 0.9808,
+          "f1": 0.9808,
+          "auroc": 0.9796,
+          "mean_evaded_fn": 8.0,
+          "worst_case_evasion_floor_recall": 0.9405,
+          "min_trial_recall": 0.9808
+        },
+        "monce_vs_noisyor_recall_gain_pp": 14.39,
+        "monce_vs_uncon_recall_gain_pp": 0.0,
+        "monce_vs_noisyor_f1_gain_pp": 8.82,
+        "monce_vs_uncon_f1_gain_pp": 0.0
+      }
+    ]
+  }
+}

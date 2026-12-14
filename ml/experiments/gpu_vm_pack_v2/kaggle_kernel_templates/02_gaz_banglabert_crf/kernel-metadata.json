@@ -1,0 +1,17 @@
+{
+  "id": "swagotammalakar/aastha-v2-gaz-banglabert-crf-ner",
+  "title": "AASTHA v2 — Gazetteer-Augmented BanglaBERT + Linear-Chain CRF NER",
+  "code_file": "../../kaggle_02_gaz_banglabert_crf_ner.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "swagotammalakar/aastha-biscript-ner-gazetteer"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
