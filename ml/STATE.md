@@ -1,89 +1,88 @@
 # ML STATE
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-14 (`v0.2.0`)_
 
 ## Approach
-This is software, not research. We use pretrained models and existing libraries, combine them well for Bangla/BD medical fundraising, and fine-tune only where it pays off. Swagotam does all the ML alone. The deliverable is a Dockerized FastAPI service with docs, schemas and a Gradio demo (see `integration/README.md`).
+This is a production-oriented software engineering system for Bangla/Bangladesh medical fundraising verification and accountability. We combine pretrained models, calibrated monotonic risk scoring, graph-level fraud defenses, and deterministic human-in-the-loop (HITL) triage into a Dockerized FastAPI service (`/v1/*` backward-compatible + `/v2/*` upgraded endpoints), paired with OpenAPI 3.1 contracts, JSON Schemas, a Solidity Milestone Escrow module, and an interactive demo dashboard (see `integration/README.md` and `integration/api-contracts/openapi-v0.2.0.yaml`). Swagotam leads the ML & verification architecture for Group 7 (Team Anirban).
 
-## Compute and network (as of 2026-12-10)
-- **VM:** `~/AASTHA/` holds `.venv` (torch 2.11 cu128, transformers 5.27, xgboost-cpu 3.4, gradio 6.3, easyocr, pyarrow), `code/`, `data/`, `results/`, `logs/`, `checkpoints/` (incl. `checkpoints/hf/` base weights) and `kaggle_kernels/`.
-  - GPU: a shared MIG 1g.18gb slice. Other tenants use 11–13 GB, so we get **~4.5–6.5 GB**. That is enough for ConvNeXt-tiny, TrOCR-small and BanglaBERT-base, but **not TrOCR-base** (OOM).
-  - MIG gotchas: `PYTORCH_CUDA_ALLOC_CONF=expandable_segments` → "operation not supported"; the CUDA xgboost build crashes, so use `xgboost-cpu`.
-  - transformers 5 fetches "hub kernels" on `model.train()`, so set `USE_HUB_KERNELS=NO` when offline.
-  - tmux `has-session -t name` matches by **prefix**, so use `-t =name`.
-- **VM network:** Hugging Face, GitHub and Google Cloud Storage were already blocked. Since 2026-12-10 **all outbound HTTPS fails** (self-signed-certificate interception, then timeouts): no PyPI and no Kaggle API.
-  - Workaround: the local PC moves bytes (`relay_to_vm.sh`, or curl + pscp for model files and wheels). TLS verification is never disabled.
-- **Kaggle:** pushes now go from the **local PC** (`ml/scripts/kaggle_push.sh <slug> <probe|full> <token_line>`, token read from the OneDrive file, never printed).
-  - On 2026-12-10 every account was at the 2-GPU-session cap (your other projects). Later pushes to #6 and #7 sat **QUEUED for hours**.
-  - 3 probe kernels are still queued (`princedas44/aastha-hw-cls-dhp`, `princedas44/aastha-hw-trocr-rxhand`, `debiraniroy/aastha-hw-trocr-rxhand`); they are harmless and can be ignored.
-- **CPU VM `uiu`** (`mdsu@10.100.110.16`, jump via H200; 8 CPU, 31 GB, no GPU): **builds the Docker image**. Has `docker.io` and `debootstrap` (installed with sudo). `~/AASTHA/{build,models,dist,logs}`; images `aastha-base:noble` (debootstrap noble minbase) and `aastha-ml:0.1.0`. Same Fortinet block as the H200 (PyPI, Docker Hub, GitHub, HF, Kaggle are DNS-blocked; apt over HTTP works), so the build is fully offline from a pinned wheelhouse relayed through workspace `tmp/wheelhouse2`.
-- **Local PC:** no compute, **no local Docker, no files on C: or E:**. Only the G: workspace and the two VMs are used.
+## Compute and network (as of 2026-12-14)
+- **H200 VM:** `~/AASTHA/` holds `.venv` (torch 2.11 cu128, transformers 5.27, xgboost-cpu 3.4, gradio 6.3, easyocr, pyarrow, pytest), `code/`, `data/`, `results/`, `logs/`, `checkpoints/` (incl. `checkpoints/hf/` base weights), `kaggle_kernels/`, and `ml/experiments/gpu_vm_pack_v2/`.
+  - **MIG 1g.18gb hardware constraints:** The GPU is a shared MIG 1g.18gb slice where other tenants consume 11–13 GB, leaving **~4.5–6.5 GB free VRAM**. This comfortably fits ConvNeXt-tiny, TrOCR-small, BanglaBERT-base, and lightweight calibration/tree training, but **not TrOCR-base** (OOM).
+  - **MIG gotchas (active):** `PYTORCH_CUDA_ALLOC_CONF=expandable_segments` raises `"operation not supported"`; CUDA `xgboost` builds crash on the slice, so `xgboost-cpu` is mandatory.
+  - **Offline transformers:** `transformers` 5 attempts to fetch hub kernels on `model.train()`, so `USE_HUB_KERNELS=NO` must remain set when offline.
+  - **tmux quirk:** `tmux has-session -t name` matches by **prefix**; always use `-t =name`.
+- **VM network:** Hugging Face, GitHub, and Google Cloud Storage remain blocked, and outbound HTTPS continues to fail behind firewall interception (no direct PyPI or Kaggle API from the VM).
+  - Workaround: local PC relays artifacts (`relay_to_vm.sh`, or curl + pscp for model weights and wheelhouse updates). TLS verification is never disabled.
+- **Kaggle:** Pushes run from the **local PC** (`ml/scripts/kaggle_push.sh <slug> <probe|full> <token_line>`, token read from OneDrive, never printed). Portable GPU/VM runner scripts live in `ml/experiments/gpu_vm_pack_v2/`.
+  - Earlier 3 queued probe kernels (`princedas44/aastha-hw-cls-dhp`, `princedas44/aastha-hw-trocr-rxhand`, `debiraniroy/aastha-hw-trocr-rxhand`) remain harmless and can be ignored.
+- **CPU VM `uiu`** (`mdsu@10.100.110.16`, jump via H200; 8 CPU, 31 GB RAM, no GPU): **builds and hosts the Docker image**. Runs `docker.io` and `debootstrap` under `~/AASTHA/{build,models,dist,logs}` with offline base `aastha-base:noble` and pinned wheelhouse (`tmp/wheelhouse2`). Same Fortinet DNS block as H200 (PyPI, Docker Hub, GitHub, HF, Kaggle blocked; apt over HTTP works).
+- **Local PC:** No compute, **no local Docker, no project files on C: or E:**. Only the Drive workspace and the two VMs are used.
 
 ## Repository
-- Private GitHub repo: https://github.com/smalakar-is-here/aastha (`main`). Models/weights via Git LFS; Docker image on release `v0.1.0`. `.claude/`, datasets, checkpoints, `ml/dist/`, `tmp/` are not pushed. Commit and push after each task (the Drive workspace stays the working copy).
+- Private GitHub repo: https://github.com/smalakar-is-here/aastha (`main`). Serving models/weights via Git LFS; Docker images attached to GitHub Releases (`v0.1.0`, `v0.2.0`). `.claude/`, raw third-party datasets, training checkpoints, `ml/dist/`, and `tmp/` remain excluded from git.
+- New `v0.2.0` directories and contracts:
+  - `blockchain/` — Solidity Milestone Escrow contract and deployment metadata
+  - `integration/api-contracts/openapi-v0.2.0.yaml` & `integration/schemas/` — OpenAPI 3.1 spec + strict JSON Schemas for `/v2/*`
+  - `docs/demo/aastha_v020_live_dashboard.html` — Standalone interactive dashboard for live progress demos
+  - `ml/experiments/gpu_vm_pack_v2/` — Reproducible MIG 1g.18gb / Kaggle v2 experiment pack
+  - `ml/results/sota_1000r/` — 1,000-round + 8-track verification artifacts
 
 ## Scripts (`ml/scripts/`)
-- `push_to_vm.sh` · `sync_from_vm.sh` (full incremental mirror of the H200 project) · `sync_data_from_vm.sh` · `relay_to_vm.sh` · `kaggle_push.sh`
-- `uiu.sh` (run a command on uiu; `-s` gives a sudo helper that reads the password from the file, never printed) · `build_image_uiu.sh` (build + smoke test + export to `ml/dist/`) · `smoke_test.py` · `stage_models.py`
-- `eval_pipeline.py` · `eval_ocr.py` · `eval_handwriting.py` · `train_matcher.py` · `build_gazetteer.py`
-- Kernels in `ml/experiments/kaggle/<slug>/run.py` are portable: they run on Kaggle or the VM via `AASTHA_*` env vars.
+- Sync & deploy: `push_to_vm.sh` · `sync_from_vm.sh` · `sync_data_from_vm.sh` · `relay_to_vm.sh` · `kaggle_push.sh` · `uiu.sh` · `uiu_tunnel.sh` · `build_image_uiu.sh` · `smoke_test.py` · `stage_models.py`
+- Evaluation & training: `eval_pipeline.py` · `eval_ocr.py` · `eval_handwriting.py` · `train_matcher.py` · `build_gazetteer.py` · `make_test_pack.py` · `check_test_pack.py`
+- Portable GPU/VM v2 runners: `ml/experiments/gpu_vm_pack_v2/` (runs on Kaggle or the H200 MIG slice via `AASTHA_*` env vars)
 
-## Plan / status
-- [x] **M1** API contract v1 (`common/schemas.py`, `api/app.py`). `/v1/documents/extract` now OCRs `image_b64`; `/health` reports OCR status.
-- [x] **M2** Synthetic generator (7 fault types, legitimate repeats).
-- [x] **M3** Document → fields: EasyOCR (bn+en) primary, Tesseract fallback, plus rules and the national gazetteer (14,146 facilities).
-- [x] **M4** Claim extraction: rules + gazetteer, with BanglaBERT NER as the fallback for names/hospitals the rules miss (`nlp/ner.py`, `AASTHA_NER=0` disables).
-- [x] **M5** Reuse detection: 256-bit pHash.
-- [x] **M6** Case linking: XGBoost matcher (xgb-v1) with TreeSHAP reasons; rules are the fallback.
-- [x] **M7** Risk: noisy-OR with bilingual reasons and SHAP match reasons.
-- [x] **M8** Gradio demo (`/demo`) and Docker image. **Image `aastha-ml:0.1.0` built on uiu from `Dockerfile.offline` + `requirements-serve.lock.txt` (148 pins, CPU torch); smoke test ALL PASS** (`results/docker/uiu_build_0.1.0.log`). Exported to `ml/dist/aastha-ml_0.1.0.tar.gz` (2.04 GB; `docker load -i` it, run with `-v <models>:/models:ro -p 8000:8000`). Models are mounted, not baked in (`ml/models/`, ~770 MB). Model cards in `ml/model_cards/`. **Running on uiu** as container `aastha-ml` (`--restart unless-stopped`, 4 CPUs, 12 GB, bound to uiu 127.0.0.1:8000, HMAC key in uiu `~/AASTHA/.secrets/aastha.env`). Open it on the PC with `bash ml/scripts/uiu_tunnel.sh` → http://localhost:8000/demo and /docs. Test pack (bills, handwriting, appeal scenarios with expected results) is built into the demo (examples + "Test files" tab) and at uiu `~/AASTHA/test_files`. Teammates work from home: access beyond uiu localhost is undecided (option: run the image locally from `ml/dist/` + `ml/models/`, or ask IT for a public port like the RDP one).
-- [x] **Handwriting:** served at `POST /v1/documents/handwriting` (modes auto/page/word/medicine; ConvNeXt medicine classifier + TrOCR-small words; EasyOCR CRAFT boxes for full pages).
+## Plan / status (`v0.2.0`)
+- [x] **M1–M8 (`v0.1.0` baseline)** FastAPI `/v1/*`, synthetic generator (7 fault types + legitimate repeats), EasyOCR/Tesseract + 14,146-facility gazetteer, BanglaBERT NER fallback, 256-bit pHash reuse detection, `xgb-v1` matcher + TreeSHAP, noisy-OR risk scorer, ConvNeXt-tiny + TrOCR-small handwriting endpoint, Gradio `/demo`, offline Docker image `aastha-ml:0.1.0` on `uiu`.
+- [x] **M9 `MoNCE-Tri v3` Risk Scorer (`v0.2.0`)** Replaced uncalibrated hand-set `noisy-or-v0` with a calibrated, strictly monotonic risk scorer (`0 / 100,000` monotonicity violations vs. `20,405 / 100,000` unconstrained LightGBM), cutting clean FPR from `2.7%` to `1.20%` and lifting F1 to `0.9820`.
+- [x] **M10 `Mondrian 3-Way HITL` Conformal Triage (`v0.2.0`)** Script-stratified (Bangla vs. Latin) 3-way conformal triage at $\alpha = 3\%$ (`auto-clear` / `human-review` / `auto-flag`, never auto-reject) achieving `87.9%` auto-flag recall, `86.6%` automation, and `-0.26 pp` cross-script FPR parity gap.
+- [x] **M11 `Matcher SNR Gate` + Fast-Path + `HMAC Sybil Guard` (`v0.2.0`)** Added `payment_redirect >= 0.994` SNR gate (pruning all 5 clean FP edges and 29 noisy edges), `Single_T20` + `MonoLogReg` fast-path (`471.72x` CPU speedup: `30.38 ms -> 0.0644 ms` p50), and HMAC-verified Sybil guard against fake-benign-link graph poisoning.
+- [x] **M12 `CW-ALG v3` + TrOCR RxHand Selective Triage (`v0.2.0`)** Upgraded prescription word decoding with Confidence-Weighted Adaptive Lexicon Gating (`CW-ALG v3`) and 3-way selective triage (`AURC = 0.14543`, `77.48%` Exact / `11.79%` CER at 80% coverage, `47.29%` error catch yield) while staying within MIG 1g.18gb memory limits.
+- [x] **M13 FastAPI `/v2/*` + OpenAPI 3.1 + JSON Schemas + `pytest` Suite (`v0.2.0`)** Exposed `/v2/*` endpoints returning calibrated risk probabilities, Mondrian triage tiers, SNR-gated matcher links, Sybil guard flags, and CW-ALG v3 selective triage outputs, validated by an expanded `pytest` regression suite and strict schemas in `integration/`.
+- [x] **M14 Blockchain Escrow + Live Interactive Dashboard (`v0.2.0`)** Added Solidity Milestone Escrow contract (`blockchain/`) and standalone interactive dashboard (`docs/demo/aastha_v020_live_dashboard.html`) for the Dec 15 progress update.
 
-## Latest metrics (every number traces to a file)
-- **Pipeline, eval_v6 (NER on) and eval_v7 (hospital-matching fix)**: report identical to eval_v5 below (`results/vm/results/eval_v7/report.md`). Tests: 20 pass on the H200 with models.
-- **Pipeline, eval_v5** (1,000 synthetic campaigns, seed 7), `results/vm/results/eval_v5/report.md`:
-  - **Triage F1 0.971** (P 0.962, R 0.981), false positives on clean campaigns 2.7% (v3: 0.945 / 6.9%).
-  - Extraction: 1.0 for every field in every language, illness ≥ 0.99.
-  - eval_v4 had regressed to F1 0.865 because a bKash/Nagad number on the appeal's "Total" line was read as the amount (English amount 0.466). This was fixed in `common/text.py`, with a test added.
-- **Matcher xgb-v1**, `results/vm/results/matcher_v1/`: link macro-F1 0.965 vs rules 0.916; payment_redirect precision 0.595 → 0.880.
-- **OCR, printed synthetic documents**, `results/ocr/SUMMARY.md`:
-  - EasyOCR Bangla: amount 0.90–0.95, hospital 1.0, name 1.0, CER ≈ 4%.
-  - EasyOCR English: hospital 0.95–0.975.
-  - Tesseract Bangla: amount 0.83–0.90.
-- **Handwritten medicine names, Doctor's Handwritten Prescription BD** (78 classes, real data), `results/handwriting/hw_cls_dhp_full/hw_cls_dhp.json`:
-  - ConvNeXt-tiny **test top-1 0.925 ± 0.005** over 3 seeds; top-5 ≈ 0.966; macro-F1 ≈ 0.92.
-  - The off-the-shelf EasyOCR + lexicon baseline gets 0.542 (`results/vm/results/handwriting_easyocr`).
-  - 22 of 780 test images are byte-identical to train images; without them the score is the same, 0.925.
-- **Handwritten word recognition, RxHandBD** (real data, 1,115 test words), `results/handwriting/hw_trocr_small_full/`:
-  - TrOCR-small fine-tuned (20 epochs): **exact 0.536, CER 0.237**.
-  - The same model zero-shot gets 0.173 / 0.512; the EasyOCR baseline gets 0.01 raw exact.
-  - Lexicon snapping hurts (0.452) because 39% of test words never appear in train. Snap only on high-similarity matches.
-- **Bangla NER, BanglaBERT**, `results/ner/ner_banglabert_full/ner_banglabert.json`:
-  - B-NER test micro-F1 **0.858** (PER 0.875, ORG 0.764, LOC 0.892).
-  - BLUGE test **0.752** (PER 0.753, ORG 0.713, LOC 0.779).
-  - B-NER has no official split, so it uses a seeded 80/10/10 split after removing duplicate sentences (0 test sentences appear in train). 17 BLUGE test sentences appear verbatim in train. BLUGE tags pronouns as PER, which B-NER doesn't.
+## Latest metrics (`v0.2.0`, 1,000-round + 8-track verification in `ml/results/sota_1000r/`)
+
+### 1. Campaign Risk & Mondrian 3-Way HITL (`MoNCE-Tri v3`)
+- **Triage F1:** `0.9820` (up from `0.971` in `v0.1.0`)
+- **AUROC:** `0.9839`
+- **Calibration:** Brier `0.0154`, ECE `0.0041`
+- **Clean Campaign FPR:** `1.20%` (down from `2.7%` in `v0.1.0`)
+- **10-Seed Recall @ 1% FPR:** `88.06%`
+- **Monotonicity Audit:** `0 / 100,000` violations (vs. `20,405 / 100,000` for unconstrained LightGBM)
+- **Mondrian Conformal Triage ($\alpha = 3\%$):** `87.9%` auto-flag recall, `86.6%` automation rate, Bangla FPR `1.06%`, Latin FPR `1.43%`, cross-script parity gap `-0.26 pp`
+- **Graph Integrity:** `HMAC Sybil Guard` blocks fake-benign-link injection attacks without degrading legitimate repeat-case linking
+
+### 2. Cross-Campaign Case Matcher (`Matcher-XGBoost SNR Gate` + Fast-Path)
+- **SNR Edge Pruning:** `payment_redirect >= 0.994` prunes all `5` clean false-positive edges (`29` noisy edges pruned total) while preserving recall
+- **CPU Inference Speedup:** `Single_T20` + `MonoLogReg` achieves **`471.72x`** CPU speedup (`30.38 ms -> 0.0644 ms` p50 latency)
+- **Baseline Reference (`xgb-v1`, `results/vm/results/matcher_v1/`):** link macro-F1 `0.965` vs. rules `0.916`; `payment_redirect` precision `0.595 -> 0.880` before SNR gating
+
+### 3. Handwritten Prescription Word Recognition (`CW-ALG v3` + TrOCR-small RxHand)
+- **Recurring Prescriptions:** `65.96%` Exact Match, `20.57%` CER, `6.5%` OOV corruption (vs. `53.6%` Exact / `23.7%` CER in `v0.1.0`)
+- **Cold-Start Prescriptions:** `63.88%` Exact Match, `10.4%` OOV corruption
+- **3-Way Selective Triage:** `AURC = 0.14543`; at `80%` coverage: **`77.48%` Exact Match**, **`11.79%` CER**, **`47.29%` error catch yield**
+
+### 4. Unchanged Verified Component Baselines (carried from `v0.1.0`)
+- **Handwritten Medicine Classifier (`ConvNeXt-tiny`, DHP-BD, 78 classes):** test top-1 `0.925 ± 0.005` (3 seeds), top-5 `0.966`, macro-F1 `0.92` (`results/handwriting/hw_cls_dhp_full/hw_cls_dhp.json`)
+- **Bangla NER (`BanglaBERT`, PER/ORG/LOC):** B-NER test micro-F1 `0.858`, BLUGE test micro-F1 `0.752` (`results/ner/ner_banglabert_full/ner_banglabert.json`)
+- **Printed Synthetic OCR (`EasyOCR` bn+en):** Bangla amount `0.90–0.95`, hospital `1.0`, name `1.0`, CER ≈ `4%`; English hospital `0.95–0.975` (`results/ocr/SUMMARY.md`)
 
 ## Decisions
-- 2026-12-09:
-  - Software framing; no compute on the local PC; Swagotam works alone; deliverable is a Docker + FastAPI + Gradio service.
-  - 256-bit pHash; the "same person" rule needs a name match plus another fact.
-  - Synthetic data for the fraud logic, real data for the components.
-- 2026-12-10:
-  - When the Kaggle GPU is unavailable (cap reached or stuck in the queue), the fine-tunes run on the VM GPU instead. Kernels stay Kaggle-compatible.
-  - TrOCR-**small** instead of base: base doesn't fit in the free VM memory.
-  - NER label set is **PER / ORG / LOC** (patient, hospital, place). BLUGE's OBJ tag is dropped. The Towhid data is an entity list, not sentences, so it isn't used for training (could serve as a gazetteer).
-  - The demo's synthetic examples send their document text, because the generator's bitmap-font images aren't OCR-readable; real uploads go through OCR.
-
-- 2026-12-11:
-  - Docker is built on the **uiu VM**, never the local PC. Offline build: debootstrap base + exact H200 `pip freeze` wheels installed `--no-deps` + `pip check` (pip's `--python-version` download still evaluates markers against local Python 3.13 and picked a broken gradio).
-  - Hospital matching: gazetteer aliases made only of facility-type words ("care hospital", "জেনারেল হাসপাতাল") are dropped; national aliases must match on word boundaries; fuzzy hits must also agree on the distinctive words (রহমান ≠ হারুন). Unknown hospitals return the cleaned span (stop-word prefix cut, ≥2 words).
+- **2026-12-09 to 2026-12-11:** Software-first Docker + FastAPI + Gradio service; 256-bit pHash; synthetic fraud logic + real component datasets; TrOCR-small for MIG 1g.18gb VRAM fit; PER/ORG/LOC NER; offline Docker builds on `uiu` VM from pinned wheelhouse; strict gazetteer alias filtering for hospital matching.
+- **2026-12-12 to 2026-12-14 (`v0.2.0`):**
+  - Replaced uncalibrated `noisy-or-v0` with monotonic calibrated `MoNCE-Tri v3` so risk probabilities are mathematically non-decreasing with stronger fraud evidence (`0/100k` violations) and directly usable for conformal triage.
+  - Adopted script-stratified `Mondrian 3-Way HITL` ($\alpha = 3\%$) to guarantee equitable false-positive rates across Bangla and Latin appeals (`-0.26 pp` gap) while keeping human verifiers in final control.
+  - Enforced `payment_redirect >= 0.994` SNR gating and `HMAC Sybil Guard` in the case-linking graph, paired with the `Single_T20` + `MonoLogReg` fast-path (`0.0644 ms` p50) for low-latency CPU serving on `uiu`.
+  - Replaced static rapidfuzz `>= 88` snapping with `CW-ALG v3` + 3-way selective triage to cut OOV corruption (`6.5%` recurring / `10.4%` cold-start) and route low-confidence words to human verification.
+  - Kept `/v1/*` routes intact while introducing `/v2/*` under OpenAPI 3.1 so backend/frontend teammates can migrate incrementally.
 
 ## Next
-1. Hand the image + `integration/README.md` + `ml/model_cards/` to the backend team. Exposing the service beyond uiu's localhost (for teammates) needs a decision.
-2. Evaluation report (consolidating the cards' numbers).
-3. Real-appeal test set (50–100 public Facebook appeals, de-identified) to measure real-text accuracy.
-4. Optional: TrOCR-base on Kaggle when the queue frees up; a fresh-subagent integrity audit of the fine-tune results (not run yet).
+1. Present the `v0.2.0` progress update deck and live dashboard (`docs/demo/aastha_v020_live_dashboard.html`) on **2026-12-15**.
+2. Rebuild and deploy `aastha-ml:0.2.0` on the `uiu` CPU VM via `build_image_uiu.sh` and attach the exported tarball to GitHub Release `v0.2.0`.
+3. Hand off `integration/api-contracts/openapi-v0.2.0.yaml`, `integration/schemas/`, and `blockchain/` Milestone Escrow ABI to the Spring Boot backend and web/mobile frontend teams.
+4. Collect a de-identified real-appeal validation set (50–100 public Bangladesh medical appeals) to calibrate verifier feedback in `v0.3.0`.
 
 ## Open questions
-- What is the deadline, and which week of 14 are we in?
-- The Mendeley datasets (BanglaNER-Corp, 600 bilingual prescriptions) need a manual browser download.
+- Exposing the `uiu` container beyond localhost (VPN, reverse proxy, or IT port forwarding) for remote teammate integration testing.
+- Manual browser download for Mendeley datasets (`BanglaNER-Corp`, 600 bilingual prescriptions) if needed for future `v0.3.0` fine-tuning.

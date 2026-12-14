@@ -1,0 +1,69 @@
+# Prometheus Configuration for Project AASTHA v0.2.0
+# Team Anirban (Group 7) — UIU CSE Software Engineering Lab
+# Target services: aastha-ml-v020 (FastAPI) & aastha-gateway (Spring Boot Actuator)
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    project: "aastha"
+    release: "v0.2.0"
+    environment: "production"
+    team: "team-anirban-g7"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+rule_files:
+  - "alert_rules_aastha.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    metrics_path: "/metrics"
+    scrape_interval: 30s
+    static_configs:
+      - targets:
+          - "localhost:9090"
+        labels:
+          service: "prometheus"
+          component: "observability"
+
+  - job_name: "aastha-ml-v020"
+    metrics_path: "/metrics"
+    scheme: "http"
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    honor_labels: true
+    static_configs:
+      - targets:
+          - "aastha-ml-v020:8000"
+        labels:
+          service: "aastha-ml-v020"
+          component: "ml-inference"
+          engine: "monce-tri-v3"
+          version: "v0.2.0"
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+
+  - job_name: "aastha-gateway"
+    metrics_path: "/actuator/prometheus"
+    scheme: "http"
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    honor_labels: true
+    static_configs:
+      - targets:
+          - "aastha-gateway:8080"
+        labels:
+          service: "aastha-gateway"
+          component: "api-gateway-escrow"
+          network: "polygon_pos"
+          version: "v0.2.0"
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance

@@ -1,0 +1,101 @@
+name: CI — API Contracts, JSON Schemas & Postman
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "integration/**"
+      - ".github/workflows/ci-contracts-and-schemas.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "integration/**"
+      - ".github/workflows/ci-contracts-and-schemas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-contracts-and-schemas:
+    name: Validate OpenAPI v0.2.0, JSON Schemas & Postman Collection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install validation tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml jsonschema openapi-spec-validator
+
+      - name: Validate OpenAPI v0.2.0 specification
+        run: |
+          python - << 'EOF'
+          from pathlib import Path
+          import yaml
+          from openapi_spec_validator import validate
+
+          spec_path = Path("integration/api-contracts/openapi-v0.2.0.yaml")
+          assert spec_path.is_file(), f"Missing OpenAPI spec: {spec_path}"
+
+          with spec_path.open("r", encoding="utf-8") as fh:
+              spec = yaml.safe_load(fh)
+
+          assert isinstance(spec, dict), "OpenAPI spec must deserialize to a mapping"
+          assert str(spec.get("openapi", "")).startswith("3."), "Expected OpenAPI 3.x specification"
+          validate(spec)
+          print(f"[PASS] OpenAPI spec valid: {spec_path} (version={spec.get('info', {}).get('version')})")
+          EOF
+
+      - name: Validate JSON Schemas under integration/schemas
+        run: |
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+          from jsonschema import validators
+
+          schema_dir = Path("integration/schemas")
+          schema_files = sorted(schema_dir.glob("*.schema.json"))
+          assert schema_files, f"No *.schema.json files found in {schema_dir}"
+
+          for path in schema_files:
+              with path.open("r", encoding="utf-8") as fh:
+                  schema = json.load(fh)
+              validator_cls = validators.validator_for(schema)
+              validator_cls.check_schema(schema)
+              print(f"[PASS] JSON Schema valid: {path}")
+          EOF
+
+      - name: Validate Postman v0.2.0 collection
+        run: |
+          python - << 'EOF'
+          import json
+          from pathlib import Path
+
+          collection_path = Path("integration/api-contracts/aastha_v0.2.0_postman_collection.json")
+          assert collection_path.is_file(), f"Missing Postman collection: {collection_path}"
+
+          with collection_path.open("r", encoding="utf-8") as fh:
+              collection = json.load(fh)
+
+          assert isinstance(collection, dict), "Postman collection must be a JSON object"
+          info = collection.get("info", {})
+          items = collection.get("item", [])
+          assert info.get("name"), "Postman collection missing info.name"
+          assert info.get("schema"), "Postman collection missing info.schema"
+          assert isinstance(items, list) and len(items) > 0, "Postman collection must contain at least one item"
+          print(f"[PASS] Postman collection valid: {collection_path} ({len(items)} top-level items)")
+          EOF

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aastha-ml"
-version = "0.1.0"
-description = "Aastha ML service: evidence verification, reuse detection, case linking, risk scoring"
+version = "0.2.0"
+description = "Aastha ML service: MoNCE-Tri v3 monotonic risk triage, CW-ALG v3 prescription OCR gate, SNR-gated case linking"
 requires-python = ">=3.10"
 dependencies = [
   "pydantic>=2", "fastapi", "uvicorn", "python-multipart",

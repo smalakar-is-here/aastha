@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/smalakar-is-here/aastha/integration/schemas/blockchain_attestation.schema.json",
+  "title": "AasthaBlockchainAttestationPayload",
+  "description": "Strict JSON Schema (Draft 2020-12) for on-chain AI triage attestations, moderator-signed benign-link registrations, and milestone escrow receipts anchored on Polygon PoS / Amoy via AasthaMilestoneEscrow.sol.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "network",
+    "chain_id",
+    "contract_address",
+    "campaign_id",
+    "onchain_campaign_id",
+    "beneficiary_wallet",
+    "hospital_wallet",
+    "ai_report_hash",
+    "triage_decision",
+    "risk_score_bps",
+    "attested_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.2.0"
+    },
+    "network": {
+      "type": "string",
+      "enum": ["polygon_pos", "polygon_amoy", "arbitrum_one", "hyperledger_fabric", "hardhat_local"]
+    },
+    "chain_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contract_address": {
+      "$ref": "#/$defs/EvmAddress"
+    },
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "onchain_campaign_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "beneficiary_wallet": {
+      "$ref": "#/$defs/EvmAddress"
+    },
+    "hospital_wallet": {
+      "$ref": "#/$defs/EvmAddress"
+    },
+    "ai_report_hash": {
+      "$ref": "#/$defs/Bytes32Hex"
+    },
+    "triage_decision": {
+      "type": "string",
+      "enum": ["PENDING", "AUTO_APPROVE", "HUMAN_REVIEW", "AUTO_FLAG"]
+    },
+    "risk_score_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "oracle_signer": {
+      "$ref": "#/$defs/EvmAddress"
+    },
+    "moderator_verified": {
+      "type": "boolean"
+    },
+    "benign_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AttestedBenignLink"
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MilestoneReceipt"
+      }
+    },
+    "tx_hash": {
+      "oneOf": [
+        { "$ref": "#/$defs/Bytes32Hex" },
+        { "type": "null" }
+      ]
+    },
+    "attested_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "EvmAddress": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$"
+    },
+    "Bytes32Hex": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$"
+    },
+    "AttestedBenignLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["link_pair_hash", "evidence_hash", "moderator_wallet", "active"],
+      "properties": {
+        "link_pair_hash": { "$ref": "#/$defs/Bytes32Hex" },
+        "evidence_hash": { "$ref": "#/$defs/Bytes32Hex" },
+        "moderator_wallet": { "$ref": "#/$defs/EvmAddress" },
+        "active": { "type": "boolean" }
+      }
+    },
+    "MilestoneReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["milestone_index", "amount_wei", "released"],
+      "properties": {
+        "milestone_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "amount_wei": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "receipt_hash": {
+          "oneOf": [
+            { "$ref": "#/$defs/Bytes32Hex" },
+            { "type": "null" }
+          ]
+        },
+        "released": {
+          "type": "boolean"
+        },
+        "released_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

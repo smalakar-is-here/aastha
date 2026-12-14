@@ -1,0 +1,13 @@
+flowchart LR
+    UI["Next.js 15 Web Portal / Flutter Mobile"] -->|"HTTPS / JSON"| GW["Spring Boot 3 Gateway + HmacAttestationService"]
+    GW -->|"OpenAPI 3.1 / FastAPI /v2/*"| ML["AASTHA ML Service v0.2.0"]
+    subgraph ML_ENGINE["FastAPI ML Service v0.2.0"]
+        MT["MoNCE-Tri v3 (Monotonic + Sybil Guard)"]
+        MC["Mondrian Conformal 3-Way HITL (alpha=0.03)"]
+        CW["CW-ALG v3 Clinical Rx Gate (AURC=0.14543)"]
+        SN["Matcher-XGBoost SNR Gate (p>=0.994, 471.72x)"]
+        MT --> MC
+    end
+    GW -->|"Flyway V1-V4"| DB[("PostgreSQL 16 + Redis 7")]
+    GW -->|"AI Attestation Hash"| SC["AasthaMilestoneEscrow.sol (Polygon PoS / Fabric)"]
+    ML -->|"Prometheus /metrics"| MON["Prometheus + Grafana Ops Dashboard"]

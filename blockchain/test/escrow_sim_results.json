@@ -1,0 +1,72 @@
+{
+  "contract": "AasthaMilestoneEscrow.sol",
+  "scenarios_passed": 15,
+  "scenarios_total": 15,
+  "gas_benchmarks_bdt": {
+    "polygon_pos": "BDT 0.54-0.67/campaign",
+    "arbitrum_one": "BDT 5.51-6.30/campaign",
+    "hyperledger_fabric": "BDT 0 gas (0.65-0.72s Raft)"
+  },
+  "results": [
+    {
+      "scenario": "01_create_campaign",
+      "status": "PASS"
+    },
+    {
+      "scenario": "02_donate_funded",
+      "status": "PASS"
+    },
+    {
+      "scenario": "03_ai_auto_approve_attestation",
+      "status": "PASS"
+    },
+    {
+      "scenario": "04_release_milestone_to_hospital",
+      "status": "PASS"
+    },
+    {
+      "scenario": "05_double_milestone_release_reverts",
+      "status": "PASS"
+    },
+    {
+      "scenario": "06_human_review_blocks_early_release",
+      "status": "PASS"
+    },
+    {
+      "scenario": "07_human_review_approved_releases",
+      "status": "PASS"
+    },
+    {
+      "scenario": "08_unauthorized_oracle_reverts",
+      "status": "PASS"
+    },
+    {
+      "scenario": "09_auto_flag_freezes_campaign",
+      "status": "PASS"
+    },
+    {
+      "scenario": "10_flagged_blocks_milestone_release",
+      "status": "PASS"
+    },
+    {
+      "scenario": "11_donor_refund_succeeds",
+      "status": "PASS"
+    },
+    {
+      "scenario": "12_double_refund_reverts",
+      "status": "PASS"
+    },
+    {
+      "scenario": "13_sybil_unattested_benign_link_reverts",
+      "status": "PASS"
+    },
+    {
+      "scenario": "14_moderator_attested_benign_link_recorded",
+      "status": "PASS"
+    },
+    {
+      "scenario": "15_zero_donation_reverts",
+      "status": "PASS"
+    }
+  ]
+}

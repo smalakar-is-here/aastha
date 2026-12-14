@@ -1,16 +1,19 @@
 """Claim-vs-evidence consistency checks + hybrid risk scoring with bilingual reasons.
 
-v0: transparent rule weights. v1: a gradient-boosted model over the same signal vector,
-with SHAP values replacing the fixed weights as the per-reason contribution.
+v0.1.0: transparent noisy-OR rule weights (`engine="noisy_or_v0"`).
+v0.2.0: MoNCE-Tri v3 monotonic inductive scorer (`engine="monce_tri_v3"`, default) with
+zero positive monotonicity violations and verified-attestation-only benign-link discounts.
 """
 from __future__ import annotations
 
 from ..common.schemas import CaseMatch, DocumentResult, DocType, ExtractedFields, RiskLevel, Signal
+from .monce_tri import MonceTriScorer
 
 AMOUNT_TOLERANCE = 0.15  # claim may exceed documented cost by up to 15% (travel, medicine) before flagging
 LEVELS = [(0.6, RiskLevel.high), (0.3, RiskLevel.review), (0.0, RiskLevel.low)]
 
 _COST_DOCS = {DocType.cost_estimate, DocType.invoice}
+_DEFAULT_MONCE_TRI = MonceTriScorer()
 
 
 def _fmt(v: float) -> str:
@@ -100,11 +103,30 @@ def linking_signals(matches: list[CaseMatch]) -> list[Signal]:
     return sig
 
 
-def score(signals: list[Signal]) -> tuple[float, RiskLevel]:
-    """Noisy-OR combination: independent warning signals accumulate but never exceed 1."""
+def _score_noisy_or(signals: list[Signal]) -> tuple[float, RiskLevel]:
+    """Legacy v0.1.0 Noisy-OR combination."""
     p_clean = 1.0
     for s in signals:
         p_clean *= 1 - s.severity
     risk = round(1 - p_clean, 3)
     level = next(lv for th, lv in LEVELS if risk >= th)
     return risk, level
+
+
+def score(
+    signals: list[Signal],
+    engine: str = "monce_tri_v3",
+    *,
+    benign_link_strength: float = 0.0,
+    benign_link_attestation_valid: bool = False,
+) -> tuple[float, RiskLevel]:
+    """Score warning signals via MoNCE-Tri v3 (default) or legacy noisy_or_v0."""
+    if engine == "noisy_or_v0":
+        return _score_noisy_or(signals)
+    if engine == "monce_tri_v3":
+        return _DEFAULT_MONCE_TRI.score_signals(
+            signals,
+            benign_link_strength=benign_link_strength,
+            benign_link_attestation_valid=benign_link_attestation_valid,
+        )
+    raise ValueError(f"Unsupported risk scoring engine: {engine!r}")

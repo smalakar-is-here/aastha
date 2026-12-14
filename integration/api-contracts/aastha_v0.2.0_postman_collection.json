@@ -1,0 +1,330 @@
+{
+  "info": {
+    "_postman_id": "a7f2c9e1-8b4d-4e3a-9c12-202612140200",
+    "name": "Project AASTHA ML Service v0.2.0",
+    "description": "Ready-to-run Postman Collection v2.1 for Spring Boot backend developers and QA testers integrating with Aastha ML Service (v0.1.0 core + v0.2.0 SOTA endpoints: MONCE-Tri, CW-ALG, SNR-Gate, SOTA Health).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "campaign_id",
+      "value": "CMP-2026-0812",
+      "type": "string"
+    },
+    {
+      "key": "sample_png_b64",
+      "value": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "v0.2.0 SOTA Endpoints",
+      "description": "Production SOTA endpoints for MONCE-Tri conformal triage, CW-ALG prescription OCR, SNR-Gate Sybil defense, and SOTA health.",
+      "item": [
+        {
+          "name": "1. SOTA Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('All SOTA subsystems reported', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.status).to.be.oneOf(['ok', 'degraded']);",
+                  "    pm.expect(body.subsystems).to.have.all.keys('monce_tri', 'cw_alg', 'snr_gate', 'blockchain_oracle');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "qa-sota-health-001"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v2/health/sota",
+              "host": ["{{base_url}}"],
+              "path": ["v2", "health", "sota"]
+            },
+            "description": "Verifies readiness of MONCE-Tri calibrator, CW-ALG DGDA lexicon, SNR-Gate Sybil detector, and Polygon Amoy oracle config."
+          },
+          "response": []
+        },
+        {
+          "name": "2. MONCE-Tri Triage — Clean Campaign (AUTO_APPROVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Clean campaign yields AUTO_APPROVE and valid bytes32 hash', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.triage_decision).to.eql('AUTO_APPROVE');",
+                  "    pm.expect(body.monotonicity_verified).to.eql(true);",
+                  "    pm.expect(body.ai_report_hash).to.match(/^0x[a-fA-F0-9]{64}$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "qa-monce-clean-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": \"{{campaign_id}}\",\n  \"category\": \"medical\",\n  \"source\": \"aastha\",\n  \"text\": \"ঢাকা মেডিকেল কলেজ হাসপাতালে আমার মায়ের ওপেন হার্ট সার্জারির জন্য ২,২০,০০০ টাকা প্রয়োজন। সব কাগজপত্র সংযুক্ত করা হয়েছে।\",\n  \"payment_number\": \"01711223344\",\n  \"conformal_alpha\": 0.1,\n  \"documents\": [\n    {\n      \"doc_id\": \"DOC-0812-COST\",\n      \"doc_type\": \"cost_estimate\",\n      \"text\": \"Dhaka Medical College Hospital. Patient: Rahima Begum. Diagnosis: Mitral Valve Stenosis. Estimated Cost: BDT 220000. Date: 2026-12-10.\"\n    }\n  ],\n  \"images\": [],\n  \"modality_signals\": {\n    \"claim_doc_consistency\": 0.96,\n    \"visual_reuse_score\": 0.02,\n    \"graph_sybil_risk\": 0.04,\n    \"rx_lexicon_confidence\": 0.91\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v2/triage/monce-tri",
+              "host": ["{{base_url}}"],
+              "path": ["v2", "triage", "monce-tri"]
+            },
+            "description": "Submits a verified, consistent medical campaign expecting AUTO_APPROVE and a deterministic bytes32 ai_report_hash for AasthaMilestoneEscrow."
+          },
+          "response": []
+        },
+        {
+          "name": "3. SNR-Gate — Sybil Attack Blocked (Fake Benign Link)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Unattested fake benign link is rejected and Sybil ring blocked', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.gate_decision).to.eql('BLOCK_SYBIL_SUSPECTED');",
+                  "    pm.expect(body.unattested_benign_links_rejected).to.be.above(0);",
+                  "    pm.expect(body.sybil_anomaly_score).to.be.above(0.7);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "qa-snr-sybil-002"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": \"CMP-2026-SYBIL-99\",\n  \"snr_threshold\": 1.5,\n  \"require_onchain_benign_attestation\": true,\n  \"candidate_links\": [\n    {\n      \"target_campaign_id\": \"CMP-2026-RING-01\",\n      \"relation\": \"payment_shared\",\n      \"raw_similarity\": 0.94,\n      \"shared_attributes\": [\"phone_hmac\", \"image_phash\"],\n      \"benign_link_attested\": false,\n      \"onchain_link_hash\": null\n    },\n    {\n      \"target_campaign_id\": \"CMP-2026-DECOY-02\",\n      \"relation\": \"same_case_consistent\",\n      \"raw_similarity\": 0.88,\n      \"shared_attributes\": [\"hospital\"],\n      \"benign_link_attested\": false,\n      \"onchain_link_hash\": null\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v2/case-linking/snr-gate",
+              "host": ["{{base_url}}"],
+              "path": ["v2", "case-linking", "snr-gate"]
+            },
+            "description": "Tests Sybil fake-benign-link attack mitigation: unattested benign links cannot attenuate payment_shared fraud risk."
+          },
+          "response": []
+        },
+        {
+          "name": "4. SNR-Gate — Moderator-Attested Benign Link (PASS_LINK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Attested benign link passes SNR gate', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.gate_decision).to.eql('PASS_LINK');",
+                  "    pm.expect(body.attested_benign_links_honored).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "qa-snr-clean-003"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": \"CMP-2026-0812-PHASE2\",\n  \"snr_threshold\": 1.5,\n  \"require_onchain_benign_attestation\": true,\n  \"candidate_links\": [\n    {\n      \"target_campaign_id\": \"CMP-2026-0812\",\n      \"relation\": \"same_case_consistent\",\n      \"raw_similarity\": 0.91,\n      \"shared_attributes\": [\"patient_name\", \"hospital\"],\n      \"benign_link_attested\": true,\n      \"onchain_link_hash\": \"0x9a3b7c1d5e2f8a4c6b0d1e9f3a5c7b2d4e6f8a0c1b3d5e7f9a2c4b6d8e0f1a2b\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v2/case-linking/snr-gate",
+              "host": ["{{base_url}}"],
+              "path": ["v2", "case-linking", "snr-gate"]
+            },
+            "description": "Verifies that a legitimate follow-up campaign with an on-chain moderator-attested benign link passes the SNR gate cleanly."
+          },
+          "response": []
+        },
+        {
+          "name": "5. CW-ALG Prescription OCR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('CW-ALG response contains adaptive lexicon metadata', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property('overall_confidence');",
+                  "    pm.expect(body).to.have.property('adaptive_lexicon_weight');",
+                  "    pm.expect(body.medicines).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "qa-cwalg-rx-004"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doc_id\": \"RX-2026-0812\",\n  \"mode\": \"page\",\n  \"image_b64\": \"{{sample_png_b64}}\",\n  \"lexicon_scope\": \"dgda_bd_2026\",\n  \"min_confidence\": 0.65,\n  \"adaptive_lambda\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v2/handwriting/cw-alg",
+              "host": ["{{base_url}}"],
+              "path": ["v2", "handwriting", "cw-alg"]
+            },
+            "description": "Submits a handwritten prescription image to the CW-ALG endpoint for DGDA medicine brand/generic extraction."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v0.1.0 Core Endpoints (Backward Compatibility)",
+      "description": "Baseline v0.1.0 endpoints maintained for Spring Boot backward compatibility.",
+      "item": [
+        {
+          "name": "GET /health (v0.1.0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /v1/models",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/models",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /v1/analyze/campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": \"{{campaign_id}}\",\n  \"category\": \"medical\",\n  \"source\": \"aastha\",\n  \"text\": \"ঢাকা মেডিকেল কলেজ হাসপাতালে আমার বাবার কিডনি ডায়ালাইসিসের জন্য ১,৫০,০০০ টাকা প্রয়োজন।\",\n  \"payment_number\": \"01711000123\",\n  \"documents\": [\n    {\n      \"doc_id\": \"DOC-0041-1\",\n      \"doc_type\": \"cost_estimate\",\n      \"text\": \"Dhaka Medical College Hospital. Patient: Md. Karim. Diagnosis: CKD. Estimated Cost: BDT 150000.\"\n    }\n  ],\n  \"images\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/analyze/campaign",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "analyze", "campaign"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /v1/cases/:campaign_id/graph",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/cases/{{campaign_id}}/graph?radius=2",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "cases", "{{campaign_id}}", "graph"],
+              "query": [
+                {
+                  "key": "radius",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

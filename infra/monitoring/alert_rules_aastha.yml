@@ -1,0 +1,153 @@
+# Prometheus Recording & Alerting Rules for Project AASTHA v0.2.0
+# Team Anirban (Group 7) — UIU CSE Software Engineering Lab
+# Covers: MoNCE-Tri v3 monotonicity invariant, Mondrian cross-script FPR parity,
+#         HMAC-SHA256 Sybil Guard, HITL queue SLA, and ML inference p99 latency.
+
+groups:
+  - name: aastha_v020_recording_rules
+    interval: 15s
+    rules:
+      - record: aastha:mondrian_fpr:rate1h
+        expr: >-
+          sum by (script) (increase(aastha_mondrian_false_positives_total[1h]))
+          /
+          clamp_min(sum by (script) (increase(aastha_mondrian_clean_campaigns_total[1h])), 1)
+
+      - record: aastha:mondrian_script_fpr_parity_gap:rate1h
+        expr: >-
+          abs(
+            aastha:mondrian_fpr:rate1h{script="bn"}
+            -
+            aastha:mondrian_fpr:rate1h{script="latin"}
+          )
+
+      - record: aastha:ml_inference_latency_p99:5m
+        expr: >-
+          histogram_quantile(
+            0.99,
+            sum by (le, endpoint) (rate(aastha_ml_inference_duration_seconds_bucket[5m]))
+          )
+
+      - record: aastha:matcher_snr_gate_latency_p50:5m
+        expr: >-
+          histogram_quantile(
+            0.50,
+            sum by (le) (rate(aastha_matcher_snr_gate_duration_seconds_bucket[5m]))
+          )
+
+  - name: aastha_v020_sota_alerts
+    interval: 15s
+    rules:
+      - alert: MonotonicityViolationDetected
+        expr: increase(aastha_monce_monotonicity_violations_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          service: aastha-ml-v020
+          component: monce-tri-v3
+          release: v0.2.0
+        annotations:
+          summary: "MoNCE-Tri v3 monotonicity violation detected (> 0)"
+          description: >-
+            Project AASTHA v0.2.0 enforces a strict zero-violation positive monotonicity
+            invariant (0 / 100,000 verified baseline). Observed
+            {{ $value | printf "%.0f" }} violation(s) on {{ $labels.instance }} in the
+            last 5 minutes. Immediately inspect model artifact integrity and feature
+            pipeline monotonic constraints.
+          runbook: "infra/monitoring/README.md#monotonicityviolationdetected"
+
+      - alert: ScriptFprParityDrift
+        expr: >-
+          (
+            abs(
+              (
+                sum(increase(aastha_mondrian_false_positives_total{script="bn"}[1h]))
+                /
+                clamp_min(sum(increase(aastha_mondrian_clean_campaigns_total{script="bn"}[1h])), 1)
+              )
+              -
+              (
+                sum(increase(aastha_mondrian_false_positives_total{script="latin"}[1h]))
+                /
+                clamp_min(sum(increase(aastha_mondrian_clean_campaigns_total{script="latin"}[1h])), 1)
+              )
+            ) * 100
+          ) > 1.5
+        for: 15m
+        labels:
+          severity: warning
+          service: aastha-ml-v020
+          component: mondrian-conformal-triage
+          release: v0.2.0
+        annotations:
+          summary: "Bangla vs. Latin FPR parity gap exceeded 1.5pp"
+          description: >-
+            Mondrian 3-Way Conformal Triage (alpha=3%) cross-script FPR disparity
+            between Bangla (bn) and Latin (latin) scripts reached
+            {{ $value | printf "%.2f" }}pp over the last 1h (warning threshold: 1.50pp;
+            v0.2.0 verified baseline: -0.26pp). Trigger Mondrian calibration quantile
+            re-audit across script strata.
+          runbook: "infra/monitoring/README.md#scriptfprparitydrift"
+
+      - alert: SybilForgedAttestationSpike
+        expr: >-
+          sum(rate(aastha_sybil_forged_attestations_blocked_total[5m])) * 60 > 10
+          or
+          sum(increase(aastha_sybil_forged_attestations_blocked_total[15m])) >= 25
+        for: 2m
+        labels:
+          severity: critical
+          service: aastha-ml-v020
+          component: hmac-sybil-guard
+          release: v0.2.0
+        annotations:
+          summary: "Sybil forged attestation spike blocked by HMAC-SHA256 guard"
+          description: >-
+            HMAC-SHA256 Sybil Guard detected an elevated surge of forged or unattested
+            benign-link injection attempts ({{ $value | printf "%.1f" }} events/min or
+            >= 25 blocks in 15m). Verify AASTHA_HMAC_KEY rotation state, rate-limit
+            offending campaign submitters at aastha-gateway, and audit case-graph edges.
+          runbook: "infra/monitoring/README.md#sybilforgedattestationspike"
+
+      - alert: HitlQueueWaitHigh
+        expr: >-
+          max(aastha_hitl_queue_oldest_wait_seconds) > 900
+          or
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(aastha_hitl_queue_wait_seconds_bucket[15m]))
+          ) > 900
+        for: 5m
+        labels:
+          severity: warning
+          service: aastha-gateway
+          component: hitl-verifier-queue
+          release: v0.2.0
+        annotations:
+          summary: "HITL verification queue wait time exceeded 15 minutes"
+          description: >-
+            Human-in-the-Loop (HITL) triage review wait time reached
+            {{ $value | printf "%.0f" }}s (> 900s / 15m SLA). Campaigns in the
+            human-review tier are experiencing delayed verification; scale active
+            moderator shifts or inspect auto-flag routing spikes.
+          runbook: "infra/monitoring/README.md#hitlqueuewaithigh"
+
+      - alert: MlLatencyP99Degraded
+        expr: >-
+          histogram_quantile(
+            0.99,
+            sum by (le, endpoint) (rate(aastha_ml_inference_duration_seconds_bucket[5m]))
+          ) > 0.25
+        for: 5m
+        labels:
+          severity: warning
+          service: aastha-ml-v020
+          component: ml-inference
+          release: v0.2.0
+        annotations:
+          summary: "ML inference p99 latency degraded on {{ $labels.endpoint }}"
+          description: >-
+            p99 latency for aastha-ml-v020 endpoint {{ $labels.endpoint }} reached
+            {{ $value | humanizeDuration }} over 5m (SLO threshold: 250ms). Check CPU
+            saturation, Matcher SNR Gate fast-path fallback, and TrOCR batch queue depth.
+          runbook: "infra/monitoring/README.md#mllatencyp99degraded"

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "version": "0.2.0",
+  "project": "Project AASTHA v0.2.0 (UIU CSE Software Engineering Lab, Group 7 / Team Anirban)",
+  "algorithm": "CW-ALG v3 (Confusion-Weighted Adaptive Lexicon Grounding)",
+  "updated_at": "2026-12-14",
+  "cost_semantics": "Normalized substitution/edit penalty in [0.0, 1.0]. Lower cost indicates higher visual confusability in handwritten clinical prescriptions (0.0 = identical, 1.0 = completely unrelated).",
+  "symmetric_default": true,
+  "default_costs": {
+    "substitution": 1.0,
+    "insertion": 1.0,
+    "deletion": 1.0,
+    "transposition": 0.85,
+    "case_mismatch": 0.05
+  },
+  "confusion_groups": [
+    {
+      "group": "vertical_strokes",
+      "characters": ["l", "1", "I", "i", "j", "t", "f"],
+      "notes": "Tall/narrow vertical strokes frequently collapsed in doctors' cursive and TrOCR/EasyOCR output."
+    },
+    {
+      "group": "round_loops",
+      "characters": ["o", "0", "O", "a", "c", "e", "d", "q", "g"],
+      "notes": "Open or half-closed oval bowls common in rapid handwritten brand names."
+    },
+    {
+      "group": "cursive_arches",
+      "characters": ["n", "m", "r", "u", "v", "w", "h"],
+      "notes": "Connected arch strokes where peak count is ambiguous (e.g., n/m/r, u/v)."
+    },
+    {
+      "group": "descenders_and_stems",
+      "characters": ["p", "q", "g", "y", "b", "d", "k"],
+      "notes": "Stem-and-loop characters prone to mirror or tail confusion."
+    },
+    {
+      "group": "alphanumeric_dosages",
+      "characters": ["s", "S", "5", "z", "Z", "2", "B", "8", "3", "G", "6", "9", "4", "7"],
+      "notes": "Letter-digit confusions in brand names (Cef-3, Neuro-B) and dosage tokens."
+    },
+    {
+      "group": "separators_and_punctuation",
+      "characters": ["-", " ", ".", ",", "/"],
+      "notes": "Hyphens, spaces, and stray ink marks between brand suffixes and strengths."
+    }
+  ],
+  "single_char_substitutions": [
+    {"src": "l", "dst": "1", "cost": 0.12, "category": "vertical_strokes"},
+    {"src": "l", "dst": "I", "cost": 0.10, "category": "vertical_strokes"},
+    {"src": "1", "dst": "I", "cost": 0.14, "category": "vertical_strokes"},
+    {"src": "i", "dst": "l", "cost": 0.18, "category": "vertical_strokes"},
+    {"src": "i", "dst": "1", "cost": 0.20, "category": "vertical_strokes"},
+    {"src": "i", "dst": "j", "cost": 0.25, "category": "vertical_strokes"},
+    {"src": "t", "dst": "f", "cost": 0.28, "category": "vertical_strokes"},
+    {"src": "t", "dst": "l", "cost": 0.28, "category": "vertical_strokes"},
+    {"src": "f", "dst": "T", "cost": 0.32, "category": "vertical_strokes"},
+    {"src": "F", "dst": "T", "cost": 0.30, "category": "vertical_strokes"},
+
+    {"src": "o", "dst": "0", "cost": 0.10, "category": "round_loops"},
+    {"src": "O", "dst": "0", "cost": 0.08, "category": "round_loops"},
+    {"src": "o", "dst": "a", "cost": 0.22, "category": "round_loops"},
+    {"src": "0", "dst": "a", "cost": 0.28, "category": "round_loops"},
+    {"src": "o", "dst": "e", "cost": 0.26, "category": "round_loops"},
+    {"src": "o", "dst": "c", "cost": 0.28, "category": "round_loops"},
+    {"src": "c", "dst": "e", "cost": 0.20, "category": "round_loops"},
+    {"src": "a", "dst": "e", "cost": 0.26, "category": "round_loops"},
+    {"src": "a", "dst": "u", "cost": 0.30, "category": "round_loops"},
+    {"src": "a", "dst": "d", "cost": 0.32, "category": "round_loops"},
+    {"src": "D", "dst": "0", "cost": 0.24, "category": "round_loops"},
+    {"src": "C", "dst": "E", "cost": 0.28, "category": "round_loops"},
+
+    {"src": "n", "dst": "m", "cost": 0.18, "category": "cursive_arches"},
+    {"src": "n", "dst": "r", "cost": 0.22, "category": "cursive_arches"},
+    {"src": "m", "dst": "r", "cost": 0.32, "category": "cursive_arches"},
+    {"src": "n", "dst": "u", "cost": 0.24, "category": "cursive_arches"},
+    {"src": "n", "dst": "h", "cost": 0.26, "category": "cursive_arches"},
+    {"src": "u", "dst": "v", "cost": 0.16, "category": "cursive_arches"},
+    {"src": "v", "dst": "w", "cost": 0.28, "category": "cursive_arches"},
+    {"src": "v", "dst": "r", "cost": 0.28, "category": "cursive_arches"},
+    {"src": "v", "dst": "y", "cost": 0.30, "category": "cursive_arches"},
+    {"src": "N", "dst": "H", "cost": 0.30, "category": "cursive_arches"},
+    {"src": "N", "dst": "M", "cost": 0.24, "category": "cursive_arches"},
+    {"src": "r", "dst": "t", "cost": 0.34, "category": "cursive_arches"},
+
+    {"src": "p", "dst": "q", "cost": 0.24, "category": "descenders_and_stems"},
+    {"src": "g", "dst": "q", "cost": 0.22, "category": "descenders_and_stems"},
+    {"src": "g", "dst": "y", "cost": 0.28, "category": "descenders_and_stems"},
+    {"src": "g", "dst": "9", "cost": 0.22, "category": "descenders_and_stems"},
+    {"src": "q", "dst": "9", "cost": 0.22, "category": "descenders_and_stems"},
+    {"src": "b", "dst": "h", "cost": 0.30, "category": "descenders_and_stems"},
+    {"src": "b", "dst": "d", "cost": 0.35, "category": "descenders_and_stems"},
+    {"src": "b", "dst": "6", "cost": 0.26, "category": "descenders_and_stems"},
+    {"src": "k", "dst": "x", "cost": 0.34, "category": "descenders_and_stems"},
+    {"src": "R", "dst": "K", "cost": 0.34, "category": "descenders_and_stems"},
+
+    {"src": "s", "dst": "5", "cost": 0.15, "category": "alphanumeric_dosages"},
+    {"src": "S", "dst": "5", "cost": 0.14, "category": "alphanumeric_dosages"},
+    {"src": "z", "dst": "2", "cost": 0.18, "category": "alphanumeric_dosages"},
+    {"src": "Z", "dst": "2", "cost": 0.18, "category": "alphanumeric_dosages"},
+    {"src": "z", "dst": "s", "cost": 0.26, "category": "alphanumeric_dosages"},
+    {"src": "B", "dst": "8", "cost": 0.20, "category": "alphanumeric_dosages"},
+    {"src": "3", "dst": "5", "cost": 0.32, "category": "alphanumeric_dosages"},
+    {"src": "3", "dst": "8", "cost": 0.26, "category": "alphanumeric_dosages"},
+    {"src": "3", "dst": "B", "cost": 0.28, "category": "alphanumeric_dosages"},
+    {"src": "G", "dst": "6", "cost": 0.24, "category": "alphanumeric_dosages"},
+    {"src": "4", "dst": "A", "cost": 0.28, "category": "alphanumeric_dosages"},
+    {"src": "7", "dst": "1", "cost": 0.28, "category": "alphanumeric_dosages"},
+    {"src": "0", "dst": "6", "cost": 0.34, "category": "alphanumeric_dosages"},
+
+    {"src": "-", "dst": " ", "cost": 0.12, "category": "separators_and_punctuation"},
+    {"src": ".", "dst": ",", "cost": 0.15, "category": "separators_and_punctuation"},
+    {"src": "-", "dst": ".", "cost": 0.25, "category": "separators_and_punctuation"}
+  ],
+  "multi_char_confusions": [
+    {"src": "rn", "dst": "m", "cost": 0.16, "notes": "Classic cursive arch merge"},
+    {"src": "cl", "dst": "d", "cost": 0.20, "notes": "Open stem-bowl merge"},
+    {"src": "vv", "dst": "w", "cost": 0.18, "notes": "Double-v cursive ligature"},
+    {"src": "ri", "dst": "n", "cost": 0.22, "notes": "Short stroke merge"},
+    {"src": "ii", "dst": "u", "cost": 0.24, "notes": "Joined minim strokes"},
+    {"src": "nn", "dst": "m", "cost": 0.22, "notes": "Extra arch collapse"},
+    {"src": "li", "dst": "h", "cost": 0.26, "notes": "Tall stem + short arch"},
+    {"src": "lo", "dst": "b", "cost": 0.28, "notes": "Stem + closed loop"},
+    {"src": "m1", "dst": "ml", "cost": 0.12, "notes": "Volume unit OCR confusion"},
+    {"src": "my", "dst": "mg", "cost": 0.24, "notes": "Dosage unit OCR confusion"}
+  ],
+  "directed_overrides": [
+    {"src": "0", "dst": "o", "cost": 0.08, "notes": "OCR emits digit 0 inside alphabetic brand names more often than vice versa"},
+    {"src": "1", "dst": "l", "cost": 0.10, "notes": "OCR emits digit 1 inside alphabetic brand names"},
+    {"src": "5", "dst": "s", "cost": 0.14, "notes": "OCR emits digit 5 for cursive s"}
+  ]
+}

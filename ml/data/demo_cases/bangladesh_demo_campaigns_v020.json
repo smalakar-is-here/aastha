@@ -1,0 +1,18 @@
+{
+  "dataset_version": "0.2.0",
+  "description": "Zero-PII synthetic Bangladesh bilingual fundraising & clinical Rx demo showcase cases",
+  "campaigns": [
+    {"campaign_id": "DEMO-BN-001", "title": "Dhaka Medical College Pediatric Surgery (Bangla)", "script": "bangla", "document_reuse_score": 0.02, "payment_redirect_prob": 0.01, "ocr_mismatch_score": 0.04, "benign_link_strength": 0.0, "expected": "AUTO_APPROVE"},
+    {"campaign_id": "DEMO-EN-002", "title": "Sylhet Flood Emergency Relief Pack (Latin)", "script": "latin", "document_reuse_score": 0.05, "payment_redirect_prob": 0.02, "ocr_mismatch_score": 0.03, "benign_link_strength": 0.0, "expected": "AUTO_APPROVE"},
+    {"campaign_id": "DEMO-BN-003", "title": "Borderline Unverified Clinic Receipt (Bangla)", "script": "bangla", "document_reuse_score": 0.35, "payment_redirect_prob": 0.30, "ocr_mismatch_score": 0.42, "benign_link_strength": 0.0, "expected": "HUMAN_REVIEW"},
+    {"campaign_id": "DEMO-EN-004", "title": "High-Risk bKash Payment-Redirect Scam (Latin)", "script": "latin", "document_reuse_score": 0.88, "payment_redirect_prob": 0.996, "ocr_mismatch_score": 0.82, "benign_link_strength": 0.0, "expected": "AUTO_FLAG"},
+    {"campaign_id": "DEMO-BN-005", "title": "Sybil Forged Benign-Link Attack (Bangla)", "script": "bangla", "document_reuse_score": 0.84, "payment_redirect_prob": 0.95, "ocr_mismatch_score": 0.78, "benign_link_strength": 0.95, "forged_sybil": true, "expected": "AUTO_FLAG"}
+  ],
+  "prescriptions": [
+    {"raw_text": "Napa Extr", "ocr_confidence": 0.86, "note": "Handwriting truncation -> Napa Extra"},
+    {"raw_text": "Seclo", "ocr_confidence": 0.92, "note": "Clean essential medicine -> AUTO_ACCEPT_RX"},
+    {"raw_text": "Sergel", "ocr_confidence": 0.89, "note": "Clean PPI brand -> AUTO_ACCEPT_RX"},
+    {"raw_text": "XyzUnknownDrug99", "ocr_confidence": 0.74, "note": "OOV abstention -> PHARMACIST_REVIEW"},
+    {"raw_text": "???", "ocr_confidence": 0.14, "note": "Blurry unreadable crop -> REJECT_UNREADABLE"}
+  ]
+}

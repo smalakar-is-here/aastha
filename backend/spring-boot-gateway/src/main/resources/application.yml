@@ -1,0 +1,48 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: aastha-spring-boot-gateway
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+
+aastha:
+  ml:
+    base-url: ${AASTHA_ML_BASE_URL:http://localhost:8000}
+    connect-timeout-ms: ${AASTHA_ML_CONNECT_TIMEOUT_MS:10000}
+    read-timeout-ms: ${AASTHA_ML_READ_TIMEOUT_MS:30000}
+    health-timeout-ms: ${AASTHA_ML_HEALTH_TIMEOUT_MS:5000}
+    circuit-breaker:
+      failure-rate-threshold: 50
+      sliding-window-size: 10
+      minimum-number-of-calls: 5
+      wait-duration-in-open-state-seconds: 30
+      permitted-calls-in-half-open-state: 3
+
+  attestation:
+    # Shared HMAC-SHA256 secret for moderator-verified benign-link signing.
+    # MUST be overridden via AASTHA_HMAC_KEY in staging and production.
+    hmac-secret: ${AASTHA_HMAC_KEY:dev-only-override-with-32-byte-secret-key}
+    max-clock-skew-seconds: ${AASTHA_HMAC_MAX_SKEW_SECONDS:300}
+
+  blockchain:
+    network: ${AASTHA_BLOCKCHAIN_NETWORK:polygon_amoy}
+    chain-id: ${AASTHA_BLOCKCHAIN_CHAIN_ID:80002}
+    rpc-url: ${POLYGON_AMOY_RPC_URL:https://rpc-amoy.polygon.technology}
+    escrow-contract-address: ${AASTHA_ESCROW_CONTRACT:0x0000000000000000000000000000000000000000}
+    attestation-logging-enabled: ${AASTHA_ATTESTATION_LOGGING_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.aastha.gateway: INFO

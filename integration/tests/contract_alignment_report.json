@@ -1,0 +1,20 @@
+{
+  "openapi_version": "3.1.0",
+  "v2_endpoints_verified": [
+    "/v2/case-linking/snr-gate",
+    "/v2/handwriting/cw-alg",
+    "/v2/health/sota",
+    "/v2/triage/monce-tri"
+  ],
+  "json_schemas_verified": [
+    "blockchain_attestation.schema.json",
+    "cw_alg_rx.schema.json",
+    "monce_tri_triage.schema.json"
+  ],
+  "cross_stack_enums_aligned": {
+    "Java": true,
+    "TypeScript": true,
+    "Dart": true
+  },
+  "status": "PASS"
+}

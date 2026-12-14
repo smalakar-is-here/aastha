@@ -1,0 +1,25 @@
+name: aastha_mobile_sdk
+description: >-
+  Project AASTHA v0.2.0 Flutter/Dart client SDK and verification UI widgets
+  for Bangladesh mobile donors and campaigners (UIU CSE Software Engineering
+  Lab, Group 7 / Team Anirban).
+version: 0.2.0
+publish_to: none
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  meta: ^1.12.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

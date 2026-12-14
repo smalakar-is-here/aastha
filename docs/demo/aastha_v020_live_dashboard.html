@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project AASTHA v0.2.0 — Live Interactive Presentation Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-elev: #11182c;
+    --bg-card: #151e36;
+    --bg-input: #0e1528;
+    --border: #243154;
+    --border-strong: #334676;
+    --text: #eef2ff;
+    --text-muted: #94a3c8;
+    --text-dim: #64749c;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --emerald: #10b981;
+    --emerald-bg: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.15);
+    --rose: #f43f5e;
+    --rose-bg: rgba(244, 63, 94, 0.16);
+    --cyan-bg: rgba(56, 189, 248, 0.14);
+    --shadow: 0 12px 32px rgba(2, 6, 23, 0.48);
+    --radius: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f8fafc;
+    --border: #dbe3f0;
+    --border-strong: #b6c4dc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --emerald: #059669;
+    --emerald-bg: rgba(5, 150, 105, 0.12);
+    --amber: #d97706;
+    --amber-bg: rgba(217, 119, 6, 0.12);
+    --rose: #e11d48;
+    --rose-bg: rgba(225, 29, 72, 0.12);
+    --cyan-bg: rgba(2, 132, 199, 0.10);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .app-shell { max-width: 1380px; margin: 0 auto; padding: 18px 22px 44px; }
+
+  /* Header */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 20px; box-shadow: var(--shadow);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand-logo {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+  }
+  .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .ver-pill {
+    font-size: 0.72rem; font-weight: 700; font-family: var(--font-mono);
+    padding: 2px 8px; border-radius: 999px; background: var(--cyan-bg); color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .brand-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .status-dot-pill {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700;
+    font-family: var(--font-mono); padding: 6px 11px; border-radius: 999px;
+    background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .btn {
+    border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text);
+    padding: 7px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff; border-color: transparent;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 7px; }
+
+  /* Tabs */
+  .nav-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 18px;
+  }
+  .tab-btn {
+    background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-muted);
+    border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer;
+    transition: all 0.16s ease; display: flex; flex-direction: column; gap: 3px;
+  }
+  .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .tab-btn.active {
+    background: var(--bg-card); border-color: var(--accent); color: var(--text);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+  }
+  .tab-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.86rem; font-weight: 700; }
+  .tab-kbd {
+    font-family: var(--font-mono); font-size: 0.68rem; padding: 1px 6px; border-radius: 5px;
+    background: var(--bg-input); border: 1px solid var(--border); color: var(--text-dim);
+  }
+  .tab-desc { font-size: 0.74rem; color: var(--text-muted); }
+
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 0.95rem; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sub-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+
+  /* Controls */
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    background: var(--bg-input); border: 1px solid var(--border-strong); color: var(--text);
+    padding: 6px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .chip:hover, .chip.active { background: var(--cyan-bg); border-color: var(--accent); color: var(--accent); }
+
+  .slider-group { margin-bottom: 13px; }
+  .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 0.82rem; font-weight: 600; }
+  .slider-val { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); font-weight: 700; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px;
+  }
+  .snr-note { font-size: 0.72rem; color: var(--text-dim); display: flex; justify-content: space-between; margin-top: 2px; }
+
+  .segmented {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+    background: var(--bg-input); padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .segmented.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 8px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease; text-align: center;
+  }
+  .seg-btn.active { background: var(--bg-card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.2); border: 1px solid var(--accent); }
+  .seg-btn.danger.active { border-color: var(--rose); color: var(--rose); background: var(--rose-bg); }
+  .seg-btn.safe.active { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-bg); }
+
+  .text-input {
+    width: 100%; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: var(--bg-input); color: var(--text); font-size: 0.95rem; font-family: var(--font-mono);
+    outline: none;
+  }
+  .text-input:focus { border-color: var(--accent); }
+
+  /* Decision Banners */
+  .decision-banner {
+    border-radius: 13px; padding: 16px 18px; margin-bottom: 14px;
+    border: 1px solid transparent; transition: all 0.2s ease;
+  }
+  .decision-banner.approve { background: var(--emerald-bg); border-color: var(--emerald); }
+  .decision-banner.review { background: var(--amber-bg); border-color: var(--amber); }
+  .decision-banner.flag { background: var(--rose-bg); border-color: var(--rose); }
+  .decision-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .decision-badge { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.02em; }
+  .approve .decision-badge { color: var(--emerald); }
+  .review .decision-badge { color: var(--amber); }
+  .flag .decision-badge { color: var(--rose); }
+  .decision-bn { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+  .latency-pill {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 4px 9px;
+    border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--border-strong); color: var(--accent);
+  }
+
+  /* Meters & KPIs */
+  .kpi-box {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); font-weight: 700; }
+  .kpi-num { font-size: 1.38rem; font-weight: 800; font-family: var(--font-mono); margin-top: 3px; }
+  .kpi-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  .compare-bar-wrap { margin: 10px 0; }
+  .compare-bar-row { margin-bottom: 10px; }
+  .compare-bar-head { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; margin-bottom: 4px; }
+  .bar-track { height: 11px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.28s ease; }
+
+  .alert-box {
+    border-radius: 10px; padding: 11px 14px; font-size: 0.81rem; margin-top: 10px;
+    border: 1px solid var(--border); background: var(--bg-input);
+  }
+  .alert-box.sybil { border-color: var(--rose); background: var(--rose-bg); }
+  .alert-box.hmac { border-color: var(--emerald); background: var(--emerald-bg); }
+  .alert-box.info { border-color: var(--accent); background: var(--cyan-bg); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: var(--font-mono); }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .tag-green { background: var(--emerald-bg); color: var(--emerald); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-red { background: var(--rose-bg); color: var(--rose); }
+  .tag-blue { background: var(--cyan-bg); color: var(--accent); }
+
+  /* Lifecycle Stepper */
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .step-card {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 11px;
+    padding: 12px; cursor: pointer; transition: all 0.16s ease; position: relative;
+  }
+  .step-card.done { border-color: var(--emerald); background: var(--emerald-bg); }
+  .step-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step-num { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 800; color: var(--text-dim); }
+  .step-card.done .step-num { color: var(--emerald); }
+  .step-card.current .step-num { color: var(--accent); }
+  .step-name { font-size: 0.86rem; font-weight: 700; margin-top: 3px; }
+  .step-meta { font-size: 0.73rem; color: var(--text-muted); margin-top: 3px; }
+
+  .ledger-card {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .ledger-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--cyan-bg); }
+  .ledger-name { font-weight: 800; font-size: 0.94rem; }
+  .ledger-cost { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--emerald); margin: 5px 0 3px; }
+
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg text { font-family: var(--font-sans); }
+
+  .footer-note {
+    margin-top: 22px; text-align: center; font-size: 0.75rem; color: var(--text-dim);
+  }
+
+  @media (max-width: 980px) {
+    .nav-tabs, .grid-2, .grid-3, .grid-4, .stepper { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5V11.5C4 16.7 7.4 21.4 12 22.8C16.6 21.4 20 16.7 20 11.5V5.5L12 2Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Project AASTHA <span class="ver-pill">v0.2.0 LIVE DEMO</span></h1>
+        <div class="brand-sub">UIU CSE Software Engineering Lab · Group 7 (Team Anirban) · Progress Presentation (2026-12-15)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-dot-pill"><span class="status-dot"></span>OFFLINE-READY · ZERO CDN</span>
+      <button class="btn" id="themeToggleBtn" type="button">Light Mode</button>
+      <button class="btn btn-primary" id="resetAllBtn" type="button">Reset Simulators</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab1" id="nav-tab1" type="button">
+      <div class="tab-head"><span>1. MoNCE-Tri v3 &amp; HITL Triage</span><span class="tab-kbd">1</span></div>
+      <div class="tab-desc">Monotonic 3-way conformal routing &amp; Sybil attack defense</div>
+    </button>
+    <button class="tab-btn" data-tab="tab2" id="nav-tab2" type="button">
+      <div class="tab-head"><span>2. CW-ALG v3 Prescription Gate</span><span class="tab-kbd">2</span></div>
+      <div class="tab-desc">Confusion-weighted OCR lexicon &amp; OOV clinical abstention</div>
+    </button>
+    <button class="tab-btn" data-tab="tab3" id="nav-tab3" type="button">
+      <div class="tab-head"><span>3. Milestone Escrow &amp; Surge</span><span class="tab-kbd">3</span></div>
+      <div class="tab-desc">Polygon / Arbitrum / Fabric &amp; 1,000/day flood surge</div>
+    </button>
+    <button class="tab-btn" data-tab="tab4" id="nav-tab4" type="button">
+      <div class="tab-head"><span>4. v0.2.0 SOTA Benchmarks</span><span class="tab-kbd">4</span></div>
+      <div class="tab-desc">v0.1.0 &rarr; v0.2.0 delta &amp; verified offline SVG charts</div>
+    </button>
+  </nav>
+
+  <!-- ======================== TAB 1: MoNCE-Tri v3 ======================== -->
+  <section class="tab-panel active" id="tab1">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Campaign Evidence &amp; Adversarial Controls</span>
+          <span class="sub-label">Mondrian &alpha; = 3%</span>
+        </div>
+
+        <div class="preset-row">
+          <button class="chip" type="button" data-t1-preset="clean">Clean Bangla Appeal</button>
+          <button class="chip" type="button" data-t1-preset="borderline">Borderline Latin Review</button>
+          <button class="chip" type="button" data-t1-preset="redirect">Payment Redirect (&ge;0.994 SNR)</button>
+          <button class="chip" type="button" data-t1-preset="sybil">Sybil Forged-Link Attack</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span>Image Reuse Similarity (pHash / Cross-Case)</span><span class="slider-val" id="valReuse">0.18</span></div>
+          <input type="range" id="slReuse" min="0" max="1" step="0.01" value="0.18" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span>Payment Redirect Probability (Matcher-XGBoost)</span><span class="slider-val" id="valPay">0.120</span></div>
+          <input type="range" id="slPay" min="0" max="1" step="0.002" value="0.120" />
+          <div class="snr-note"><span>0.000 (Clean)</span><span>SNR Edge Gate: &ge; 0.994 (prunes 5/5 clean FPs)</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span>OCR Claim&ndash;Bill Mismatch Severity</span><span class="slider-val" id="valOcr">0.20</span></div>
+          <input type="range" id="slOcr" min="0" max="1" step="0.01" value="0.20" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span>Account / Submission Burst Velocity</span><span class="slider-val" id="valVel">0.14</span></div>
+          <input type="range" id="slVel" min="0" max="1" step="0.01" value="0.14" />
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="slider-header"><span>Appeal Script Group (Mondrian Conformal Calibration)</span></div>
+          <div class="segmented" id="scriptSeg">
+            <button class="seg-btn active" type="button" data-script="Bangla">Bangla (বাংলা) · FPR 1.06%</button>
+            <button class="seg-btn" type="button" data-script="Latin">Latin (EN / Banglish) · FPR 1.43%</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="slider-header"><span>Sybil Fake-Benign-Link Attack Toggle</span></div>
+          <div class="segmented cols-3" id="sybilSeg">
+            <button class="seg-btn active" type="button" data-sybil="none">No Link</button>
+            <button class="seg-btn danger" type="button" data-sybil="forged">Unattested Forged Link</button>
+            <button class="seg-btn safe" type="button" data-sybil="hmac">HMAC-Signed Moderator</button>
+          </div>
+        </div>
+
+        <div class="slider-group" id="sybilCountWrap" style="margin-top:12px; display:none;">
+          <div class="slider-header"><span>Injected Sybil Benign Links (k)</span><span class="slider-val" id="valSybilK">10</span></div>
+          <input type="range" id="slSybilK" min="1" max="25" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Live MoNCE-Tri v3 Decision &amp; Monotonicity Audit</span>
+          <span class="latency-pill">0.0644 ms p50 CPU · 471.72&times;</span>
+        </div>
+
+        <div class="decision-banner approve" id="t1Banner">
+          <div class="decision-top">
+            <div>
+              <div class="decision-badge" id="t1DecisionText">AUTO_APPROVE</div>
+              <div class="decision-bn" id="t1DecisionBn">স্বয়ংক্রিয় অনুমোদন · Low Risk Conformal Set</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">MoNCE-Tri Risk</div>
+              <div class="kpi-num" id="t1RiskNum">0.1142</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Monotonicity</div>
+            <div class="kpi-num" style="color:var(--emerald);">0 / 100k</div>
+            <div class="kpi-sub">vs 20,405/100k LGBM</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">SNR Edge Gate</div>
+            <div class="kpi-num" id="t1SnrState" style="font-size:1.05rem;">STANDBY</div>
+            <div class="kpi-sub">Threshold &ge; 0.994</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Script Parity Gap</div>
+            <div class="kpi-num" style="color:var(--accent);">-0.26 pp</div>
+            <div class="kpi-sub">86.6% automation</div>
+          </div>
+        </div>
+
+        <div class="compare-bar-wrap">
+          <div class="compare-bar-row">
+            <div class="compare-bar-head">
+              <span>MoNCE-Tri v3 (Monotonic + HMAC Attested)</span>
+              <span class="mono" id="t1BarMonceVal">0.1142</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="t1BarMonce" style="width:11%; background:var(--emerald);"></div></div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-head">
+              <span>Unconstrained LGBM Baseline (Vulnerable to Sybil Drops)</span>
+              <span class="mono" id="t1BarLgbmVal">0.1142</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="t1BarLgbm" style="width:11%; background:var(--accent-2);"></div></div>
+          </div>
+        </div>
+
+        <div class="alert-box info" id="t1Explanation"></div>
+
+        <table aria-label="Feature contributions">
+          <thead>
+            <tr><th>Evidence Channel</th><th>Input</th><th>Constraint</th><th>Status</th></tr>
+          </thead>
+          <tbody id="t1FeatureRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TAB 2: CW-ALG v3 ======================== -->
+  <section class="tab-panel" id="tab2">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>CW-ALG v3 Prescription OCR Token Tester</span>
+          <span class="sub-label">BD DGDA Lexicon</span>
+        </div>
+
+        <div class="preset-row">
+          <button class="chip" type="button" data-rx-preset="napa">Napa Extr &rarr; Napa Extra</button>
+          <button class="chip" type="button" data-rx-preset="seclo">Seclo 20 &rarr; Seclo 20mg</button>
+          <button class="chip" type="button" data-rx-preset="oov">XyzUnknown99 (OOV Abstain)</button>
+          <button class="chip" type="button" data-rx-preset="blur">Blurry Crop (REJECT)</button>
+          <button class="chip" type="button" data-rx-preset="monas">Monas 1O (0/O Confusion)</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span>Raw Handwritten OCR Token</span><span class="sub-label">Editable</span></div>
+          <input class="text-input" id="rxTokenInput" type="text" value="Napa Extr" placeholder="Type OCR token e.g. Napa Extr" />
+        </div>
+
+        <div class="slider-group" style="margin-top:14px;">
+          <div class="slider-header"><span>Prescription Crop Visual Quality (OCR SNR)</span><span class="slider-val" id="valRxSnr">0.90</span></div>
+          <input type="range" id="slRxSnr" min="0.05" max="1.00" step="0.01" value="0.90" />
+          <div class="snr-note"><span>0.05 (Smudged / Unreadable)</span><span>Clinical Floor: 0.35</span></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="slider-header"><span>Patient Cohort Calibration</span></div>
+          <div class="segmented" id="cohortSeg">
+            <button class="seg-btn active" type="button" data-cohort="Recurring">Recurring (65.96% Exact · 6.5% OOV)</button>
+            <button class="seg-btn" type="button" data-cohort="Cold-Start">Cold-Start (63.88% Exact · 10.4% OOV)</button>
+          </div>
+        </div>
+
+        <div class="alert-box info" style="margin-top:16px;">
+          <b>Verified CW-ALG v3 Selective Triage:</b> AURC <span class="mono">0.14543</span> &middot;
+          At 80% coverage: <span class="mono">77.48%</span> Exact Match &amp; <span class="mono">11.79%</span> CER
+          (down from <span class="mono">20.57%</span> raw CER) with <span class="mono">47.29%</span> error catch yield.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>3-Way Clinical Prescription Routing</span>
+          <span class="sub-label">Confusion-Weighted + Platt</span>
+        </div>
+
+        <div class="decision-banner approve" id="rxBanner">
+          <div class="decision-top">
+            <div>
+              <div class="decision-badge" id="rxDecisionText">AUTO_ACCEPT</div>
+              <div class="decision-bn" id="rxDecisionSub">Resolved to Napa Extra</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">Platt Confidence</div>
+              <div class="kpi-num" id="rxPlattNum">0.941</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="kpi-box">
+            <div class="kpi-label">CW-Similarity</div>
+            <div class="kpi-num" id="rxCwSim">0.955</div>
+            <div class="kpi-sub">Confusion-weighted</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Weighted Edit Cost</div>
+            <div class="kpi-num" id="rxEditCost">0.45</div>
+            <div class="kpi-sub">OCR confusion matrix</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Resolved Generic</div>
+            <div class="kpi-num" id="rxGenericShort" style="font-size:0.92rem; line-height:1.3;">Paracetamol 500mg</div>
+            <div class="kpi-sub">DGDA verified</div>
+          </div>
+        </div>
+
+        <div class="alert-box" id="rxExplanation"></div>
+
+        <table aria-label="Top lexicon candidates">
+          <thead>
+            <tr><th>Rank</th><th>Brand Name</th><th>Generic Composition</th><th>CW-Sim</th><th>Platt Conf</th></tr>
+          </thead>
+          <tbody id="rxCandidateRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TAB 3: BLOCKCHAIN & SURGE ======================== -->
+  <section class="tab-panel" id="tab3">
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-title">
+        <span>Interactive Blockchain Milestone Escrow Lifecycle</span>
+        <div>
+          <button class="btn btn-sm" id="stepResetBtn" type="button">Reset Lifecycle</button>
+          <button class="btn btn-sm btn-primary" id="stepNextBtn" type="button">Advance Stage &rarr;</button>
+        </div>
+      </div>
+
+      <div class="stepper" id="escrowStepper">
+        <div class="step-card current" data-stage="0">
+          <div class="step-num">STAGE 01</div>
+          <div class="step-name">Created</div>
+          <div class="step-meta">Campaign + hashed bKash/Nagad locked</div>
+        </div>
+        <div class="step-card" data-stage="1">
+          <div class="step-num">STAGE 02</div>
+          <div class="step-name">AI Attested</div>
+          <div class="step-meta">MoNCE-Tri v3 + CW-ALG v3 hash signed</div>
+        </div>
+        <div class="step-card" data-stage="2">
+          <div class="step-num">STAGE 03</div>
+          <div class="step-name">Milestone 1 Released</div>
+          <div class="step-meta">Hospital invoice verified; Tranche 1 paid</div>
+        </div>
+        <div class="step-card" data-stage="3">
+          <div class="step-num">STAGE 04</div>
+          <div class="step-name">Audited</div>
+          <div class="step-meta">Immutable receipt &amp; public audit trail</div>
+        </div>
+      </div>
+
+      <div class="alert-box info" id="escrowLogBox"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>3-Ledger Architecture Cost &amp; Finality Comparison</span>
+          <span class="sub-label">Click a ledger to inspect</span>
+        </div>
+
+        <div class="grid-3" id="ledgerCards">
+          <div class="ledger-card selected" data-ledger="polygon">
+            <div class="ledger-name">Polygon PoS</div>
+            <div class="ledger-cost">BDT 0.54&ndash;0.67</div>
+            <div class="sub-label">per campaign &middot; Public L2</div>
+          </div>
+          <div class="ledger-card" data-ledger="arbitrum">
+            <div class="ledger-name">Arbitrum</div>
+            <div class="ledger-cost">BDT 5.51&ndash;6.30</div>
+            <div class="sub-label">per campaign &middot; ETH L2</div>
+          </div>
+          <div class="ledger-card" data-ledger="fabric">
+            <div class="ledger-name">Hyperledger Fabric</div>
+            <div class="ledger-cost">BDT 0 gas</div>
+            <div class="sub-label">0.65&ndash;0.72s Raft finality</div>
+          </div>
+        </div>
+
+        <div class="slider-group" style="margin-top:16px;">
+          <div class="slider-header"><span>Simulated Annual Campaign Volume</span><span class="slider-val" id="valCampVol">10,000 campaigns</span></div>
+          <input type="range" id="slCampVol" min="500" max="50000" step="500" value="10000" />
+        </div>
+
+        <div class="alert-box" id="ledgerCalcBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>1,000/Day Disaster Flood Surge Impact Simulator</span>
+          <span class="tag tag-green">VERIFIED</span>
+        </div>
+
+        <div class="segmented cols-3" id="surgeSeg" style="margin-bottom:14px;">
+          <button class="seg-btn" type="button" data-surge="normal">Normal (50/day)</button>
+          <button class="seg-btn danger" type="button" data-surge="unprotected">1k/day Surge (No AI)</button>
+          <button class="seg-btn safe active" type="button" data-surge="aastha">1k/day Surge (AASTHA v0.2.0)</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Fraud Loss Prevented</div>
+            <div class="kpi-num" id="surgeFraudPct" style="color:var(--emerald);">97.32%</div>
+            <div class="kpi-sub" id="surgeFraudBdt">BDT 515.62M saved</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Analyst Queue Wait</div>
+            <div class="kpi-num" id="surgeWaitHr" style="color:var(--accent);">0.05h</div>
+            <div class="kpi-sub" id="surgeWaitSub">Down from 113.55h</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Auto-Triage Share</div>
+            <div class="kpi-num" id="surgeAutoPct">86.6%</div>
+            <div class="kpi-sub" id="surgeAutoSub">87.9% auto-flag recall</div>
+          </div>
+        </div>
+
+        <div class="svg-wrap" id="surgeChartWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TAB 4: SOTA BENCHMARKS ======================== -->
+  <section class="tab-panel" id="tab4">
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="kpi-box">
+        <div class="kpi-label">MoNCE-Tri v3 F1 / AUROC</div>
+        <div class="kpi-num" style="color:var(--emerald);">0.9820 / 0.9839</div>
+        <div class="kpi-sub">Brier 0.0154 &middot; ECE 0.0041 &middot; FPR 1.20%</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Monotonicity Violations</div>
+        <div class="kpi-num" style="color:var(--accent);">0 / 100,000</div>
+        <div class="kpi-sub">vs 20,405/100k Uncon. LGBM</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">CW-ALG v3 Selective Triage</div>
+        <div class="kpi-num" style="color:var(--amber);">77.48% Exact</div>
+        <div class="kpi-sub">11.79% CER @ 80% cov &middot; AURC 0.14543</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Matcher-XGBoost SNR Gate</div>
+        <div class="kpi-num" style="color:var(--emerald);">471.72&times; CPU</div>
+        <div class="kpi-sub">30.38 ms &rarr; 0.0644 ms p50</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div class="card-title"><span>MoNCE-Tri v3 Quality, Fairness &amp; Robustness</span><span class="sub-label">Pure SVG · Offline</span></div>
+        <div class="svg-wrap" id="chartMonceSvg"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>CW-ALG v3 Selective Triage &amp; SNR Gate Speedup</span><span class="sub-label">Verified v0.2.0</span></div>
+        <div class="svg-wrap" id="chartCwalgSvg"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>v0.1.0 &rarr; v0.2.0 Engineering Delta &amp; Verified Benchmark Ledger</span>
+        <span class="tag tag-blue">100% VERIFIED NUMBERS</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Subsystem</th><th>v0.1.0 Baseline</th><th>v0.2.0 Upgrade</th><th>Verified Key Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Campaign Risk &amp; Triage</b></td>
+            <td>Unconstrained LGBM (20,405/100k monotonicity violations)</td>
+            <td><b>MoNCE-Tri v3</b> + Mondrian Conformal (&alpha;=3%)</td>
+            <td>F1 <span class="mono">0.9820</span>, AUROC <span class="mono">0.9839</span>, Brier <span class="mono">0.0154</span>, ECE <span class="mono">0.0041</span>, Clean FPR <span class="mono">1.20%</span>, 10-seed R@1%FPR <span class="mono">88.06%</span>, <span class="mono">0/100,000</span> violations</td>
+          </tr>
+          <tr>
+            <td><b>Cross-Script Fairness</b></td>
+            <td>Single global risk threshold</td>
+            <td>Group-conditional Mondrian (&alpha;=3%)</td>
+            <td>Auto-flag recall <span class="mono">87.9%</span>, Automation <span class="mono">86.6%</span>, Bangla FPR <span class="mono">1.06%</span>, Latin FPR <span class="mono">1.43%</span>, Parity gap <span class="mono">-0.26 pp</span></td>
+          </tr>
+          <tr>
+            <td><b>Cross-Case Linking</b></td>
+            <td>30.38 ms p50 matching with 5 clean FP edges</td>
+            <td><b>Matcher-XGBoost SNR Gate</b> (<code>payment_redirect &ge; 0.994</code>)</td>
+            <td>Prunes all <span class="mono">5/5</span> clean FP edges; <span class="mono">471.72&times;</span> CPU speedup (<span class="mono">30.38 ms &rarr; 0.0644 ms p50</span>)</td>
+          </tr>
+          <tr>
+            <td><b>Prescription OCR Gate</b></td>
+            <td>Raw TrOCR output without OOV abstention</td>
+            <td><b>CW-ALG v3</b> + Platt 3-Way Clinical Triage</td>
+            <td>Recurring <span class="mono">65.96%</span> Exact / <span class="mono">20.57%</span> CER / <span class="mono">6.5%</span> OOV corrupt; Cold-Start <span class="mono">63.88%</span> Exact / <span class="mono">10.4%</span> OOV; AURC <span class="mono">0.14543</span> (<span class="mono">77.48%</span> Exact / <span class="mono">11.79%</span> CER @ 80% cov, <span class="mono">47.29%</span> error catch yield)</td>
+          </tr>
+          <tr>
+            <td><b>Milestone Escrow &amp; Surge</b></td>
+            <td>Manual queue (113.55h wait under 1k/day surge)</td>
+            <td>Multi-ledger Milestone Escrow + Automated Triage</td>
+            <td>Polygon <span class="mono">BDT 0.54&ndash;0.67</span>, Arbitrum <span class="mono">BDT 5.51&ndash;6.30</span>, Fabric <span class="mono">BDT 0</span> (<span class="mono">0.65&ndash;0.72s</span> Raft); Surge prevents <span class="mono">97.32%</span> fraud (<span class="mono">BDT 515.62M</span>), wait <span class="mono">113.55h &rarr; 0.05h</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    Project AASTHA v0.2.0 &middot; UIU CSE Software Engineering Lab (Group 7 / Team Anirban) &middot; Press keys <span class="mono">1&ndash;4</span> to switch presentation tabs.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // -------- State --------
+  var state = {
+    script: "Bangla",
+    sybil: "none",
+    cohort: "Recurring",
+    stage: 0,
+    ledger: "polygon",
+    surge: "aastha"
+  };
+
+  // -------- Tab Switching & Keyboard Shortcuts --------
+  var tabButtons = document.querySelectorAll(".tab-btn");
+  var tabPanels = document.querySelectorAll(".tab-panel");
+  function activateTab(tabId) {
+    tabButtons.forEach(function (b) { b.classList.toggle("active", b.dataset.tab === tabId); });
+    tabPanels.forEach(function (p) { p.classList.toggle("active", p.id === tabId); });
+  }
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { activateTab(btn.dataset.tab); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "1") activateTab("tab1");
+    else if (e.key === "2") activateTab("tab2");
+    else if (e.key === "3") activateTab("tab3");
+    else if (e.key === "4") activateTab("tab4");
+  });
+
+  // -------- Theme Toggle --------
+  var themeBtn = document.getElementById("themeToggleBtn");
+  themeBtn.addEventListener("click", function () {
+    var html = document.documentElement;
+    var isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    themeBtn.textContent = isDark ? "Dark Mode" : "Light Mode";
+    renderBenchCharts();
+    renderSurgeChart();
+  });
+
+  // =========================================================================
+  // TAB 1: MoNCE-Tri v3 & Mondrian 3-Way HITL Triage Simulator
+  // =========================================================================
+  var slReuse = document.getElementById("slReuse");
+  var slPay = document.getElementById("slPay");
+  var slOcr = document.getElementById("slOcr");
+  var slVel = document.getElementById("slVel");
+  var slSybilK = document.getElementById("slSybilK");
+
+  function sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
+
+  function updateTab1() {
+    var reuse = parseFloat(slReuse.value);
+    var pay = parseFloat(slPay.value);
+    var ocr = parseFloat(slOcr.value);
+    var vel = parseFloat(slVel.value);
+    var k = parseInt(slSybilK.value, 10);
+
+    document.getElementById("valReuse").textContent = reuse.toFixed(2);
+    document.getElementById("valPay").textContent = pay.toFixed(3);
+    document.getElementById("valOcr").textContent = ocr.toFixed(2);
+    document.getElementById("valVel").textContent = vel.toFixed(2);
+    document.getElementById("valSybilK").textContent = String(k);
+    document.getElementById("sybilCountWrap").style.display = (state.sybil === "forged") ? "block" : "none";
+
+    var snrTriggered = pay >= 0.994;
+    var snrBoost = snrTriggered ? 0.24 : 0.0;
+
+    var zBase = -3.15 + 2.45 * reuse + 2.75 * pay + 1.85 * ocr + 1.35 * vel + 3.20 * snrBoost;
+    var monceRisk = sigmoid(zBase);
+    var lgbmZ = zBase;
+
+    if (state.sybil === "forged") {
+      lgbmZ -= Math.min(2.9, 0.27 * k);
+    } else if (state.sybil === "hmac") {
+      monceRisk = Math.max(0.01, monceRisk - 0.14);
+      lgbmZ -= 0.70;
+    }
+    var lgbmRisk = sigmoid(lgbmZ);
+
+    var qLow = (state.script === "Bangla") ? 0.22 : 0.24;
+    var qHigh = (state.script === "Bangla") ? 0.74 : 0.76;
+
+    var decision = "HUMAN_REVIEW";
+    var bnText = "মানব পর্যালোচনা · Uncertain Conformal Set (Routed to HITL)";
+    var cls = "review";
+    if (monceRisk <= qLow) {
+      decision = "AUTO_APPROVE";
+      bnText = "স্বয়ংক্রিয় অনুমোদন · Clean Conformal Set (α = 3%)";
+      cls = "approve";
+    } else if (monceRisk >= qHigh) {
+      decision = "AUTO_FLAG";
+      bnText = "স্বয়ংক্রিয় ফ্ল্যাগ · High-Risk Conformal Set (87.9% Auto-Flag Recall)";
+      cls = "flag";
+    }
+
+    var banner = document.getElementById("t1Banner");
+    banner.className = "decision-banner " + cls;
+    document.getElementById("t1DecisionText").textContent = decision;
+    document.getElementById("t1DecisionBn").textContent = bnText;
+    document.getElementById("t1RiskNum").textContent = monceRisk.toFixed(4);
+
+    var snrEl = document.getElementById("t1SnrState");
+    snrEl.textContent = snrTriggered ? "TRIGGERED" : "STANDBY";
+    snrEl.style.color = snrTriggered ? "var(--rose)" : "var(--text-muted)";
+
+    document.getElementById("t1BarMonceVal").textContent = monceRisk.toFixed(4);
+    document.getElementById("t1BarLgbmVal").textContent = lgbmRisk.toFixed(4);
+    var mBar = document.getElementById("t1BarMonce");
+    mBar.style.width = (monceRisk * 100).toFixed(1) + "%";
+    mBar.style.background = cls === "approve" ? "var(--emerald)" : (cls === "review" ? "var(--amber)" : "var(--rose)");
+    document.getElementById("t1BarLgbm").style.width = (lgbmRisk * 100).toFixed(1) + "%";
+
+    var expBox = document.getElementById("t1Explanation");
+    if (state.sybil === "forged") {
+      expBox.className = "alert-box sybil";
+      expBox.innerHTML = "<b>SYBIL ATTACK NEUTRALIZED (0 Monotonicity Violations):</b> Attacker injected <b>" + k +
+        " unattested fake benign links</b>. Unconstrained LGBM risk collapsed from <span class='mono'>" +
+        monceRisk.toFixed(4) + "</span> to <span class='mono'>" + lgbmRisk.toFixed(4) +
+        "</span> (simulating its 20,405/100k violation flaw), while <b>MoNCE-Tri v3</b> ignored unsigned links and held strictly monotonic at <span class='mono'>" +
+        monceRisk.toFixed(4) + "</span>.";
+    } else if (state.sybil === "hmac") {
+      expBox.className = "alert-box hmac";
+      expBox.innerHTML = "<b>HMAC-SHA256 MODERATOR LINK VERIFIED:</b> Cryptographic moderator signature validated (<code>sig:9f4c2a18...</code>). Authorized trust prior safely applied under Mondrian &alpha;=3% (" +
+        state.script + " group thresholds: [" + qLow.toFixed(2) + ", " + qHigh.toFixed(2) + "]).";
+    } else {
+      expBox.className = "alert-box info";
+      expBox.innerHTML = "<b>Live Explanation:</b> Under <b>" + state.script + "</b> Mondrian calibration (&alpha;=3%, thresholds [" +
+        qLow.toFixed(2) + ", " + qHigh.toFixed(2) + "]), MoNCE-Tri v3 scored <span class='mono'>" + monceRisk.toFixed(4) +
+        "</span> &rarr; <b>" + decision + "</b>." +
+        (snrTriggered ? " <b>Matcher-XGBoost SNR Gate (&ge;0.994)</b> confirmed high-precision payment redirect edge." : "");
+    }
+
+    var tbody = document.getElementById("t1FeatureRows");
+    var linkStatus = state.sybil === "forged"
+      ? "<span class='tag tag-red'>BLOCKED (NO HMAC)</span>"
+      : (state.sybil === "hmac" ? "<span class='tag tag-green'>HMAC VERIFIED</span>" : "<span class='tag tag-blue'>NEUTRAL</span>");
+    tbody.innerHTML =
+      "<tr><td>Image Reuse Similarity</td><td class='mono'>" + reuse.toFixed(2) + "</td><td>+monotonic</td><td>" + (reuse >= 0.65 ? "<span class='tag tag-red'>HIGH REUSE</span>" : "<span class='tag tag-green'>LOW</span>") + "</td></tr>" +
+      "<tr><td>Payment Redirect Prob</td><td class='mono'>" + pay.toFixed(3) + "</td><td>+monotonic</td><td>" + (snrTriggered ? "<span class='tag tag-red'>SNR GATE &ge;0.994</span>" : "<span class='tag tag-blue'>BELOW GATE</span>") + "</td></tr>" +
+      "<tr><td>OCR Claim&ndash;Bill Mismatch</td><td class='mono'>" + ocr.toFixed(2) + "</td><td>+monotonic</td><td>" + (ocr >= 0.60 ? "<span class='tag tag-amber'>DISCREPANCY</span>" : "<span class='tag tag-green'>ALIGNED</span>") + "</td></tr>" +
+      "<tr><td>Posting / Burst Velocity</td><td class='mono'>" + vel.toFixed(2) + "</td><td>+monotonic</td><td>" + (vel >= 0.65 ? "<span class='tag tag-amber'>BURST</span>" : "<span class='tag tag-green'>NORMAL</span>") + "</td></tr>" +
+      "<tr><td>Graph Link Attestation</td><td class='mono'>" + state.sybil.toUpperCase() + "</td><td>HMAC-gated</td><td>" + linkStatus + "</td></tr>";
+  }
+
+  [slReuse, slPay, slOcr, slVel, slSybilK].forEach(function (el) {
+    el.addEventListener("input", updateTab1);
+  });
+  document.querySelectorAll("#scriptSeg .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#scriptSeg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.script = btn.dataset.script;
+      updateTab1();
+    });
+  });
+  document.querySelectorAll("#sybilSeg .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#sybilSeg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.sybil = btn.dataset.sybil;
+      updateTab1();
+    });
+  });
+  document.querySelectorAll("[data-t1-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = btn.dataset.t1Preset;
+      if (p === "clean") {
+        slReuse.value = "0.10"; slPay.value = "0.080"; slOcr.value = "0.12"; slVel.value = "0.10";
+        state.script = "Bangla"; state.sybil = "none";
+      } else if (p === "borderline") {
+        slReuse.value = "0.42"; slPay.value = "0.460"; slOcr.value = "0.48"; slVel.value = "0.35";
+        state.script = "Latin"; state.sybil = "none";
+      } else if (p === "redirect") {
+        slReuse.value = "0.72"; slPay.value = "0.996"; slOcr.value = "0.68"; slVel.value = "0.60";
+        state.script = "Bangla"; state.sybil = "none";
+      } else if (p === "sybil") {
+        slReuse.value = "0.80"; slPay.value = "0.860"; slOcr.value = "0.75"; slVel.value = "0.70";
+        slSybilK.value = "14"; state.script = "Bangla"; state.sybil = "forged";
+      }
+      document.querySelectorAll("#scriptSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.script === state.script); });
+      document.querySelectorAll("#sybilSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.sybil === state.sybil); });
+      updateTab1();
+    });
+  });
+
+  // =========================================================================
+  // TAB 2: CW-ALG v3 Clinical Prescription OCR Gate
+  // =========================================================================
+  var LEXICON = [
+    { brand: "Napa Extra", generic: "Paracetamol 500mg + Caffeine 65mg" },
+    { brand: "Napa Extend", generic: "Paracetamol 665mg ER" },
+    { brand: "Seclo 20mg", generic: "Omeprazole 20mg" },
+    { brand: "Sergel 20mg", generic: "Esomeprazole 20mg" },
+    { brand: "Maxpro 20mg", generic: "Esomeprazole 20mg" },
+    { brand: "Losectil 20mg", generic: "Omeprazole 20mg" },
+    { brand: "Monas 10mg", generic: "Montelukast 10mg" },
+    { brand: "Ace Plus", generic: "Paracetamol 500mg + Caffeine 65mg" },
+    { brand: "Fexo 120mg", generic: "Fexofenadine 120mg" },
+    { brand: "Azithro 500mg", generic: "Azithromycin 500mg" },
+    { brand: "Ciprocin 500mg", generic: "Ciprofloxacin 500mg" },
+    { brand: "Finix 20mg", generic: "Rabeprazole 20mg" },
+    { brand: "Tufnil 200mg", generic: "Tolfenamic Acid 200mg" }
+  ];
+  var CONFUSION = {
+    "0:o": 0.20, "o:0": 0.20, "1:l": 0.20, "l:1": 0.20, "1:i": 0.25, "i:1": 0.25,
+    "l:i": 0.25, "i:l": 0.25, "e:c": 0.35, "c:e": 0.35, "a:o": 0.35, "o:a": 0.35,
+    "n:m": 0.35, "m:n": 0.35, "u:v": 0.35, "v:u": 0.35, "s:5": 0.30, "5:s": 0.30
+  };
+
+  function cwDist(a, b) {
+    var s = a.toLowerCase().trim();
+    var t = b.toLowerCase().trim();
+    var m = s.length, n = t.length;
+    var dp = [];
+    for (var i = 0; i <= m; i++) {
+      dp[i] = new Array(n + 1);
+      dp[i][0] = i;
+    }
+    for (var j = 0; j <= n; j++) dp[0][j] = j;
+    for (var ii = 1; ii <= m; ii++) {
+      for (var jj = 1; jj <= n; jj++) {
+        var sub = (s[ii - 1] === t[jj - 1]) ? 0.0 : (CONFUSION[s[ii - 1] + ":" + t[jj - 1]] || 1.0);
+        var ins = (ii === m && jj > m) ? 0.45 : 0.85;
+        dp[ii][jj] = Math.min(dp[ii - 1][jj] + 0.90, dp[ii][jj - 1] + ins, dp[ii - 1][jj - 1] + sub);
+      }
+    }
+    return dp[m][n];
+  }
+
+  var rxTokenInput = document.getElementById("rxTokenInput");
+  var slRxSnr = document.getElementById("slRxSnr");
+
+  function updateTab2() {
+    var raw = (rxTokenInput.value || "").trim();
+    var snr = parseFloat(slRxSnr.value);
+    document.getElementById("valRxSnr").textContent = snr.toFixed(2);
+
+    var banner = document.getElementById("rxBanner");
+    var tbody = document.getElementById("rxCandidateRows");
+    var exp = document.getElementById("rxExplanation");
+
+    if (!raw || snr < 0.35 || raw.toLowerCase().indexOf("blur") !== -1) {
+      banner.className = "decision-banner flag";
+      document.getElementById("rxDecisionText").textContent = "REJECT_UNREADABLE";
+      document.getElementById("rxDecisionSub").textContent = "অপাঠ্য ক্রপ · Low-SNR Clinical Gate Rejection";
+      document.getElementById("rxPlattNum").textContent = "0.000";
+      document.getElementById("rxCwSim").textContent = "N/A";
+      document.getElementById("rxEditCost").textContent = "N/A";
+      document.getElementById("rxGenericShort").textContent = "Abstained";
+      exp.className = "alert-box sybil";
+      exp.innerHTML = "<b>Clinical Safety Gate Triggered:</b> OCR crop SNR (<span class='mono'>" + snr.toFixed(2) +
+        "</span>) is below the 0.35 readability floor. Rejected before lexicon forcing so no wrong dosage can be hallucinated.";
+      tbody.innerHTML = "<tr><td colspan='5' style='color:var(--text-muted);text-align:center;'>No lexicon lookup executed — request clearer prescription photo.</td></tr>";
+      return;
+    }
+
+    var scored = LEXICON.map(function (item) {
+      var d = cwDist(raw, item.brand);
+      var norm = Math.max(raw.length, item.brand.length, 1);
+      var sim = Math.max(0, 1 - d / norm);
+      var z = -4.2 + 6.4 * sim + 1.4 * snr - (state.cohort === "Cold-Start" ? 0.25 : 0.0);
+      var platt = sigmoid(z);
+      return { brand: item.brand, generic: item.generic, sim: sim, dist: d, platt: platt };
+    });
+    scored.sort(function (a, b) { return b.platt - a.platt; });
+    var top = scored[0];
+
+    var accept = (top.platt >= 0.72 && top.sim >= 0.62);
+    if (accept) {
+      banner.className = "decision-banner approve";
+      document.getElementById("rxDecisionText").textContent = "AUTO_ACCEPT";
+      document.getElementById("rxDecisionSub").textContent = raw + "  →  " + top.brand + " (Lexicon Verified)";
+      document.getElementById("rxGenericShort").textContent = top.generic;
+      exp.className = "alert-box hmac";
+      exp.innerHTML = "<b>High-Confidence Clinical Match:</b> Raw OCR <span class='mono'>'" + raw +
+        "'</span> mapped to <b>" + top.brand + "</b> with CW-Sim <span class='mono'>" + top.sim.toFixed(3) +
+        "</span> and Platt confidence <span class='mono'>" + top.platt.toFixed(3) + "</span> (" + state.cohort + " cohort).";
+    } else {
+      banner.className = "decision-banner review";
+      document.getElementById("rxDecisionText").textContent = "OOV ABSTAIN / PHARMACIST_REVIEW";
+      document.getElementById("rxDecisionSub").textContent = "ফার্মাসিস্ট পর্যালোচনা · Prevented OOV Hallucination";
+      document.getElementById("rxGenericShort").textContent = "Escalated (OOV)";
+      exp.className = "alert-box";
+      exp.innerHTML = "<b>OOV Abstention Triggered:</b> Closest brand <b>" + top.brand +
+        "</b> scored only CW-Sim <span class='mono'>" + top.sim.toFixed(3) + "</span> / Platt <span class='mono'>" +
+        top.platt.toFixed(3) + "</span>. Routed to <b>PHARMACIST_REVIEW</b> (keeps OOV corruption down to 6.5% Recurring / 10.4% Cold-Start).";
+    }
+
+    document.getElementById("rxPlattNum").textContent = top.platt.toFixed(3);
+    document.getElementById("rxCwSim").textContent = top.sim.toFixed(3);
+    document.getElementById("rxEditCost").textContent = top.dist.toFixed(2);
+
+    tbody.innerHTML = scored.slice(0, 4).map(function (row, idx) {
+      var tagCls = idx === 0 && accept ? "tag-green" : (idx === 0 ? "tag-amber" : "tag-blue");
+      return "<tr><td class='mono'>#" + (idx + 1) + "</td><td><b>" + row.brand + "</b></td><td>" +
+        row.generic + "</td><td class='mono'>" + row.sim.toFixed(3) + "</td><td><span class='tag " + tagCls + "'>" +
+        row.platt.toFixed(3) + "</span></td></tr>";
+    }).join("");
+  }
+
+  rxTokenInput.addEventListener("input", updateTab2);
+  slRxSnr.addEventListener("input", updateTab2);
+  document.querySelectorAll("#cohortSeg .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#cohortSeg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.cohort = btn.dataset.cohort;
+      updateTab2();
+    });
+  });
+  document.querySelectorAll("[data-rx-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = btn.dataset.rxPreset;
+      if (p === "napa") { rxTokenInput.value = "Napa Extr"; slRxSnr.value = "0.90"; }
+      else if (p === "seclo") { rxTokenInput.value = "Seclo 20"; slRxSnr.value = "0.88"; }
+      else if (p === "oov") { rxTokenInput.value = "XyzUnknown99"; slRxSnr.value = "0.86"; }
+      else if (p === "blur") { rxTokenInput.value = "[blurry crop]"; slRxSnr.value = "0.21"; }
+      else if (p === "monas") { rxTokenInput.value = "Monas 1O"; slRxSnr.value = "0.85"; }
+      updateTab2();
+    });
+  });
+
+  // =========================================================================
+  // TAB 3: Blockchain Milestone Escrow & Flood Surge Simulator
+  // =========================================================================
+  var STAGE_LOGS = [
+    "<b>Stage 1 — Created:</b> Campaign <code>CAMP-BD-2026-0419</code> registered with salted SHA-256 bKash/Nagad hash. Target: <b>BDT 350,000</b> locked in milestone escrow contract.",
+    "<b>Stage 2 — AI Attested:</b> MoNCE-Tri v3 (risk <code>0.114</code>, <code>AUTO_APPROVE</code>) &amp; CW-ALG v3 prescription digest <code>0x8a7c...e41b</code> anchored on-chain. Zero raw PII stored.",
+    "<b>Stage 3 — Milestone 1 Released:</b> Verified hospital admission bill matched OCR claim; smart contract released <b>Tranche 1 (BDT 140,000 / 40%)</b> directly to hospital settlement account.",
+    "<b>Stage 4 — Audited:</b> Final discharge receipt verified; immutable public audit proof sealed. Donor dashboard updated with end-to-end disbursement trace."
+  ];
+
+  function updateEscrow() {
+    document.querySelectorAll("#escrowStepper .step-card").forEach(function (card) {
+      var idx = parseInt(card.dataset.stage, 10);
+      card.classList.remove("done", "current");
+      if (idx < state.stage) card.classList.add("done");
+      else if (idx === state.stage) card.classList.add("current");
+    });
+    document.getElementById("escrowLogBox").innerHTML = STAGE_LOGS[state.stage];
+  }
+
+  document.querySelectorAll("#escrowStepper .step-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      state.stage = parseInt(card.dataset.stage, 10);
+      updateEscrow();
+    });
+  });
+  document.getElementById("stepNextBtn").addEventListener("click", function () {
+    state.stage = (state.stage + 1) % 4;
+    updateEscrow();
+  });
+  document.getElementById("stepResetBtn").addEventListener("click", function () {
+    state.stage = 0;
+    updateEscrow();
+  });
+
+  var slCampVol = document.getElementById("slCampVol");
+  function updateLedgerCalc() {
+    var vol = parseInt(slCampVol.value, 10);
+    document.getElementById("valCampVol").textContent = vol.toLocaleString() + " campaigns";
+    var box = document.getElementById("ledgerCalcBox");
+    if (state.ledger === "polygon") {
+      var lo = (vol * 0.54).toLocaleString(undefined, { maximumFractionDigits: 0 });
+      var hi = (vol * 0.67).toLocaleString(undefined, { maximumFractionDigits: 0 });
+      box.className = "alert-box hmac";
+      box.innerHTML = "<b>Polygon PoS (Recommended Public Rail):</b> <span class='mono'>BDT 0.54&ndash;0.67/campaign</span> &rarr; <b>BDT " +
+        lo + " &ndash; " + hi + "</b> total for " + vol.toLocaleString() + " campaigns. Publicly auditable by donors at sub-Taka unit cost.";
+    } else if (state.ledger === "arbitrum") {
+      var alo = (vol * 5.51).toLocaleString(undefined, { maximumFractionDigits: 0 });
+      var ahi = (vol * 6.30).toLocaleString(undefined, { maximumFractionDigits: 0 });
+      box.className = "alert-box info";
+      box.innerHTML = "<b>Arbitrum One (Ethereum L2):</b> <span class='mono'>BDT 5.51&ndash;6.30/campaign</span> &rarr; <b>BDT " +
+        alo + " &ndash; " + ahi + "</b> total for " + vol.toLocaleString() + " campaigns (~9.5&times; higher gas than Polygon PoS).";
+    } else {
+      box.className = "alert-box hmac";
+      box.innerHTML = "<b>Hyperledger Fabric (Institutional Consortium):</b> <span class='mono'>BDT 0 gas</span> &middot; <span class='mono'>0.65&ndash;0.72s</span> Raft consensus finality. Zero per-campaign gas fee across " +
+        vol.toLocaleString() + " campaigns (ideal for NGO/hospital consortium nodes).";
+    }
+  }
+  document.querySelectorAll("#ledgerCards .ledger-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      document.querySelectorAll("#ledgerCards .ledger-card").forEach(function (c) { c.classList.remove("selected"); });
+      card.classList.add("selected");
+      state.ledger = card.dataset.ledger;
+      updateLedgerCalc();
+    });
+  });
+  slCampVol.addEventListener("input", updateLedgerCalc);
+
+  function renderSurgeChart() {
+    var wrap = document.getElementById("surgeChartWrap");
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    var txt = isLight ? "#0f172a" : "#e2e8f0";
+    var dim = isLight ? "#64748b" : "#94a3c8";
+    var track = isLight ? "#e2e8f0" : "#1e293b";
+
+    var fraudPct = "97.32%", fraudSub = "BDT 515.62M protected", waitHr = "0.05h", waitSub = "Cut from 113.55h", autoPct = "86.6%", autoSub = "87.9% auto-flag recall";
+    var waitBarW = 4; // out of 320
+    var fraudBarW = 311;
+    if (state.surge === "unprotected") {
+      fraudPct = "14.20%"; fraudSub = "BDT 454.5M+ exposed"; waitHr = "113.55h"; waitSub = "Queue overload (4.7 days)"; autoPct = "0.0%"; autoSub = "100% manual bottleneck";
+      waitBarW = 320; fraudBarW = 45;
+    } else if (state.surge === "normal") {
+      fraudPct = "97.32%"; fraudSub = "Baseline load (50/day)"; waitHr = "0.02h"; waitSub = "Instant review SLA"; autoPct = "86.6%"; autoSub = "Mondrian α=3% active";
+      waitBarW = 2; fraudBarW = 311;
+    }
+
+    document.getElementById("surgeFraudPct").textContent = fraudPct;
+    document.getElementById("surgeFraudBdt").textContent = fraudSub;
+    document.getElementById("surgeWaitHr").textContent = waitHr;
+    document.getElementById("surgeWaitSub").textContent = waitSub;
+    document.getElementById("surgeAutoPct").textContent = autoPct;
+    document.getElementById("surgeAutoSub").textContent = autoSub;
+
+    wrap.innerHTML =
+      "<svg viewBox='0 0 540 132' width='100%' height='132' role='img' aria-label='Surge Impact Comparison'>" +
+      "<text x='0' y='18' fill='" + txt + "' font-size='12' font-weight='700'>Fraud Loss Prevented (%)</text>" +
+      "<rect x='175' y='6' width='320' height='16' rx='8' fill='" + track + "'/>" +
+      "<rect x='175' y='6' width='" + fraudBarW + "' height='16' rx='8' fill='" + (state.surge === "unprotected" ? "#f43f5e" : "#10b981") + "'/>" +
+      "<text x='503' y='19' fill='" + txt + "' font-size='11' font-weight='700'>" + fraudPct + "</text>" +
+
+      "<text x='0' y='62' fill='" + txt + "' font-size='12' font-weight='700'>Analyst Queue Wait (hrs)</text>" +
+      "<rect x='175' y='50' width='320' height='16' rx='8' fill='" + track + "'/>" +
+      "<rect x='175' y='50' width='" + waitBarW + "' height='16' rx='8' fill='" + (state.surge === "unprotected" ? "#f43f5e" : "#38bdf8") + "'/>" +
+      "<text x='503' y='63' fill='" + txt + "' font-size='11' font-weight='700'>" + waitHr + "</text>" +
+
+      "<text x='0' y='106' fill='" + dim + "' font-size='11'>1,000/day flood surge benchmark: AASTHA v0.2.0 prevents 97.32% fraud (BDT 515.62M) &amp; cuts wait 113.55h &rarr; 0.05h.</text>" +
+      "</svg>";
+  }
+  document.querySelectorAll("#surgeSeg .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#surgeSeg .seg-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      state.surge = btn.dataset.surge;
+      renderSurgeChart();
+    });
+  });
+
+  // =========================================================================
+  // TAB 4: Verified SOTA Pure SVG Charts
+  // =========================================================================
+  function renderBenchCharts() {
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    var txt = isLight ? "#0f172a" : "#e2e8f0";
+    var dim = isLight ? "#475569" : "#94a3c8";
+    var track = isLight ? "#e2e8f0" : "#1e293b";
+
+    var monceData = [
+      { label: "MoNCE-Tri v3 F1", val: 98.20, display: "0.9820", color: "#10b981" },
+      { label: "MoNCE-Tri v3 AUROC", val: 98.39, display: "0.9839", color: "#38bdf8" },
+      { label: "10-seed R@1%FPR", val: 88.06, display: "88.06%", color: "#818cf8" },
+      { label: "Auto-Flag Recall (α=3%)", val: 87.90, display: "87.9%", color: "#f59e0b" },
+      { label: "HITL Automation (α=3%)", val: 86.60, display: "86.6%", color: "#14b8a6" }
+    ];
+    var svg1 = "<svg viewBox='0 0 540 225' width='100%' height='225' role='img' aria-label='MoNCE-Tri v3 Metrics'>";
+    monceData.forEach(function (d, i) {
+      var y = 16 + i * 38;
+      var w = (d.val / 100) * 280;
+      svg1 += "<text x='0' y='" + (y + 13) + "' fill='" + txt + "' font-size='12' font-weight='600'>" + d.label + "</text>";
+      svg1 += "<rect x='178' y='" + y + "' width='280' height='18' rx='9' fill='" + track + "'/>";
+      svg1 += "<rect x='178' y='" + y + "' width='" + w.toFixed(1) + "' height='18' rx='9' fill='" + d.color + "'/>";
+      svg1 += "<text x='468' y='" + (y + 13) + "' fill='" + txt + "' font-size='12' font-weight='700'>" + d.display + "</text>";
+    });
+    svg1 += "<text x='0' y='215' fill='" + dim + "' font-size='11'>Calibration: Brier 0.0154 · ECE 0.0041 · Clean FPR 1.20% (Bangla 1.06%, Latin 1.43%, gap -0.26 pp)</text></svg>";
+    document.getElementById("chartMonceSvg").innerHTML = svg1;
+
+    var cwalgData = [
+      { label: "CW-ALG Recurring Exact", val: 65.96, display: "65.96%", color: "#38bdf8" },
+      { label: "CW-ALG Cold-Start Exact", val: 63.88, display: "63.88%", color: "#818cf8" },
+      { label: "3-Way Triage @80% Cov", val: 77.48, display: "77.48%", color: "#10b981" },
+      { label: "Error Catch Yield", val: 47.29, display: "47.29%", color: "#f59e0b" },
+      { label: "CER Drop (20.57→11.79%)", val: 42.68, display: "-8.78 pp", color: "#14b8a6" }
+    ];
+    var svg2 = "<svg viewBox='0 0 540 225' width='100%' height='225' role='img' aria-label='CW-ALG v3 Metrics'>";
+    cwalgData.forEach(function (d, i) {
+      var y = 16 + i * 38;
+      var w = (d.val / 100) * 280;
+      svg2 += "<text x='0' y='" + (y + 13) + "' fill='" + txt + "' font-size='12' font-weight='600'>" + d.label + "</text>";
+      svg2 += "<rect x='178' y='" + y + "' width='280' height='18' rx='9' fill='" + track + "'/>";
+      svg2 += "<rect x='178' y='" + y + "' width='" + w.toFixed(1) + "' height='18' rx='9' fill='" + d.color + "'/>";
+      svg2 += "<text x='468' y='" + (y + 13) + "' fill='" + txt + "' font-size='12' font-weight='700'>" + d.display + "</text>";
+    });
+    svg2 += "<text x='0' y='215' fill='" + dim + "' font-size='11'>AURC 0.14543 · OOV Corrupt: 6.5% Rec / 10.4% Cold · SNR Gate: 471.72× CPU (30.38→0.0644 ms)</text></svg>";
+    document.getElementById("chartCwalgSvg").innerHTML = svg2;
+  }
+
+  // -------- Reset All --------
+  document.getElementById("resetAllBtn").addEventListener("click", function () {
+    slReuse.value = "0.18"; slPay.value = "0.120"; slOcr.value = "0.20"; slVel.value = "0.14"; slSybilK.value = "10";
+    state.script = "Bangla"; state.sybil = "none"; state.cohort = "Recurring";
+    state.stage = 0; state.ledger = "polygon"; state.surge = "aastha";
+    rxTokenInput.value = "Napa Extr"; slRxSnr.value = "0.90"; slCampVol.value = "10000";
+
+    document.querySelectorAll("#scriptSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.script === "Bangla"); });
+    document.querySelectorAll("#sybilSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.sybil === "none"); });
+    document.querySelectorAll("#cohortSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.cohort === "Recurring"); });
+    document.querySelectorAll("#ledgerCards .ledger-card").forEach(function (c) { c.classList.toggle("selected", c.dataset.ledger === "polygon"); });
+    document.querySelectorAll("#surgeSeg .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.surge === "aastha"); });
+
+    updateTab1();
+    updateTab2();
+    updateEscrow();
+    updateLedgerCalc();
+    renderSurgeChart();
+    renderBenchCharts();
+  });
+
+  // -------- Initial Render --------
+  updateTab1();
+  updateTab2();
+  updateEscrow();
+  updateLedgerCalc();
+  renderSurgeChart();
+  renderBenchCharts();
+})();
+</script>
+</body>
+</html>
