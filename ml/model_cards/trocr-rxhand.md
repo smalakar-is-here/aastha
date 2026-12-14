@@ -1,37 +1,43 @@
-# Model card: handwritten prescription word reader (`trocr-small-rxhand-v1`)
+# Model card: handwritten prescription word reader (`CW-ALG v3 + TrOCR RxHand`, `v0.2.0`)
+
+_Upgraded from `trocr-small-rxhand-v1` (`v0.1.0`) on 2026-12-14._
 
 ## What it does
-It reads one cropped handwritten word, in English or Latin script as written on Bangladeshi prescriptions, and returns the text with a confidence score. It runs in `document_ai/handwriting.py` (`read_words`), through `POST /v1/documents/handwriting`.
+Reads cropped handwritten English/Latin-script words from Bangladeshi medical prescriptions and returns the decoded word, calibrated confidence, adaptive lexicon gating decision (`CW-ALG v3`), and a **3-Way Selective Triage** label (`auto-accept`, `human-verify`, or `escalate`). Runs in `document_ai/handwriting.py` (`read_words`), served via `POST /v1/documents/handwriting` and upgraded `/v2/*` endpoints.
 
-## Model
-- Base: `microsoft/trocr-small-handwritten` (vision encoder + text decoder, MIT licence).
-- Decoding: beam search with 4 beams, at most 24 new tokens. Confidence = `exp(sequence score)`.
-- Lexicon snapping: the output is replaced by the closest training-vocabulary word **only if** the rapidfuzz ratio is ≥ 88 (`lexicon_match` field). The 1,440-word lexicon is in `lexicon.json`.
-- Weights: `ml/models/trocr_rxhand/`.
+## Model & `v0.2.0` Upgrades
+- **Vision-Language Backbone:** `microsoft/trocr-small-handwritten` (fine-tuned; MIT license). TrOCR-small is selected to fit within the shared MIG 1g.18gb VRAM budget (~4.5–6.5 GB free, where TrOCR-base hits OOM).
+- **Decoding:** Beam search (`4` beams, max `24` new tokens), sequence confidence `exp(sequence score)`.
+- **`CW-ALG v3` (Confidence-Weighted Adaptive Lexicon Gating, `v0.2.0`):** Replaces the static `v0.1.0` rapidfuzz `>= 88` snapping heuristic with confidence-weighted adaptive gating over the `1,440`-word prescription lexicon (`lexicon.json`). Prevents destructive snapping on out-of-vocabulary (OOV) terms while recovering noisy in-vocabulary drug and dosage spellings.
+- **3-Way Selective Triage (`v0.2.0`):** Routes uncertain or OOV-prone word crops to human verifiers using selective confidence thresholds optimized for Area Under the Risk-Coverage Curve (`AURC`).
+- **Weights & Scripts:** `ml/models/trocr_rxhand/`, `ml/experiments/kaggle/hw-trocr-rxhand/run.py`, and `ml/experiments/gpu_vm_pack_v2/`.
 
-## Training data
-- **RxHandBD** (Zenodo 18478741, MIT): 5,578 handwritten prescription word images, 1,559 distinct words.
-- Split: train 4,017 / val 446 / test 1,115. Only 61% of test words also occur in train, so the test set mostly checks reading, not memorising.
+## Training Data
+- **RxHandBD** (Zenodo `18478741`, MIT): `5,578` handwritten prescription word images across `1,559` distinct words.
+- Split: train `4,017` / val `446` / test `1,115`. Only `61%` of test words appear in train (`39%` OOV), testing genuine reading generalization rather than memorization.
 
-## Training setup
-- AdamW, lr 3e-5, weight decay 0.01, linear warm-up (6%) then decay.
-- Effective batch 16 (gradient accumulation), mixed precision, 20 epochs, seed 0.
-- Best checkpoint picked by validation CER.
-- TrOCR-base did not fit in the free GPU memory on the shared VM, so the small model is used.
-- Code: `ml/experiments/kaggle/hw-trocr-rxhand/run.py`.
+## Training Setup
+- AdamW, lr `3e-5`, weight decay `0.01`, linear warm-up (`6%`) with decay, effective batch `16` (gradient accumulation), mixed precision, `20` epochs; best checkpoint selected by validation CER.
 
-## Results (test set, 1,115 words)
-| | exact match | CER | exact after always snapping to lexicon |
+## Results (`v0.2.0` `CW-ALG v3` vs. `v0.1.0` Baselines)
+
+### `v0.2.0` `CW-ALG v3 + TrOCR RxHand` (`ml/results/sota_1000r/`)
+| Regime / Evaluation Mode | Exact Match | CER | OOV Corruption / Yield |
 |---|---|---|---|
-| zero-shot TrOCR-small | 0.173 | 0.512 | 0.261 |
-| **fine-tuned** | **0.536** | **0.237** | 0.452 |
-| EasyOCR baseline | ≈0.01 | | |
+| **Recurring Prescriptions (`CW-ALG v3`)** | **`65.96%`** | **`20.57%`** | **`6.5%`** OOV corrupt |
+| **Cold-Start Prescriptions (`CW-ALG v3`)** | **`63.88%`** | — | **`10.4%`** OOV corrupt |
+| **3-Way Selective Triage (@ 80% Coverage)** | **`77.48%`** | **`11.79%`** | `AURC = 0.14543` · **`47.29%`** error catch yield |
 
-Snapping every word to the lexicon *hurts* (0.452 < 0.536), because 39% of test words are not in it. That is why the service only snaps on very close matches.
+### `v0.1.0` Reference Baselines (1,115 test words, `ml/results/handwriting/hw_trocr_small_full/hw_trocr_rxhand.json`)
+| Model | Exact Match | CER | Always-Snap Exact |
+|---|---|---|---|
+| Zero-shot `TrOCR-small` | `17.3%` (`0.173`) | `51.2%` (`0.512`) | `26.1%` (`0.261`) |
+| Fine-tuned `TrOCR-small` (`v0.1.0`) | `53.6%` (`0.536`) | `23.7%` (`0.237`) | `45.2%` (`0.452`) |
+| EasyOCR baseline | `≈1.0%` (`≈0.01`) | — | — |
 
-Source: `ml/results/handwriting/hw_trocr_small_full/hw_trocr_rxhand.json`.
+Naive always-snap lexicon matching degraded exact match (`45.2% < 53.6%`) due to the `39%` OOV rate. `CW-ALG v3` lifts recurring exact match by **+12.36 pp** (`53.6% -> 65.96%`), lowers CER (`23.7% -> 20.57%`), keeps OOV corruption to `6.5%` (recurring) / `10.4%` (cold-start), and reaches **`77.48%` exact / `11.79%` CER** when deferring the bottom `20%` lowest-confidence words to human review.
 
 ## Limits
-- About half of words are read exactly. CER 0.24 means roughly one character in four is wrong. Show the image next to the reading. Never act on the reading alone.
-- One seed only.
-- Doesn't read Bangla-script handwriting. Expects one word per crop.
+- **Human-in-the-loop required:** Even at `80%` selective coverage (`11.79%` CER), roughly 1 in 9 characters can still be misread on difficult handwriting. Always render the original word crop beside the decoded text; never act on OCR text alone.
+- **Script & crop scope:** Targets English/Latin-script prescription words (standard in Bangladeshi prescriptions), one word per crop; does not read cursive Bangla-script handwriting.
+- **Hardware envelope:** Uses `TrOCR-small` due to the shared MIG 1g.18gb VRAM cap; larger backbones remain optional for dedicated GPU environments.

@@ -1,0 +1,255 @@
+name: aastha-v020
+
+networks:
+  aastha-v020-net:
+    driver: bridge
+    name: aastha-v020-net
+
+volumes:
+  aastha_pgdata:
+    name: aastha_v020_pgdata
+  aastha_redisdata:
+    name: aastha_v020_redisdata
+  aastha_promdata:
+    name: aastha_v020_promdata
+  aastha_grafanadata:
+    name: aastha_v020_grafanadata
+
+configs:
+  prometheus_yml:
+    content: |
+      global:
+        scrape_interval: 15s
+        evaluation_interval: 15s
+      scrape_configs:
+        - job_name: prometheus
+          static_configs:
+            - targets: ["localhost:9090"]
+        - job_name: aastha-ml-v020
+          metrics_path: /metrics
+          static_configs:
+            - targets: ["aastha-ml-v020:8000"]
+        - job_name: aastha-gateway
+          metrics_path: /actuator/prometheus
+          static_configs:
+            - targets: ["aastha-gateway:8080"]
+  grafana_prometheus_ds:
+    content: |
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          access: proxy
+          url: http://prometheus:9090
+          isDefault: true
+          editable: false
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aastha-postgres-v020
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aastha}
+      POSTGRES_USER: ${POSTGRES_USER:-aastha_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_pg_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - aastha_pgdata:/var/lib/postgresql/data
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aastha_app} -d ${POSTGRES_DB:-aastha}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  redis:
+    image: redis:7-alpine
+    container_name: aastha-redis-v020
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - aastha_redisdata:/data
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  aastha-ml-v020:
+    build:
+      context: ../../ml
+      dockerfile: ../infra/docker/Dockerfile.ml.v020
+    image: aastha-ml:0.2.0
+    container_name: aastha-ml-v020
+    restart: unless-stopped
+    environment:
+      AASTHA_ENV: ${AASTHA_ENV:-staging}
+      AASTHA_HMAC_SECRET: ${AASTHA_HMAC_SECRET:-replace-with-64-hex-hmac-secret}
+      AASTHA_HMAC_KEY: ${AASTHA_HMAC_SECRET:-replace-with-64-hex-hmac-secret}
+      USE_HUB_KERNELS: ${USE_HUB_KERNELS:-NO}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      CUDA_VISIBLE_DEVICES: ""
+      CONFORMAL_ALPHA: ${CONFORMAL_ALPHA:-0.03}
+      SNR_PAYMENT_REDIRECT_THRESHOLD: ${SNR_PAYMENT_REDIRECT_THRESHOLD:-0.994}
+      AASTHA_MODELS_DIR: ${AASTHA_MODELS_DIR:-/models}
+      AASTHA_DEMO: ${AASTHA_DEMO:-0}
+      ML_WORKERS: ${ML_WORKERS:-2}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aastha_app}:${POSTGRES_PASSWORD:-change_me_pg_password}@postgres:5432/${POSTGRES_DB:-aastha}
+      REDIS_URL: redis://redis:6379/0
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
+      OPENBLAS_NUM_THREADS: ${OPENBLAS_NUM_THREADS:-4}
+    ports:
+      - "${ML_PORT:-8000}:8000"
+    volumes:
+      - ../../ml/models:/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request, sys; r = urllib.request.urlopen('http://127.0.0.1:8000/v2/health/sota', timeout=5); sys.exit(0 if r.status == 200 else 1)",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  aastha-gateway:
+    image: ${AASTHA_GATEWAY_IMAGE:-ghcr.io/smalakar-is-here/aastha-gateway:0.2.0}
+    container_name: aastha-gateway-v020
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-staging}
+      SERVER_PORT: "8080"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-aastha}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-aastha_app}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-change_me_pg_password}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
+      AASTHA_ML_BASE_URL: http://aastha-ml-v020:8000
+      AASTHA_HMAC_SECRET: ${AASTHA_HMAC_SECRET:-replace-with-64-hex-hmac-secret}
+      POLYGON_AMOY_RPC_URL: ${POLYGON_AMOY_RPC_URL:-https://rpc-amoy.polygon.technology}
+      POLYGON_AMOY_CHAIN_ID: ${POLYGON_AMOY_CHAIN_ID:-80002}
+      AASTHA_ESCROW_CONTRACT_ADDRESS: ${AASTHA_ESCROW_CONTRACT_ADDRESS:-0x0000000000000000000000000000000000000000}
+      CONFORMAL_ALPHA: ${CONFORMAL_ALPHA:-0.03}
+      SNR_PAYMENT_REDIRECT_THRESHOLD: ${SNR_PAYMENT_REDIRECT_THRESHOLD:-0.994}
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,prometheus
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      aastha-ml-v020:
+        condition: service_healthy
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q UP || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  aastha-web:
+    image: ${AASTHA_WEB_IMAGE:-ghcr.io/smalakar-is-here/aastha-web:0.2.0}
+    container_name: aastha-web-v020
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+      NEXT_PUBLIC_ML_API_URL: ${NEXT_PUBLIC_ML_API_URL:-http://localhost:8000}
+      INTERNAL_GATEWAY_URL: http://aastha-gateway:8080
+      NEXT_PUBLIC_POLYGON_AMOY_CHAIN_ID: ${POLYGON_AMOY_CHAIN_ID:-80002}
+      NEXT_PUBLIC_ESCROW_CONTRACT_ADDRESS: ${AASTHA_ESCROW_CONTRACT_ADDRESS:-0x0000000000000000000000000000000000000000}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      aastha-gateway:
+        condition: service_healthy
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: aastha-prometheus-v020
+    restart: unless-stopped
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=14d"
+      - "--web.enable-lifecycle"
+    configs:
+      - source: prometheus_yml
+        target: /etc/prometheus/prometheus.yml
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - aastha_promdata:/prometheus
+    depends_on:
+      aastha-ml-v020:
+        condition: service_healthy
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9090/-/healthy >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: aastha-grafana-v020
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change_me_grafana_pw}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_HTTP_PORT: "3000"
+    configs:
+      - source: grafana_prometheus_ds
+        target: /etc/grafana/provisioning/datasources/prometheus.yml
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - aastha_grafanadata:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    networks:
+      - aastha-v020-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

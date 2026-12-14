@@ -1,0 +1,71 @@
+name: CI — Solidity Escrow (Hardhat / Node 20)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "blockchain/**"
+      - ".github/workflows/ci-solidity-escrow.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "blockchain/**"
+      - ".github/workflows/ci-solidity-escrow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hardhat-compile-and-test:
+    name: Compile & Test AasthaMilestoneEscrow.sol
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blockchain
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify target Solidity contract exists
+        run: |
+          test -f contracts/AasthaMilestoneEscrow.sol
+
+      - name: Install Hardhat dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Compile Solidity contracts
+        run: |
+          npm run compile
+
+      - name: Run Hardhat unit & Sybil attestation tests
+        run: |
+          npm test
+
+      - name: Run Hardhat gas report check
+        run: |
+          npm run test:gas
+
+      - name: Upload compiled contract ABI artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aastha-milestone-escrow-abi
+          path: blockchain/artifacts/contracts/AasthaMilestoneEscrow.sol/AasthaMilestoneEscrow.json
+          if-no-files-found: warn

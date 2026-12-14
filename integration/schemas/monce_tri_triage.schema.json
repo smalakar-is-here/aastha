@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/smalakar-is-here/aastha/integration/schemas/monce_tri_triage.schema.json",
+  "title": "AasthaMonceTriTriageResponse",
+  "description": "Strict JSON Schema (Draft 2020-12) for MONCE-Tri monotonic cross-modal conformal triage responses used by Spring Boot DTOs and Next.js TypeScript validators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "triage_decision",
+    "calibrated_risk_score",
+    "risk_score_bps",
+    "conformal_alpha",
+    "conformal_prediction_set",
+    "set_size",
+    "uncertainty_flag",
+    "monotonicity_verified",
+    "modality_contributions",
+    "signals",
+    "ai_report_hash",
+    "model_versions",
+    "evaluated_at",
+    "disclaimer"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.2.0"
+    },
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "triage_decision": {
+      "$ref": "#/$defs/TriageDecision"
+    },
+    "calibrated_risk_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "risk_score_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Risk score scaled to basis points (0-10000) for integer-safe EVM storage."
+    },
+    "conformal_alpha": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "maximum": 0.5
+    },
+    "conformal_prediction_set": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/TriageDecision"
+      }
+    },
+    "set_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "uncertainty_flag": {
+      "type": "boolean"
+    },
+    "monotonicity_verified": {
+      "type": "boolean"
+    },
+    "modality_contributions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/VerificationSignal"
+      }
+    },
+    "ai_report_hash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "32-byte hex digest anchored on-chain via AasthaMilestoneEscrow.submitAiTriageAttestation."
+    },
+    "model_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "TriageDecision": {
+      "type": "string",
+      "enum": ["AUTO_APPROVE", "HUMAN_REVIEW", "AUTO_FLAG"]
+    },
+    "VerificationSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message_en", "message_bn"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]{2,64}$"
+        },
+        "severity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "message_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message_bn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

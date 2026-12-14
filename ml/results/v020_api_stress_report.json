@@ -1,0 +1,37 @@
+{
+  "total_requests": 500,
+  "monotonicity_violations": 0,
+  "sybil_attacks_tested": 20,
+  "sybil_attacks_blocked": 20,
+  "malformed_payload_422_verified": true,
+  "latency_ms": {
+    "monce_tri": {
+      "count": 200,
+      "mean": 2.481,
+      "p50": 2.5194,
+      "p95": 2.8353,
+      "p99": 3.1246
+    },
+    "cw_alg": {
+      "count": 150,
+      "mean": 3.2719,
+      "p50": 3.2529,
+      "p95": 4.0484,
+      "p99": 4.1332
+    },
+    "snr_gate": {
+      "count": 100,
+      "mean": 3.0698,
+      "p50": 2.6501,
+      "p95": 3.0083,
+      "p99": 4.2541
+    },
+    "health_sota": {
+      "count": 50,
+      "mean": 2.5707,
+      "p50": 2.4958,
+      "p95": 3.1992,
+      "p99": 3.8302
+    }
+  }
+}

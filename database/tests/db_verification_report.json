@@ -1,0 +1,66 @@
+{
+  "flyway_migrations_verified": {
+    "V1__core_campaigns_and_donors.sql": {
+      "bytes": 8202,
+      "tables": 5
+    },
+    "V2__monce_tri_triage_audit.sql": {
+      "bytes": 4912,
+      "tables": 2
+    },
+    "V3__cw_alg_rx_and_benign_attestations.sql": {
+      "bytes": 4609,
+      "tables": 2
+    },
+    "V4__blockchain_escrow_ledger.sql": {
+      "bytes": 4463,
+      "tables": 2
+    }
+  },
+  "operational_queries_executed": 5,
+  "query_results": [
+    {
+      "rows": 5,
+      "sample": [
+        "bangla",
+        "AUTO_APPROVE",
+        1,
+        0.08
+      ]
+    },
+    {
+      "rows": 1,
+      "sample": [
+        "CMP-BD-04",
+        "CMP-SYBIL-FAKE",
+        0
+      ]
+    },
+    {
+      "rows": 2,
+      "sample": [
+        "CMP-BD-04",
+        0.96,
+        "AUTO_FLAG"
+      ]
+    },
+    {
+      "rows": 1,
+      "sample": [
+        "CMP-BD-03",
+        "XyzUnknown99",
+        null,
+        "PHARMACIST_REVIEW"
+      ]
+    },
+    {
+      "rows": 3,
+      "sample": [
+        "arbitrum_one",
+        1,
+        5.91
+      ]
+    }
+  ],
+  "status": "PASS"
+}

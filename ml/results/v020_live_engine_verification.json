@@ -1,0 +1,30 @@
+{
+  "monotonicity_samples": 10000,
+  "monotonicity_violations": 0,
+  "sybil_vectors_blocked": {
+    "missing_signature": "BLOCKED",
+    "forged_hex": "BLOCKED",
+    "tampered_campaign_id": "BLOCKED",
+    "tampered_moderator": "BLOCKED",
+    "wrong_secret_sig": "BLOCKED"
+  },
+  "valid_hmac_accepted": true,
+  "bilingual_conformal_routing_4000": {
+    "bangla": {
+      "AUTO_APPROVE": 666,
+      "HUMAN_REVIEW": 1068,
+      "AUTO_FLAG": 266
+    },
+    "latin": {
+      "AUTO_APPROVE": 689,
+      "HUMAN_REVIEW": 1086,
+      "AUTO_FLAG": 225
+    }
+  },
+  "cw_alg_100_triage_counts": {
+    "AUTO_ACCEPT_RX": 76,
+    "PHARMACIST_REVIEW": 0,
+    "REJECT_UNREADABLE": 24
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@aastha/blockchain-escrow",
+  "version": "0.2.0",
+  "description": "Project AASTHA smart-contract accountability, MONCE-Tri AI attestation, and milestone-gated escrow module targeting Polygon PoS / Amoy.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "deploy:local": "hardhat run scripts/deploy_polygon_amoy.js --network hardhat",
+    "deploy:amoy": "hardhat run scripts/deploy_polygon_amoy.js --network polygonAmoy",
+    "clean": "hardhat clean"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.15"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

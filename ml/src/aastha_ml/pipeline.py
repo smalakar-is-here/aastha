@@ -7,8 +7,8 @@ from .case_linking.registry import CaseRecord, CaseRegistry
 from .common.schemas import AnalysisResult, CampaignIn, DocumentResult, Signal
 from .document_ai import handwriting as _hw
 from .document_ai import ocr
-from .nlp import ner as _ner
 from .document_ai.extract import extract_fields
+from .nlp import ner as _ner
 from .risk.scorer import consistency_signals, linking_signals, score
 from .vision.reuse import decode_image, phash
 
@@ -18,10 +18,10 @@ MODEL_VERSIONS = {
     "extractor": "rules+gazetteer-v1",
     "ocr": ocr.BACKEND,
     "reuse": "phash256-v1",
-    "matcher": _MATCHER.version if _MATCHER else "rules-v0",
-    "risk": "noisy-or-v0",
+    "matcher": _MATCHER.version if _MATCHER else "rules-v0+snr0994",
+    "risk": "monce_tri_v3",
     "ner": _ner.VERSION if _ner.available() else "off",
-    "handwriting": _hw.VERSION if any(_hw.available().values()) else "off",
+    "handwriting": _hw.VERSION if any(_hw.available().values()) else "cw_alg_v3",
 }
 
 

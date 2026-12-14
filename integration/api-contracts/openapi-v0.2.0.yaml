@@ -1,0 +1,1248 @@
+openapi: 3.1.0
+info:
+  title: Aastha ML & Verification Service API
+  version: 0.2.0
+  summary: AI-assisted fundraising verification, prescription OCR, Sybil-resistant case linking, and on-chain attestation contracts for Project AASTHA.
+  description: |
+    OpenAPI 3.1.0 specification for the Aastha ML Service (UIU CSE Software Engineering Lab — Group 7 / Team Anirban).
+
+    **Architecture Decision (2026-12-09):**
+    The ML service runs as an isolated FastAPI Docker container behind the Spring Boot backend.
+    Next.js web and mobile clients communicate exclusively with Spring Boot, which calls this service over internal HTTP/JSON.
+
+    **Spring Boot Integration Notes:**
+    - Use `RestClient` or `WebClient` with a `10s` connect timeout and `30s` read timeout for OCR/handwriting endpoints (`5s` for `/v2/health/sota` and `/v2/case-linking/snr-gate`).
+    - Propagate `X-Request-Id` and `X-Correlation-Id` headers for end-to-end audit logging.
+    - Never persist raw bKash/Nagad phone numbers in ML logs; pass raw numbers only when HMAC-SHA256 hashing is delegated to the ML service, or pre-hash with the shared `AASTHA_HMAC_KEY`.
+    - For on-chain escrow anchoring, persist `ai_report_hash` returned by `POST /v2/triage/monce-tri` and relay it to `AasthaMilestoneEscrow.submitAiTriageAttestation(...)` via Web3j using the `AI_ORACLE_ROLE` signer.
+    - All ML outputs are decision-support signals; human moderators retain final authority on `HUMAN_REVIEW` and `AUTO_FLAG` overrides.
+  contact:
+    name: Project AASTHA — Team Anirban (UIU CSE Group 7)
+    url: https://github.com/smalakar-is-here/aastha
+  license:
+    name: MIT
+    identifier: MIT
+
+servers:
+  - url: http://localhost:8000
+    description: Local Docker / FastAPI development server
+  - url: http://aastha-ml-service:8000
+    description: Internal Docker Compose network (Spring Boot -> FastAPI)
+  - url: https://ml-staging.aastha.local
+    description: University VM staging endpoint
+
+tags:
+  - name: System & Health
+    description: Service liveness, model versions, and v0.2.0 SOTA readiness probes.
+  - name: v0.1.0 Core Verification
+    description: Baseline campaign analysis, TrustScan external post checks, document extraction, handwriting OCR, and case-link graphs.
+  - name: v0.2.0 SOTA Verification
+    description: MONCE-Tri conformal triage, CW-ALG prescription recognition, and SNR-Gate Sybil-resistant case linking.
+
+paths:
+  /health:
+    get:
+      tags: [System & Health]
+      operationId: getHealthV1
+      summary: Baseline service health check (v0.1.0)
+      description: Returns liveness status, registered case count, and availability of OCR, NER, and handwriting backends.
+      responses:
+        "200":
+          description: Service is healthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                status: ok
+                cases_registered: 142
+                ocr: paddleocr
+                ocr_available: true
+                ner_available: true
+                handwriting:
+                  available: true
+                  backend: trocr-bn-en
+
+  /v1/models:
+    get:
+      tags: [System & Health]
+      operationId: getModelVersionsV1
+      summary: Active model versions (v0.1.0)
+      description: Lists semantic versions of the active pipeline and component models.
+      responses:
+        "200":
+          description: Map of component names to version strings.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+              example:
+                pipeline: "0.2.0"
+                banglabert_ner: "1.1.0"
+                ocr: "2.7.3"
+                case_matcher: "1.0.0"
+                monce_tri: "0.2.0"
+                cw_alg: "0.2.0"
+                snr_gate: "0.2.0"
+
+  /v1/analyze/campaign:
+    post:
+      tags: [v0.1.0 Core Verification]
+      operationId: analyzeCampaignV1
+      summary: Analyze an Aastha campaign and register it for cross-case linking
+      description: Runs v1 OCR, Bangla/English claim extraction, image reuse detection, case linking, and risk scoring. Persists campaign fingerprint in the case registry.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CampaignIn"
+            example:
+              campaign_id: CMP-2026-0041
+              category: medical
+              source: aastha
+              text: "ঢাকা মেডিকেল কলেজ হাসপাতালে আমার বাবার কিডনি ডায়ালাইসিসের জন্য ১,৫০,০০০ টাকা প্রয়োজন।"
+              payment_number: "01711000123"
+              documents:
+                - doc_id: DOC-0041-1
+                  doc_type: cost_estimate
+                  text: "Dhaka Medical College Hospital. Patient: Md. Karim. Diagnosis: Chronic Kidney Disease. Estimated Cost: BDT 150000."
+              images: []
+      responses:
+        "200":
+          description: Campaign analysis completed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v1/analyze/external-post:
+    post:
+      tags: [v0.1.0 Core Verification]
+      operationId: analyzeExternalPostV1
+      summary: TrustScan analysis of an external social media post
+      description: Compares an external (e.g., Facebook) appeal against known Aastha cases without registering the post in the internal case graph.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CampaignIn"
+      responses:
+        "200":
+          description: External post TrustScan analysis completed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v1/documents/extract:
+    post:
+      tags: [v0.1.0 Core Verification]
+      operationId: extractDocumentV1
+      summary: Extract structured fields from a single document
+      description: Accepts pre-extracted `text` or a Base64-encoded document image (`image_b64`) for Bangla + English OCR and structured field extraction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DocumentIn"
+      responses:
+        "200":
+          description: Extracted document fields and perceptual hash.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentResult"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v1/documents/handwriting:
+    post:
+      tags: [v0.1.0 Core Verification]
+      operationId: readHandwritingV1
+      summary: Baseline handwritten prescription OCR (v0.1.0)
+      description: Reads a handwritten prescription page or single word crop and returns bounding boxes and top medicine brand candidates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HandwritingIn"
+      responses:
+        "200":
+          description: Baseline handwriting extraction output.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HandwritingResult"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v1/cases/{campaign_id}/graph:
+    get:
+      tags: [v0.1.0 Core Verification]
+      operationId: getCaseGraphV1
+      summary: Fetch k-hop case-link subgraph for moderator console
+      parameters:
+        - name: campaign_id
+          in: path
+          required: true
+          description: Registered Aastha campaign identifier.
+          schema:
+            type: string
+            example: CMP-2026-0041
+        - name: radius
+          in: query
+          required: false
+          description: Graph neighborhood hop radius (1-4).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 4
+            default: 2
+      responses:
+        "200":
+          description: Neighborhood nodes and weighted relation edges.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CaseGraphResponse"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+
+  /v2/triage/monce-tri:
+    post:
+      tags: [v0.2.0 SOTA Verification]
+      operationId: triageMonceTriV2
+      summary: Monotonic Cross-Modal Conformal Triage (MONCE-Tri)
+      description: |
+        Performs monotonic cross-modal fusion across text claims, OCR documents, visual reuse signals,
+        and case-link risk features, producing distribution-free conformal prediction sets and an
+        on-chain-ready `ai_report_hash` (`bytes32`) for `AasthaMilestoneEscrow`.
+
+        **Spring Boot Mapping:** Map `triage_decision` directly to `AasthaMilestoneEscrow.TriageDecision`
+        (`AUTO_APPROVE = 1`, `HUMAN_REVIEW = 2`, `AUTO_FLAG = 3`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MonceTriRequest"
+            examples:
+              cleanCampaign:
+                summary: Verified clean medical campaign (AUTO_APPROVE)
+                value:
+                  campaign_id: CMP-2026-0812
+                  category: medical
+                  source: aastha
+                  text: "ঢাকা মেডিকেল কলেজ হাসপাতালে আমার মায়ের ওপেন হার্ট সার্জারির জন্য ২,২০,০০০ টাকা প্রয়োজন। সব কাগজপত্র সংযুক্ত করা হয়েছে।"
+                  payment_number: "01711223344"
+                  conformal_alpha: 0.1
+                  documents:
+                    - doc_id: DOC-0812-COST
+                      doc_type: cost_estimate
+                      text: "Dhaka Medical College Hospital. Patient: Rahima Begum. Diagnosis: Mitral Valve Stenosis. Estimated Cost: BDT 220000. Date: 2026-12-10."
+                  images: []
+                  modality_signals:
+                    claim_doc_consistency: 0.96
+                    visual_reuse_score: 0.02
+                    graph_sybil_risk: 0.04
+                    rx_lexicon_confidence: 0.91
+      responses:
+        "200":
+          description: Calibrated MONCE-Tri triage output with conformal set and blockchain attestation hash.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonceTriResponse"
+              examples:
+                autoApprove:
+                  summary: Clean campaign approved for milestone escrow
+                  value:
+                    schema_version: "0.2.0"
+                    campaign_id: CMP-2026-0812
+                    triage_decision: AUTO_APPROVE
+                    calibrated_risk_score: 0.072
+                    risk_score_bps: 720
+                    conformal_alpha: 0.1
+                    conformal_prediction_set:
+                      - AUTO_APPROVE
+                    set_size: 1
+                    uncertainty_flag: false
+                    monotonicity_verified: true
+                    modality_contributions:
+                      claim_doc_mismatch: 0.015
+                      visual_reuse: 0.011
+                      graph_sybil_risk: 0.024
+                      rx_verification_gap: 0.022
+                    signals: []
+                    ai_report_hash: "0x4e8c1f9a2b7d03e6a1c5b8f4d9e2a7c0b3f6e1d4a8c2f9b5e7d0a3c6b1f8e4d2"
+                    model_versions:
+                      monce_tri: "0.2.0"
+                      conformal_calibrator: "0.2.0-split-cp"
+                    evaluated_at: "2026-12-14T12:30:00Z"
+                    disclaimer: "AI-assisted conformal triage signal. Human moderators retain override authority."
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v2/handwriting/cw-alg:
+    post:
+      tags: [v0.2.0 SOTA Verification]
+      operationId: readHandwritingCwAlgV2
+      summary: Confidence-Weighted Adaptive Lexicon-Guided (CW-ALG) prescription OCR
+      description: |
+        Recognizes handwritten Bangla/English medical prescriptions using Confidence-Weighted Adaptive
+        Lexicon Guidance against the Bangladesh Directorate General of Drug Administration (DGDA)
+        brand/generic medicine lexicon. Automatically calibrates lexicon weight based on visual OCR entropy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CwAlgRxRequest"
+            example:
+              doc_id: RX-2026-0812
+              mode: page
+              image_b64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+              lexicon_scope: dgda_bd_2026
+              min_confidence: 0.65
+              adaptive_lambda: true
+      responses:
+        "200":
+          description: Structured prescription transcription and DGDA medicine matches.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CwAlgRxResponse"
+              example:
+                schema_version: "0.2.0"
+                doc_id: RX-2026-0812
+                mode: page
+                raw_ocr_text: "Tab. Napa Extra 500mg 1+0+1 5 days; Cap. Seclo 20mg 1+0+1"
+                normalized_text: "Tab. Napa Extra 500mg (1+0+1, 5 days); Cap. Seclo 20mg (1+0+1)"
+                overall_confidence: 0.914
+                adaptive_lexicon_weight: 0.38
+                requires_pharmacist_review: false
+                medicines:
+                  - brand_name: Napa Extra
+                    generic_name: Paracetamol + Caffeine
+                    dosage_form: Tablet
+                    strength: 500mg
+                    regimen: "1+0+1"
+                    ocr_confidence: 0.89
+                    lexicon_similarity: 0.97
+                    cw_alg_score: 0.93
+                    box: [112, 210, 340, 258]
+                  - brand_name: Seclo
+                    generic_name: Omeprazole
+                    dosage_form: Capsule
+                    strength: 20mg
+                    regimen: "1+0+1"
+                    ocr_confidence: 0.86
+                    lexicon_similarity: 0.98
+                    cw_alg_score: 0.91
+                    box: [115, 274, 318, 322]
+                words:
+                  - text: Napa
+                    ocr_confidence: 0.91
+                    lexicon_match: Napa Extra
+                    cw_alg_score: 0.93
+                    box: [112, 210, 210, 258]
+                model_versions:
+                  cw_alg: "0.2.0"
+                  dgda_lexicon: "2026.11"
+                evaluated_at: "2026-12-14T12:31:00Z"
+                disclaimer: "Prescription recognition is assistive only; verify medicines before clinical or financial approval."
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v2/case-linking/snr-gate:
+    post:
+      tags: [v0.2.0 SOTA Verification]
+      operationId: evaluateCaseLinkingSnrGateV2
+      summary: SNR-Gated cross-case linking with Sybil fake-benign-link defense
+      description: |
+        Evaluates cross-campaign graph links using Signal-to-Noise Ratio (SNR) gating.
+        Prevents Sybil rings from diluting fraud scores by injecting unattested fake-benign links:
+        only moderator-attested benign links (anchored on-chain via `AasthaMilestoneEscrow.registerAttestedBenignLink`)
+        are permitted to attenuate link risk.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SnrGateRequest"
+            examples:
+              sybilAttackBlocked:
+                summary: Unattested Sybil cluster attempting fake-benign-link dilution
+                value:
+                  campaign_id: CMP-2026-SYBIL-99
+                  snr_threshold: 1.5
+                  require_onchain_benign_attestation: true
+                  candidate_links:
+                    - target_campaign_id: CMP-2026-RING-01
+                      relation: payment_shared
+                      raw_similarity: 0.94
+                      shared_attributes: [phone_hmac, image_phash]
+                      benign_link_attested: false
+                      onchain_link_hash: null
+                    - target_campaign_id: CMP-2026-DECOY-02
+                      relation: same_case_consistent
+                      raw_similarity: 0.88
+                      shared_attributes: [hospital]
+                      benign_link_attested: false
+                      onchain_link_hash: null
+      responses:
+        "200":
+          description: SNR gate verdict and filtered cross-case matches.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SnrGateResponse"
+              examples:
+                sybilBlocked:
+                  summary: Sybil attack detected and blocked
+                  value:
+                    schema_version: "0.2.0"
+                    campaign_id: CMP-2026-SYBIL-99
+                    gate_decision: BLOCK_SYBIL_SUSPECTED
+                    snr_score: 0.42
+                    snr_threshold: 1.5
+                    sybil_anomaly_score: 0.91
+                    unattested_benign_links_rejected: 1
+                    attested_benign_links_honored: 0
+                    effective_graph_risk: 0.93
+                    filtered_matches:
+                      - campaign_id: CMP-2026-RING-01
+                        score: 0.94
+                        relation: payment_shared
+                        shared: [phone_hmac, image_phash]
+                        reasons:
+                          - "Shared HMAC payment number across distinct patient identities"
+                          - "Unattested benign decoy link rejected by SNR gate"
+                    evaluated_at: "2026-12-14T12:32:00Z"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+  /v2/health/sota:
+    get:
+      tags: [System & Health]
+      operationId: getSotaHealthV2
+      summary: v0.2.0 SOTA subsystem health and readiness probe
+      description: Checks readiness of MONCE-Tri conformal calibrator, CW-ALG DGDA lexicon index, SNR-Gate Sybil detector, and blockchain attestation hashing module.
+      responses:
+        "200":
+          description: Detailed SOTA subsystem readiness report.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SotaHealthResponse"
+              example:
+                status: ok
+                service_version: "0.2.0"
+                checked_at: "2026-12-14T12:35:00Z"
+                subsystems:
+                  monce_tri:
+                    ready: true
+                    calibrator_samples: 1200
+                    default_alpha: 0.1
+                  cw_alg:
+                    ready: true
+                    lexicon_entries: 24850
+                    lexicon_version: "2026.11"
+                  snr_gate:
+                    ready: true
+                    default_threshold: 1.5
+                    onchain_attestation_enforced: true
+                  blockchain_oracle:
+                    ready: true
+                    target_network: polygon_amoy
+                    chain_id: 80002
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+
+components:
+  responses:
+    BadRequestError:
+      description: Malformed request or violated domain constraint.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFoundError:
+      description: Requested campaign or resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ValidationError:
+      description: Request payload failed schema validation (HTTP 422).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ServiceUnavailableError:
+      description: Upstream OCR/model backend is unavailable (HTTP 503).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    Category:
+      type: string
+      enum: [medical, disaster, personal]
+
+    DocType:
+      type: string
+      enum: [cost_estimate, diagnostic_report, invoice, prescription, id_document, other]
+
+    RiskLevel:
+      type: string
+      enum: [low_concern, review_required, high_concern]
+
+    TriageDecision:
+      type: string
+      description: Aligned 1:1 with AasthaMilestoneEscrow.sol TriageDecision enum.
+      enum: [AUTO_APPROVE, HUMAN_REVIEW, AUTO_FLAG]
+
+    ErrorResponse:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: object
+        error_code:
+          type: string
+          example: VALIDATION_ERROR
+        request_id:
+          type: string
+          example: req_01jfc7a9
+
+    HealthResponse:
+      type: object
+      required: [status, cases_registered, ocr, ocr_available, ner_available, handwriting]
+      properties:
+        status:
+          type: string
+          example: ok
+        cases_registered:
+          type: integer
+          minimum: 0
+        ocr:
+          type: string
+        ocr_available:
+          type: boolean
+        ner_available:
+          type: boolean
+        handwriting:
+          type: object
+          additionalProperties: true
+
+    DocumentIn:
+      type: object
+      required: [doc_id]
+      properties:
+        doc_id:
+          type: string
+        doc_type:
+          $ref: "#/components/schemas/DocType"
+          default: other
+        text:
+          type: ["string", "null"]
+          description: Pre-extracted text; if absent, OCR runs on image_b64.
+        image_b64:
+          type: ["string", "null"]
+          description: Base64-encoded PNG/JPEG document image.
+
+    CampaignIn:
+      type: object
+      required: [campaign_id, text]
+      properties:
+        campaign_id:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+          default: medical
+        source:
+          type: string
+          default: aastha
+          description: "aastha | facebook | other platform name"
+        text:
+          type: string
+          description: Appeal text in Bangla, English, or Banglish.
+        payment_number:
+          type: ["string", "null"]
+          description: bKash/Nagad number; HMAC-ed internally and never stored raw.
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/DocumentIn"
+          default: []
+        images:
+          type: array
+          items:
+            type: string
+          default: []
+
+    HandwritingIn:
+      type: object
+      required: [doc_id, image_b64]
+      properties:
+        doc_id:
+          type: string
+        image_b64:
+          type: string
+        mode:
+          type: string
+          enum: [auto, page, word, medicine]
+          default: auto
+
+    ExtractedFields:
+      type: object
+      properties:
+        patient_name:
+          type: ["string", "null"]
+        hospital:
+          type: ["string", "null"]
+        amount_bdt:
+          type: ["number", "null"]
+        diagnosis:
+          type: ["string", "null"]
+        date:
+          type: ["string", "null"]
+        phone_hmac:
+          type: ["string", "null"]
+
+    DocumentResult:
+      type: object
+      required: [doc_id, doc_type, fields]
+      properties:
+        doc_id:
+          type: string
+        doc_type:
+          $ref: "#/components/schemas/DocType"
+        fields:
+          $ref: "#/components/schemas/ExtractedFields"
+        phash:
+          type: ["string", "null"]
+        ocr_confidence:
+          type: ["number", "null"]
+
+    MedicineCandidate:
+      type: object
+      required: [name, prob]
+      properties:
+        name:
+          type: string
+        generic:
+          type: ["string", "null"]
+        prob:
+          type: number
+          minimum: 0
+          maximum: 1
+        box:
+          type: ["array", "null"]
+          items:
+            type: integer
+          minItems: 4
+          maxItems: 4
+
+    HandwrittenWord:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+        confidence:
+          type: ["number", "null"]
+        lexicon_match:
+          type: ["string", "null"]
+        box:
+          type: ["array", "null"]
+          items:
+            type: integer
+          minItems: 4
+          maxItems: 4
+        medicine:
+          oneOf:
+            - $ref: "#/components/schemas/MedicineCandidate"
+            - type: "null"
+
+    HandwritingResult:
+      type: object
+      required: [doc_id, mode, words, medicines, medicine_candidates, disclaimer]
+      properties:
+        doc_id:
+          type: string
+        mode:
+          type: string
+        text:
+          type: ["string", "null"]
+        confidence:
+          type: ["number", "null"]
+        lexicon_match:
+          type: ["string", "null"]
+        words:
+          type: array
+          items:
+            $ref: "#/components/schemas/HandwrittenWord"
+        medicines:
+          type: array
+          items:
+            $ref: "#/components/schemas/MedicineCandidate"
+        medicine_candidates:
+          type: array
+          items:
+            $ref: "#/components/schemas/MedicineCandidate"
+        disclaimer:
+          type: string
+
+    Signal:
+      type: object
+      required: [code, severity, message_en, message_bn]
+      properties:
+        code:
+          type: string
+          example: HOSPITAL_MISMATCH
+        severity:
+          type: number
+          minimum: 0
+          maximum: 1
+        message_en:
+          type: string
+        message_bn:
+          type: string
+        evidence:
+          type: object
+          additionalProperties: true
+
+    CaseMatch:
+      type: object
+      required: [campaign_id, score, relation, shared, reasons]
+      properties:
+        campaign_id:
+          type: string
+        score:
+          type: number
+          minimum: 0
+          maximum: 1
+        relation:
+          type: string
+          enum: [same_case_consistent, document_reuse, payment_shared, similar_text]
+        shared:
+          type: array
+          items:
+            type: string
+        reasons:
+          type: array
+          items:
+            type: string
+
+    AnalysisResult:
+      type: object
+      required: [campaign_id, risk_level, risk_score, claim_fields, documents, signals, case_matches, model_versions, disclaimer]
+      properties:
+        campaign_id:
+          type: string
+        risk_level:
+          $ref: "#/components/schemas/RiskLevel"
+        risk_score:
+          type: number
+          minimum: 0
+          maximum: 1
+        claim_fields:
+          $ref: "#/components/schemas/ExtractedFields"
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/DocumentResult"
+        signals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Signal"
+        case_matches:
+          type: array
+          items:
+            $ref: "#/components/schemas/CaseMatch"
+        model_versions:
+          type: object
+          additionalProperties:
+            type: string
+        disclaimer:
+          type: string
+
+    CaseGraphResponse:
+      type: object
+      required: [center_campaign_id, radius, nodes, edges]
+      properties:
+        center_campaign_id:
+          type: string
+        radius:
+          type: integer
+        nodes:
+          type: array
+          items:
+            type: object
+            required: [id, label]
+            properties:
+              id:
+                type: string
+              label:
+                type: string
+              risk_level:
+                $ref: "#/components/schemas/RiskLevel"
+        edges:
+          type: array
+          items:
+            type: object
+            required: [source, target, relation, weight]
+            properties:
+              source:
+                type: string
+              target:
+                type: string
+              relation:
+                type: string
+              weight:
+                type: number
+              benign_attested:
+                type: boolean
+
+    MonceTriRequest:
+      type: object
+      required: [campaign_id, text]
+      properties:
+        campaign_id:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+          default: medical
+        source:
+          type: string
+          default: aastha
+        text:
+          type: string
+        payment_number:
+          type: ["string", "null"]
+        conformal_alpha:
+          type: number
+          minimum: 0.01
+          maximum: 0.5
+          default: 0.1
+          description: Target conformal miscoverage rate (1 - alpha coverage guarantee).
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/DocumentIn"
+          default: []
+        images:
+          type: array
+          items:
+            type: string
+          default: []
+        modality_signals:
+          type: object
+          description: Optional pre-computed cross-modal feature scores for monotonic fusion.
+          properties:
+            claim_doc_consistency:
+              type: number
+              minimum: 0
+              maximum: 1
+            visual_reuse_score:
+              type: number
+              minimum: 0
+              maximum: 1
+            graph_sybil_risk:
+              type: number
+              minimum: 0
+              maximum: 1
+            rx_lexicon_confidence:
+              type: number
+              minimum: 0
+              maximum: 1
+
+    MonceTriResponse:
+      type: object
+      required:
+        - schema_version
+        - campaign_id
+        - triage_decision
+        - calibrated_risk_score
+        - risk_score_bps
+        - conformal_alpha
+        - conformal_prediction_set
+        - set_size
+        - uncertainty_flag
+        - monotonicity_verified
+        - modality_contributions
+        - signals
+        - ai_report_hash
+        - model_versions
+        - evaluated_at
+        - disclaimer
+      properties:
+        schema_version:
+          type: string
+          const: "0.2.0"
+        campaign_id:
+          type: string
+        triage_decision:
+          $ref: "#/components/schemas/TriageDecision"
+        calibrated_risk_score:
+          type: number
+          minimum: 0
+          maximum: 1
+        risk_score_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+          description: Basis points (0-10000) for integer-safe Solidity attestation.
+        conformal_alpha:
+          type: number
+          minimum: 0.01
+          maximum: 0.5
+        conformal_prediction_set:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/TriageDecision"
+        set_size:
+          type: integer
+          minimum: 1
+          maximum: 3
+        uncertainty_flag:
+          type: boolean
+        monotonicity_verified:
+          type: boolean
+        modality_contributions:
+          type: object
+          additionalProperties:
+            type: number
+        signals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Signal"
+        ai_report_hash:
+          type: string
+          pattern: "^0x[a-fA-F0-9]{64}$"
+          description: Keccak-256 / SHA-256 bytes32 attestation digest for AasthaMilestoneEscrow.
+        model_versions:
+          type: object
+          additionalProperties:
+            type: string
+        evaluated_at:
+          type: string
+          format: date-time
+        disclaimer:
+          type: string
+
+    CwAlgRxRequest:
+      type: object
+      required: [doc_id, image_b64]
+      properties:
+        doc_id:
+          type: string
+        image_b64:
+          type: string
+        mode:
+          type: string
+          enum: [auto, page, word, medicine]
+          default: page
+        lexicon_scope:
+          type: string
+          default: dgda_bd_2026
+        min_confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          default: 0.65
+        adaptive_lambda:
+          type: boolean
+          default: true
+
+    CwAlgMedicineEntry:
+      type: object
+      required: [brand_name, ocr_confidence, lexicon_similarity, cw_alg_score]
+      properties:
+        brand_name:
+          type: string
+        generic_name:
+          type: ["string", "null"]
+        dosage_form:
+          type: ["string", "null"]
+        strength:
+          type: ["string", "null"]
+        regimen:
+          type: ["string", "null"]
+        ocr_confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        lexicon_similarity:
+          type: number
+          minimum: 0
+          maximum: 1
+        cw_alg_score:
+          type: number
+          minimum: 0
+          maximum: 1
+        box:
+          type: ["array", "null"]
+          items:
+            type: integer
+          minItems: 4
+          maxItems: 4
+
+    CwAlgRxResponse:
+      type: object
+      required:
+        - schema_version
+        - doc_id
+        - mode
+        - raw_ocr_text
+        - normalized_text
+        - overall_confidence
+        - adaptive_lexicon_weight
+        - requires_pharmacist_review
+        - medicines
+        - words
+        - model_versions
+        - evaluated_at
+        - disclaimer
+      properties:
+        schema_version:
+          type: string
+          const: "0.2.0"
+        doc_id:
+          type: string
+        mode:
+          type: string
+          enum: [auto, page, word, medicine]
+        raw_ocr_text:
+          type: string
+        normalized_text:
+          type: string
+        overall_confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        adaptive_lexicon_weight:
+          type: number
+          minimum: 0
+          maximum: 1
+        requires_pharmacist_review:
+          type: boolean
+        medicines:
+          type: array
+          items:
+            $ref: "#/components/schemas/CwAlgMedicineEntry"
+        words:
+          type: array
+          items:
+            type: object
+            required: [text, ocr_confidence, cw_alg_score]
+            properties:
+              text:
+                type: string
+              ocr_confidence:
+                type: number
+              lexicon_match:
+                type: ["string", "null"]
+              cw_alg_score:
+                type: number
+              box:
+                type: ["array", "null"]
+                items:
+                  type: integer
+                minItems: 4
+                maxItems: 4
+        model_versions:
+          type: object
+          additionalProperties:
+            type: string
+        evaluated_at:
+          type: string
+          format: date-time
+        disclaimer:
+          type: string
+
+    SnrCandidateLink:
+      type: object
+      required: [target_campaign_id, relation, raw_similarity]
+      properties:
+        target_campaign_id:
+          type: string
+        relation:
+          type: string
+          enum: [same_case_consistent, document_reuse, payment_shared, similar_text]
+        raw_similarity:
+          type: number
+          minimum: 0
+          maximum: 1
+        shared_attributes:
+          type: array
+          items:
+            type: string
+          default: []
+        benign_link_attested:
+          type: boolean
+          default: false
+        onchain_link_hash:
+          type: ["string", "null"]
+          pattern: "^0x[a-fA-F0-9]{64}$"
+
+    SnrGateRequest:
+      type: object
+      required: [campaign_id, candidate_links]
+      properties:
+        campaign_id:
+          type: string
+        snr_threshold:
+          type: number
+          minimum: 0.1
+          maximum: 10.0
+          default: 1.5
+        require_onchain_benign_attestation:
+          type: boolean
+          default: true
+        candidate_links:
+          type: array
+          items:
+            $ref: "#/components/schemas/SnrCandidateLink"
+
+    SnrGateResponse:
+      type: object
+      required:
+        - schema_version
+        - campaign_id
+        - gate_decision
+        - snr_score
+        - snr_threshold
+        - sybil_anomaly_score
+        - unattested_benign_links_rejected
+        - attested_benign_links_honored
+        - effective_graph_risk
+        - filtered_matches
+        - evaluated_at
+      properties:
+        schema_version:
+          type: string
+          const: "0.2.0"
+        campaign_id:
+          type: string
+        gate_decision:
+          type: string
+          enum: [PASS_LINK, BLOCK_SYBIL_SUSPECTED, DEFER_REVIEW]
+        snr_score:
+          type: number
+          minimum: 0
+        snr_threshold:
+          type: number
+        sybil_anomaly_score:
+          type: number
+          minimum: 0
+          maximum: 1
+        unattested_benign_links_rejected:
+          type: integer
+          minimum: 0
+        attested_benign_links_honored:
+          type: integer
+          minimum: 0
+        effective_graph_risk:
+          type: number
+          minimum: 0
+          maximum: 1
+        filtered_matches:
+          type: array
+          items:
+            $ref: "#/components/schemas/CaseMatch"
+        evaluated_at:
+          type: string
+          format: date-time
+
+    SotaHealthResponse:
+      type: object
+      required: [status, service_version, checked_at, subsystems]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, unavailable]
+        service_version:
+          type: string
+          example: "0.2.0"
+        checked_at:
+          type: string
+          format: date-time
+        subsystems:
+          type: object
+          required: [monce_tri, cw_alg, snr_gate, blockchain_oracle]
+          properties:
+            monce_tri:
+              type: object
+              required: [ready]
+              properties:
+                ready:
+                  type: boolean
+                calibrator_samples:
+                  type: integer
+                default_alpha:
+                  type: number
+            cw_alg:
+              type: object
+              required: [ready]
+              properties:
+                ready:
+                  type: boolean
+                lexicon_entries:
+                  type: integer
+                lexicon_version:
+                  type: string
+            snr_gate:
+              type: object
+              required: [ready]
+              properties:
+                ready:
+                  type: boolean
+                default_threshold:
+                  type: number
+                onchain_attestation_enforced:
+                  type: boolean
+            blockchain_oracle:
+              type: object
+              required: [ready]
+              properties:
+                ready:
+                  type: boolean
+                target_network:
+                  type: string
+                chain_id:
+                  type: integer
