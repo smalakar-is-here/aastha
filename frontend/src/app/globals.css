@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-slate-950: #0b1222;
+  --color-slate-900: #0e172a;
+  --color-slate-800: #1b2845;
+  --color-coral-600: #bf3f27;
+  --color-coral-500: #d94e34;
+  --color-coral-400: #ea6a52;
+  --color-trust-600: #1d4ed8;
+  --color-trust-500: #2563eb;
+  --color-ivory: #faf9f7;
+  --color-stone-warm: #f2efe9;
+  --color-ink: #111827;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf9f7;
+  color: #111827;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2efe9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b2845;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d94e34;
+}
