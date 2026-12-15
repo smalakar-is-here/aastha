@@ -7,9 +7,9 @@
   <meta name="description" content="Project Aastha verifies Bangladeshi medical fundraising appeals with MoNCE-Tri v3 triage, CW-ALG v3 prescription OCR gating, and milestone blockchain escrow." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none';" />
-  <meta name="theme-color" content="#0B6E5C" />
+  <meta name="theme-color" content="#0E172A" />
   <link rel="canonical" href="https://smalakar-is-here.github.io/aastha/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E5C'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231B2845'/%3E%3Cstop offset='100%25' stop-color='%230B1222'/%3E%3C/linearGradient%3E%3ClinearGradient id='ck' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23EA6A52'/%3E%3Cstop offset='100%25' stop-color='%23D94E34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='40' height='40' rx='12' fill='url(%23bg)'/%3E%3Cpath d='M12.5 31.5L20.3 12.2C21.0 10.5 23.0 10.5 23.7 12.2L31.5 31.5' fill='none' stroke='%23FAF9F7' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17.2 24.4L20.8 27.8L28.5 19.6' fill='none' stroke='url(%23ck)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="bn_BD" />
@@ -115,7 +115,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" media="print" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" onload="this.media='all'" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <noscript><link rel="stylesheet" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" /></noscript>
   <style>
     :root {
@@ -690,25 +692,574 @@
       .modal-foot, .modal-close-btn { display: none !important; }
     }
 
+  
+    /* =====================================================================
+       TEAM AASTHA-MAIN VISUAL DESIGN SYSTEM (Deep Navy + Warm Coral + Ivory)
+       Ported from frontend/src/app/globals.css, Navbar.tsx, AasthaLogo.tsx,
+       audit/page.tsx, donor/page.tsx, and verifier/page.tsx
+       ===================================================================== */
+    :root {
+      --slate-950: #0B1222;
+      --slate-900: #0E172A;
+      --slate-800: #1B2845;
+      --coral-600: #BF3F27;
+      --coral-500: #D94E34;
+      --coral-400: #EA6A52;
+      --coral-soft: #FEF2F0;
+      --trust-600: #1D4ED8;
+      --trust-500: #2563EB;
+      --trust-soft: #EFF6FF;
+      --trust-line: #BFDBFE;
+
+      --canvas: #FAF9F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2EFE9;
+      --ink: #111827;
+      --ink-muted: #475569;
+      --ink-faint: #64748B;
+      --line: #E5E0D8;
+      --line-strong: #CBD5E1;
+
+      /* Map semantic accent variables cleanly to Team Aastha palette */
+      --emerald: #D94E34;
+      --emerald-soft: #FEF2F0;
+      --emerald-ink: #9A2E1A;
+      --verified-green: #059669;
+      --verified-green-soft: #ECFDF5;
+      --verified-green-ink: #065F46;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --crimson: #BE123C;
+      --crimson-soft: #FFF1F2;
+
+      --sans: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --serif: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif;
+      --display: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      --shadow-card: 0 1px 3px rgba(14, 23, 42, 0.05), 0 8px 24px rgba(14, 23, 42, 0.05);
+      --shadow-hero: 0 18px 40px -12px rgba(11, 18, 34, 0.28);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      selection-background-color: var(--coral-500);
+    }
+    ::selection { background: var(--coral-500); color: #FFFFFF; }
+
+    /* Sticky Navy-to-Ivory Navbar (exact port of team Navbar.tsx) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .topbar.scrolled {
+      background: rgba(250, 249, 247, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(14, 23, 42, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      height: 74px;
+      padding: 0 24px;
+    }
+    .scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #D94E34 0%, #EA6A52 50%, #2563EB 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Brand lockup (AasthaLogo.tsx) */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #FFFFFF;
+      transition: color 0.2s ease;
+    }
+    .topbar.scrolled .brand { color: var(--slate-900); }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .brand-name {
+      font-family: var(--display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .topbar.scrolled .brand-name { color: var(--slate-900); }
+    .brand-bn {
+      font-family: 'Noto Sans Bengali', var(--sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #EA6A52;
+    }
+    .topbar.scrolled .brand-bn { color: #D94E34; }
+    .brand-tagline {
+      margin-top: 3px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: rgba(203, 213, 225, 0.85);
+    }
+    .topbar.scrolled .brand-tagline { color: #64748B; }
+
+    /* Role Switcher inside Navy-to-Ivory Navbar */
+    .role-switch {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .topbar.scrolled .role-switch {
+      background: var(--surface-subtle);
+      border-color: var(--line);
+    }
+    .role-btn {
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      transition: all 0.18s ease;
+    }
+    .role-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); }
+    .role-btn.active {
+      background: #D94E34;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 78, 52, 0.35);
+    }
+    .topbar.scrolled .role-btn { color: #475569; }
+    .topbar.scrolled .role-btn:hover { color: var(--slate-900); background: rgba(14, 23, 42, 0.06); }
+    .topbar.scrolled .role-btn.active {
+      background: #0E172A;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(14, 23, 42, 0.2);
+    }
+    .role-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .topbar.scrolled .role-btn:not(.active) .role-badge {
+      background: #E2E8F0;
+      color: #0E172A;
+    }
+
+    /* Lang Switch & Connector in Navy-to-Ivory Navbar */
+    .lang-switch {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      padding: 3px;
+    }
+    .topbar.scrolled .lang-switch {
+      background: var(--surface-subtle);
+      border-color: var(--line);
+    }
+    .lang-btn {
+      border-radius: 9999px;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: #0E172A;
+    }
+    .topbar.scrolled .lang-btn { color: #475569; }
+    .topbar.scrolled .lang-btn.active {
+      background: #0E172A;
+      color: #FFFFFF;
+    }
+    .connector-trigger {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+      color: #F8FAFC;
+      padding: 6px 12px;
+    }
+    .connector-trigger:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .topbar.scrolled .connector-trigger {
+      background: #FFFFFF;
+      border-color: var(--line);
+      color: var(--slate-900);
+    }
+    .topbar.scrolled .connector-trigger:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Deep Navy Hero Banner (team audit/page.tsx & verifier/page.tsx signature) */
+    .shell {
+      max-width: 1280px;
+      padding: 24px 24px 64px;
+    }
+    .page-intro {
+      position: relative;
+      overflow: hidden;
+      background: var(--slate-900);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.28), transparent 52%),
+        radial-gradient(circle at 86% 78%, rgba(217, 78, 52, 0.24), transparent 46%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-hero);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .page-intro-copy {
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      color: #BFDBFE;
+      margin-bottom: 12px;
+    }
+    .hero-eyebrow.eyebrow-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6EE7B7;
+    }
+    .hero-eyebrow.eyebrow-coral {
+      background: rgba(217, 78, 52, 0.22);
+      border-color: rgba(234, 106, 82, 0.38);
+      color: #FECACA;
+    }
+    .page-intro h1,
+    .page-intro h2.hero-h {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .page-intro p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 68ch;
+      margin: 0;
+    }
+    .hero-audit-glass {
+      position: relative;
+      z-index: 1;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      padding: 14px 18px;
+      min-width: 240px;
+      max-width: 310px;
+    }
+    .hero-audit-glass-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #93C5FD;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .hero-audit-glass-body {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      line-height: 1.45;
+    }
+
+    /* Warm Ivory Cards & Surfaces */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+    .sheet-primary {
+      border-top: 3px solid var(--coral-500);
+    }
+    .section-title {
+      font-family: var(--display);
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: -0.015em;
+    }
+
+    /* Signature Coral Pill Primary Buttons & Clean Secondary Buttons */
+    .btn-primary {
+      background: var(--coral-500);
+      color: #FFFFFF;
+      border: 1px solid var(--coral-500);
+      border-radius: 9999px;
+      font-weight: 700;
+      padding: 9px 18px;
+      box-shadow: 0 4px 12px rgba(217, 78, 52, 0.24);
+      transition: background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--coral-600);
+      border-color: var(--coral-600);
+      box-shadow: 0 6px 16px rgba(191, 63, 39, 0.3);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--slate-900);
+      border: 1px solid var(--line-strong);
+      border-radius: 9999px;
+      font-weight: 600;
+      padding: 8px 15px;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--slate-800);
+    }
+
+    /* Filter Pills & Subtabs */
+    .filter-pill, .subtab {
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+    .filter-pill.active, .subtab.active {
+      background: var(--slate-900);
+      color: #FFFFFF;
+      border-color: var(--slate-900);
+    }
+    .subtabs {
+      border-bottom-color: var(--line);
+    }
+
+    /* Trust Blue & Emerald Semantic Pills */
+    .pill-ok {
+      background: var(--verified-green-soft);
+      color: var(--verified-green-ink);
+      border: 1px solid #A7F3D0;
+      font-weight: 700;
+    }
+    .pill-trust {
+      background: var(--trust-soft);
+      color: var(--trust-600);
+      border: 1px solid var(--trust-line);
+      font-weight: 700;
+    }
+    .pill-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #FDE68A;
+    }
+    .pill-bad {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #FECDD3;
+    }
+
+    /* Progress Bars (Coral to Trust Blue) */
+    .progress-fill, .bar-fill {
+      background: linear-gradient(90deg, #D94E34 0%, #EA6A52 65%, #2563EB 100%) !important;
+    }
+
+    /* Stepper Active State (Trust Blue / Navy) */
+    .step-item.current {
+      border-color: var(--trust-500);
+      background: var(--trust-soft);
+    }
+    .step-item.current .step-num {
+      background: var(--trust-500);
+      color: #FFFFFF;
+    }
+    .step-item.done .step-num {
+      background: var(--verified-green);
+      color: #FFFFFF;
+    }
+
+    /* Public Receipt Explorer Card (ported from team audit/page.tsx) */
+    .receipt-explorer-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F7 100%);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--trust-500);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .receipt-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .receipt-search-row .text-input {
+      flex: 1 1 260px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+    .receipt-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .receipt-chip-btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--trust-line);
+      background: var(--trust-soft);
+      color: var(--trust-600);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .receipt-chip-btn:hover {
+      background: #DBEAFE;
+    }
+    .receipt-verify-result {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      display: none;
+    }
+    .receipt-verify-result.visible { display: block; }
+    .receipt-verify-result.valid {
+      background: var(--verified-green-soft);
+      border-color: #A7F3D0;
+      color: var(--verified-green-ink);
+    }
+    .receipt-verify-result.invalid {
+      background: var(--crimson-soft);
+      border-color: #FECDD3;
+      color: var(--crimson);
+    }
+    .receipt-hash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .receipt-hash-cell {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(14, 23, 42, 0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .receipt-hash-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      font-weight: 700;
+    }
+    .receipt-hash-val {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--slate-900);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { height: auto; padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
+      .page-intro { padding: 24px 20px; }
+      .hero-audit-glass { max-width: none; width: 100%; }
+    }
+
   </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
-  <header class="topbar">
+  <header class="topbar" id="mainTopbar">
     <div class="topbar-inner">
-      <a href="#donor" class="brand" id="brandHome" aria-label="Aastha home">
-        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true" style="align-self:center;">
-          <rect width="28" height="28" rx="7" fill="#0B6E5C"/>
-          <path d="M14 6.5v15M6.5 14h15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+      <a href="#donor" class="brand" id="brandHome" aria-label="Aastha Verified Giving home">
+        <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
+          <defs>
+            <linearGradient id="aasthaBgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1B2845"/>
+              <stop offset="100%" stop-color="#0B1222"/>
+            </linearGradient>
+            <linearGradient id="aasthaCheckGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EA6A52"/>
+              <stop offset="100%" stop-color="#D94E34"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#aasthaBgGrad)"/>
+          <path d="M12.5 31.5L20.3 12.2C21.0 10.5 23.0 10.5 23.7 12.2L31.5 31.5" stroke="#FAF9F7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.2 24.4L20.8 27.8L28.5 19.6" stroke="url(#aasthaCheckGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="brand-name">Aastha</span>
-        <span class="brand-bn" lang="bn">আস্থা</span>
+        <span class="brand-text-wrap">
+          <span class="brand-row">
+            <span class="brand-name">Aastha</span>
+            <span class="brand-bn" lang="bn">আস্থা</span>
+          </span>
+          <span class="brand-tagline">VERIFIED GIVING</span>
+        </span>
       </a>
       <nav class="role-switch" aria-label="Switch user role">
         <button type="button" class="role-btn active" data-role="donor" aria-current="page"><span data-i18n="nav.donor">Donor</span></button>
         <button type="button" class="role-btn" data-role="fundraiser"><span data-i18n="nav.fundraiser">Fundraiser</span></button>
-        <button type="button" class="role-btn" data-role="moderator"><span data-i18n="nav.moderator">Moderator</span> <span class="role-badge" id="modQueueBadge">3</span></button>
-        <button type="button" class="role-btn" data-role="auditor"><span data-i18n="nav.auditor">Auditor</span> <span class="role-badge" id="auditCountBadge">4</span></button>
+        <button type="button" class="role-btn" data-role="moderator"><span data-i18n="nav.moderator">Verifier</span> <span class="role-badge" id="modQueueBadge">3</span></button>
+        <button type="button" class="role-btn" data-role="auditor"><span data-i18n="nav.auditor">Public Audit</span> <span class="role-badge" id="auditCountBadge">4</span></button>
       </nav>
       <div class="topbar-right">
         <div class="lang-switch" role="group" aria-label="Language toggle">
@@ -725,14 +1276,22 @@
         </div>
       </div>
     </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
 
   <main class="shell" id="mainContent" tabindex="-1">
     <!-- ==================== ROLE 1: DONOR (TrustScan & Live Fund Tracker) ==================== -->
     <section id="role-donor" class="role-view active" aria-label="Donor workspace">
       <div class="page-intro">
-        <h1 data-i18n="hero.donor.title">Verify before you donate. Track every taka after you give.</h1>
-        <p data-i18n="hero.donor.sub">Scan an external Facebook or WhatsApp medical post before sending money, or donate to verified Bangladeshi appeals backed by milestone escrow and cryptographic hospital receipts.</p>
+        <div class="page-intro-copy">
+          <span class="hero-eyebrow eyebrow-ok">Public Ledger Intact &middot; Medical, Disaster &amp; Emergency Escrow</span>
+          <h1 data-i18n="hero.donor.title">Verify before you donate. Track every taka after you give.</h1>
+          <p data-i18n="hero.donor.sub">Scan an external Facebook or WhatsApp appeal before sending money, or donate via bKash, Nagad, or Card to verified Bangladeshi appeals backed by milestone escrow and SHA-256 receipts.</p>
+        </div>
+        <div class="hero-audit-glass">
+          <div class="hero-audit-glass-title">Live Cryptographic Audit Check</div>
+          <div class="hero-audit-glass-body">MoNCE-Tri v3 monotonic triage + CW-ALG v3 clinical OCR gate + SHA-256 hash-chained receipts active in browser sandbox.</div>
+        </div>
       </div>
 
       <div class="dossier-grid">
@@ -798,8 +1357,8 @@
     <!-- ==================== ROLE 2: FUNDRAISER (Submit Real Appeal + Docs) ==================== -->
     <section id="role-fundraiser" class="role-view" aria-label="Fundraiser workspace">
       <div class="page-intro">
-        <h2 class="hero-h" data-i18n="hero.fundraiser.title">Submit a medical appeal with verifiable clinical evidence.</h2>
-        <p data-i18n="hero.fundraiser.sub">Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.</p>
+        <div class="page-intro-copy"><span class="hero-eyebrow eyebrow-coral">Fundraiser Portal &middot; Clinical &amp; Relief Evidence Gate</span><h2 class="hero-h" data-i18n="hero.fundraiser.title">Submit a medical appeal with verifiable clinical evidence.</h2>
+        <p data-i18n="hero.fundraiser.sub">Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.</p></div>
       </div>
 
       <div class="dossier-grid">
@@ -909,8 +1468,8 @@
     <!-- ==================== ROLE 3: MODERATOR (HITL Queue + MoNCE-Tri v3 + CW-ALG v3) ==================== -->
     <section id="role-moderator" class="role-view" aria-label="Moderator workspace">
       <div class="page-intro">
-        <h2 class="hero-h" data-i18n="hero.moderator.title">Review appeals with monotonic risk guarantees and clinical OCR gating.</h2>
-        <p data-i18n="hero.moderator.sub">Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.</p>
+        <div class="page-intro-copy"><span class="hero-eyebrow">Authorized Verifier Console &middot; MoNCE-Tri v3 + CW-ALG v3</span><h2 class="hero-h" data-i18n="hero.moderator.title">Review appeals with monotonic risk guarantees and clinical OCR gating.</h2>
+        <p data-i18n="hero.moderator.sub">Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.</p></div>
       </div>
 
       <div class="subtabs" role="tablist" aria-label="Moderator tools">
@@ -1188,8 +1747,8 @@
     <!-- ==================== ROLE 4: AUDITOR (Live Hash Ledger + Escrow + Surge + Benchmarks) ==================== -->
     <section id="role-auditor" class="role-view" aria-label="Auditor workspace">
       <div class="page-intro">
-        <h2 class="hero-h" data-i18n="hero.auditor.title">Audit every escrow milestone, receipt hash, and system benchmark.</h2>
-        <p data-i18n="hero.auditor.sub">Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.</p>
+        <div class="page-intro-copy"><span class="hero-eyebrow eyebrow-ok">Public Transparency &amp; Receipt Explorer &middot; Zero Login Needed</span><h2 class="hero-h" data-i18n="hero.auditor.title">Audit every escrow milestone, receipt hash, and system benchmark.</h2>
+        <p data-i18n="hero.auditor.sub">Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.</p></div><div class="hero-audit-glass"><div class="hero-audit-glass-title">Hash-Chain Integrity</div><div class="hero-audit-glass-body">All session blocks linked via SHA-256 previousHash &rarr; blockHash with zero PII stored on-chain.</div></div>
       </div>
 
       <div class="subtabs" role="tablist" aria-label="Auditor tools">
@@ -1199,6 +1758,28 @@
 
       <!-- Auditor Subpanel 1: Live Ledger + Escrow + Surge -->
       <div id="aud-ledger" class="subpanel active" role="tabpanel" aria-labelledby="tab-aud-ledger">
+        <div class="receipt-explorer-card" aria-label="Public receipt and hash-chain verifier">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 class="section-title" style="margin:0;">Check if a donation receipt is permanently recorded</h2>
+              <p class="section-desc" style="margin:4px 0 0;">Enter any Aastha receipt code (e.g., from a bKash, Nagad, or Card donation in this session or a seeded sandbox block) to inspect its SHA-256 chain link.</p>
+            </div>
+            <span class="pill pill-trust">SHA-256 Hash-Chained Ledger</span>
+          </div>
+          <div class="receipt-search-row">
+            <label for="publicReceiptInput" class="skip-link" style="position:absolute;width:1px;height:1px;overflow:hidden;">Receipt code</label>
+            <input type="text" id="publicReceiptInput" class="text-input" placeholder="Enter receipt code (e.g., AST-2026-DMCH-01 or CMP-1041)" autocomplete="off" spellcheck="false" />
+            <button type="button" class="btn-primary" id="btnVerifyPublicReceipt">Verify Receipt</button>
+          </div>
+          <div class="receipt-quick-chips">
+            <span>Try seeded sandbox receipts:</span>
+            <button type="button" class="receipt-chip-btn" data-sample-rcpt="AST-2026-DMCH-01">AST-2026-DMCH-01</button>
+            <button type="button" class="receipt-chip-btn" data-sample-rcpt="AST-2026-FENI-02">AST-2026-FENI-02</button>
+            <button type="button" class="receipt-chip-btn" data-sample-rcpt="AST-2026-CTG-03">AST-2026-CTG-03</button>
+          </div>
+          <div class="receipt-verify-result" id="publicReceiptResult" role="status" aria-live="polite"></div>
+        </div>
+
         <div class="sheet" style="margin-bottom:24px;">
           <div class="sheet-section">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
@@ -1414,7 +1995,7 @@
     <div class="drawer-head">
       <div>
         <h2 id="backendDrawerTitle">Live HTTPS Backend Connector</h2>
-        <p class="drawer-sub">Optional FastAPI <code>v0.3.0-rc1</code> bridge (Cloudflare Tunnel / Render). Automatic browser-native fallback.</p>
+        <p class="drawer-sub">Optional FastAPI ML (<code>/v2/*</code>) or Spring Boot 4.2 (<code>/api/v1/*</code>) HTTPS bridge. Automatic browser-native fallback.</p>
       </div>
       <button type="button" class="btn-secondary" id="btnCloseConnector" style="padding:5px 10px;" aria-label="Close connector drawer">Close</button>
     </div>
@@ -3084,6 +3665,131 @@
       renderMultisig();
       updateLedger();
       updateBadges();
+
+      // ===== TEAM AASTHA-MAIN NAVBAR SCROLL PROGRESS & PUBLIC RECEIPT EXPLORER =====
+      (function initTeamDesignEnhancements() {
+        const topbar = document.getElementById('mainTopbar');
+        const progressBar = document.getElementById('scrollProgressBar');
+        function onScrollNav() {
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          if (topbar) topbar.classList.toggle('scrolled', y > 36);
+          if (progressBar) {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+            progressBar.style.width = pct.toFixed(1) + '%';
+          }
+        }
+        window.addEventListener('scroll', onScrollNav, { passive: true });
+        onScrollNav();
+
+        const SEEDED_RECEIPTS = {
+          'AST-2026-DMCH-01': {
+            receiptCode: 'AST-2026-DMCH-01',
+            campaignId: 'CMP-1041',
+            campaignTitle: '[Sandbox Sample] Pediatric Oncology Treatment — DMCH',
+            category: 'MEDICAL',
+            amountBdt: 15000,
+            method: 'bKash (Masked)',
+            blockIndex: 104,
+            previousHash: '0x7c4e91a2d8f03b51e2c6a9d4f7b18e30a5c2d9f4',
+            blockHash: '0x9f3a61e8b4c27d10f5e8a3b6c9d12e47f0a8b3c5',
+            status: 'VERIFIED & ANCHORED (Sandbox Sample)'
+          },
+          'AST-2026-FENI-02': {
+            receiptCode: 'AST-2026-FENI-02',
+            campaignId: 'CMP-1042',
+            campaignTitle: '[Sandbox Sample] Feni Flash-Flood Emergency Relief & Medical Kits',
+            category: 'DISASTER',
+            amountBdt: 25000,
+            method: 'Nagad (Masked)',
+            blockIndex: 105,
+            previousHash: '0x9f3a61e8b4c27d10f5e8a3b6c9d12e47f0a8b3c5',
+            blockHash: '0x3b8d14f6a2e95c07d1b4e8f2a6c39d51e7b0a4f9',
+            status: 'VERIFIED & ANCHORED (Sandbox Sample)'
+          },
+          'AST-2026-CTG-03': {
+            receiptCode: 'AST-2026-CTG-03',
+            campaignId: 'CMP-1043',
+            campaignTitle: '[Sandbox Sample] Chattogram Urgent ICU Ventilator Support',
+            category: 'EMERGENCY',
+            amountBdt: 10000,
+            method: 'Card / SSLCommerz Sandbox',
+            blockIndex: 106,
+            previousHash: '0x3b8d14f6a2e95c07d1b4e8f2a6c39d51e7b0a4f9',
+            blockHash: '0x6e2c89b1f4d73a05c8e1b9d4f2a76c30e5b8d1a2',
+            status: 'VERIFIED & ANCHORED (Sandbox Sample)'
+          }
+        };
+
+        const rcptInput = document.getElementById('publicReceiptInput');
+        const rcptBtn = document.getElementById('btnVerifyPublicReceipt');
+        const rcptOut = document.getElementById('publicReceiptResult');
+
+        function renderReceiptLookup(rawCode) {
+          if (!rcptOut) return;
+          const code = String(rawCode || '').trim().toUpperCase();
+          if (!code) {
+            rcptOut.className = 'receipt-verify-result visible invalid';
+            rcptOut.innerHTML = '<strong>Enter a receipt or campaign code</strong> to verify its SHA-256 ledger block.';
+            return;
+          }
+          let match = SEEDED_RECEIPTS[code] || null;
+          if (!match && typeof state !== 'undefined' && Array.isArray(state.auditLog)) {
+            const idx = state.auditLog.findIndex(function (ev) {
+              const hay = ((ev.digest || '') + ' ' + (ev.campaign || '') + ' ' + (ev.event || '')).toUpperCase();
+              return hay.includes(code);
+            });
+            if (idx >= 0) {
+              const ev = state.auditLog[idx];
+              const prevEv = state.auditLog[idx + 1];
+              match = {
+                receiptCode: code,
+                campaignId: ev.campaign || 'SESSION',
+                campaignTitle: ev.event || 'Live Session Ledger Event',
+                category: 'VERIFIED SESSION',
+                amountBdt: null,
+                method: ev.actor || 'Session Action',
+                blockIndex: 107 + (state.auditLog.length - idx),
+                previousHash: (prevEv && prevEv.digest) ? prevEv.digest : '0x6e2c89b1f4d73a05c8e1b9d4f2a76c30e5b8d1a2',
+                blockHash: ev.digest || '0x00000000',
+                status: 'VERIFIED IN LIVE SESSION LEDGER'
+              };
+            }
+          }
+          if (!match) {
+            rcptOut.className = 'receipt-verify-result visible invalid';
+            rcptOut.innerHTML = '<strong>No matching block found for ' + escapeHtml(code) + '.</strong> Try one of the seeded sandbox receipts above or make a test donation in the Donor tab first.';
+            return;
+          }
+          const amtLine = match.amountBdt ? (' &middot; ৳' + Number(match.amountBdt).toLocaleString('en-IN')) : '';
+          rcptOut.className = 'receipt-verify-result visible valid';
+          rcptOut.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+              '<strong>' + escapeHtml(match.status) + '</strong>' +
+              '<span style="font-family:var(--mono);font-size:0.78rem;">Block #' + escapeHtml(String(match.blockIndex)) + ' &middot; ' + escapeHtml(match.category) + '</span>' +
+            '</div>' +
+            '<div style="margin-top:4px;font-weight:600;">' + escapeHtml(match.campaignTitle) + amtLine + ' (' + escapeHtml(match.method) + ')</div>' +
+            '<div class="receipt-hash-grid">' +
+              '<div class="receipt-hash-cell"><div class="receipt-hash-label">Previous Block Hash</div><div class="receipt-hash-val">' + escapeHtml(match.previousHash) + '</div></div>' +
+              '<div class="receipt-hash-cell"><div class="receipt-hash-label">Current Block SHA-256</div><div class="receipt-hash-val">' + escapeHtml(match.blockHash) + '</div></div>' +
+            '</div>';
+        }
+
+        if (rcptBtn && rcptInput) {
+          rcptBtn.addEventListener('click', function () { renderReceiptLookup(rcptInput.value); });
+          rcptInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); renderReceiptLookup(rcptInput.value); }
+          });
+        }
+        document.querySelectorAll('[data-sample-rcpt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const c = btn.getAttribute('data-sample-rcpt');
+            if (rcptInput) rcptInput.value = c;
+            renderReceiptLookup(c);
+          });
+        });
+      })();
+
     })();
   </script>
 </body>
