@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: aastha-backend
+  config:
+    import: optional:file:./application-local.yml
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+server:
+  port: 8080
+
+aastha:
+  cors:
+    allowed-origins: ${FRONTEND_URL:http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+  storage:
+    upload-dir: uploads/evidence
