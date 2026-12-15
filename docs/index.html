@@ -3,41 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aastha — Medical Fundraising Verification &amp; Escrow</title>
-  <meta name="description" content="Project Aastha: AI-assisted medical fundraising verification (MoNCE-Tri v3, CW-ALG v3) and milestone blockchain escrow for Bangladesh. Verify before you donate; track after you donate." />
+  <title>Aastha: Verified Medical Fundraising &amp; Milestone Escrow</title>
+  <meta name="description" content="Project Aastha verifies Bangladeshi medical fundraising appeals with MoNCE-Tri v3 triage, CW-ALG v3 prescription OCR gating, and milestone blockchain escrow." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="theme-color" content="#0B6E5C" />
   <link rel="canonical" href="https://smalakar-is-here.github.io/aastha/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E5C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E5C'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="bn_BD" />
   <meta property="og:site_name" content="Project Aastha" />
-  <meta property="og:title" content="Aastha — AI-Assisted Medical Fundraising Verification &amp; Escrow" />
-  <meta property="og:description" content="Interactive 4-role verification platform with MoNCE-Tri v3 monotonic triage, CW-ALG v3 handwritten prescription gating, HMAC Sybil defense, and milestone escrow." />
+  <meta property="og:title" content="Aastha: AI-Assisted Medical Fundraising Verification &amp; Escrow" />
+  <meta property="og:description" content="4-role medical appeal verification with MoNCE-Tri v3 monotonic triage, CW-ALG v3 prescription OCR gating, HMAC Sybil defense, and milestone escrow." />
   <meta property="og:url" content="https://smalakar-is-here.github.io/aastha/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Aastha — Medical Fundraising Verification &amp; Escrow" />
+  <meta property="og:image" content="https://smalakar-is-here.github.io/aastha/og-preview-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Project Aastha dashboard showing medical fundraising risk verification and milestone escrow" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aastha: Medical Fundraising Verification &amp; Escrow" />
   <meta name="twitter:description" content="Verify Bangladeshi medical appeals with monotonic conformal risk triage, handwritten prescription OCR gating, and milestone escrow." />
+  <meta name="twitter:image" content="https://smalakar-is-here.github.io/aastha/og-preview-1200x630.png" />
+  <meta name="twitter:image:alt" content="Project Aastha medical fundraising verification dashboard" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Project Aastha",
-    "alternateName": "আস্থা",
-    "url": "https://smalakar-is-here.github.io/aastha/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Web",
-    "softwareVersion": "0.3.0-rc1",
-    "description": "AI-assisted medical fundraising verification and blockchain milestone escrow platform for Bangladesh featuring MoNCE-Tri v3, CW-ALG v3, and AttestationGuard HMAC-SHA256 Sybil defense.",
-    "author": {
-      "@type": "Organization",
-      "name": "Team Anirban — UIU CSE Software Engineering Lab, Group 7",
-      "url": "https://github.com/smalakar-is-here/aastha"
-    },
-    "codeRepository": "https://github.com/smalakar-is-here/aastha"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://smalakar-is-here.github.io/aastha/#organization",
+        "name": "Team Anirban, UIU CSE Software Engineering Lab, Group 7",
+        "alternateName": "Project Aastha Team",
+        "url": "https://smalakar-is-here.github.io/aastha/",
+        "sameAs": [
+          "https://github.com/smalakar-is-here/aastha"
+        ],
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "United International University (UIU)",
+          "department": {
+            "@type": "Organization",
+            "name": "Department of Computer Science and Engineering (CSE)"
+          }
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://smalakar-is-here.github.io/aastha/#webapp",
+        "name": "Project Aastha",
+        "alternateName": ["Aastha", "আস্থা"],
+        "url": "https://smalakar-is-here.github.io/aastha/",
+        "mainEntityOfPage": "https://smalakar-is-here.github.io/aastha/",
+        "applicationCategory": "FinanceApplication",
+        "applicationSubCategory": "Medical Fundraising Verification and Blockchain Milestone Escrow",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript and Web Crypto API (HTML5 browser)",
+        "softwareVersion": "0.3.0-rc1",
+        "dateModified": "2026-12-15",
+        "inLanguage": ["en", "bn"],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BDT"
+        },
+        "description": "AI-assisted medical fundraising verification and blockchain milestone escrow platform for Bangladesh combining MoNCE-Tri v3 monotonic conformal risk triage, AttestationGuard HMAC-SHA256 Sybil defense, Matcher-XGBoost SNR edge gating, CW-ALG v3 handwritten prescription OCR gating, and 2-of-3 EIP-712 multi-sig milestone escrow.",
+        "featureList": [
+          "MoNCE-Tri v3 monotonic risk triage: F1 0.9820, AUROC 0.9839, Brier 0.0154, ECE 0.0041, 10-seed R@1%FPR 88.06%, and 0/100,000 monotonicity violations",
+          "Script-stratified Mondrian conformal calibration (alpha = 3%): Bangla FPR 1.06%, Latin FPR 1.43%, -0.26 pp parity gap, 86.6% automation, and 87.9% auto-flag recall",
+          "AttestationGuard HMAC-SHA256 Sybil defense and CollusionGraphAnalyzer: 6/6 adaptive red-team vectors blocked and 40,000 hill-climbing probes with 0 risk drops",
+          "Matcher-XGBoost SNR Gate (payment_redirect >= 0.994): prunes 5/5 clean false-positive edges with 471.72x CPU speedup (0.0644 ms p50)",
+          "CW-ALG v3 handwritten prescription OCR gating: 65.96% recurring exact match, 63.88% cold-start exact match, 77.48% exact match and 11.79% CER at 80% selective coverage (AURC 0.14543)",
+          "AasthaMilestoneEscrow and 2-of-3 EIP-712 multi-sig governance: 15/15 escrow and 8/8 multi-sig tests pass; Polygon PoS BDT 0.54-0.67/campaign; 97.32% flood-surge fraud loss prevented"
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Medical crowdfunding donors, fundraisers, human-in-the-loop moderators, and public auditors in Bangladesh",
+          "geographicArea": { "@type": "Country", "name": "Bangladesh" }
+        },
+        "author": { "@id": "https://smalakar-is-here.github.io/aastha/#organization" },
+        "publisher": { "@id": "https://smalakar-is-here.github.io/aastha/#organization" },
+        "sameAs": ["https://github.com/smalakar-is-here/aastha"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://smalakar-is-here.github.io/aastha/#sourcecode",
+        "name": "Project Aastha Source Code (v0.3.0-rc1)",
+        "alternateName": "smalakar-is-here/aastha",
+        "description": "Open-source implementation of Project Aastha v0.3.0-rc1 including the FastAPI ML engine, Spring Boot 3 WebFlux gateway, Next.js 15 TypeScript portal, Flutter mobile SDK, PostgreSQL migrations, and Solidity escrow and EIP-712 2-of-3 multi-sig contracts.",
+        "codeRepository": "https://github.com/smalakar-is-here/aastha",
+        "url": "https://github.com/smalakar-is-here/aastha/releases/tag/v0.3.0-rc1",
+        "version": "0.3.0-rc1",
+        "dateModified": "2026-12-15",
+        "programmingLanguage": ["Python", "Java", "TypeScript", "Dart", "Solidity", "SQL", "HTML", "JavaScript"],
+        "targetProduct": { "@id": "https://smalakar-is-here.github.io/aastha/#webapp" },
+        "author": { "@id": "https://smalakar-is-here.github.io/aastha/#organization" },
+        "maintainer": {
+          "@type": "Person",
+          "name": "Swagotam Malakar",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "United International University (UIU)" }
+        }
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" media="print" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" referrerpolicy="no-referrer" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" /></noscript>
   <style>
     :root {
       --canvas: #F7F9F8;
@@ -45,18 +124,20 @@
       --surface-subtle: #F0F4F2;
       --ink: #0D2622;
       --ink-muted: #4A625D;
-      --ink-faint: #748A85;
+      --ink-faint: #536B66;
       --line: #DCE5E2;
       --line-strong: #C2D2CD;
       --emerald: #0B6E5C;
       --emerald-soft: #E6F4F0;
       --emerald-ink: #074C3F;
-      --amber: #B45309;
+      --amber: #92400E;
       --amber-soft: #FEF3E2;
       --crimson: #B91C1C;
       --crimson-soft: #FEECEB;
       --sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --serif: 'Source Serif 4', Georgia, serif;
+      --serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --shadow-card: 0 1px 2px rgba(13, 38, 34, 0.04), 0 4px 14px rgba(13, 38, 34, 0.04);
       --radius-sm: 6px;
       --radius-md: 10px;
     }
@@ -105,7 +186,7 @@
     .topbar-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-muted); flex-shrink: 0; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
 
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
       outline: 2px solid var(--emerald); outline-offset: 2px;
     }
 
@@ -340,7 +421,7 @@
       .stepper { grid-template-columns: 1fr 1fr; }
       .step-item { border-bottom: 1px solid var(--line); }
       .ledger-grid { grid-template-columns: 1fr; }
-      .topbar-meta { display: none; }
+      .connector-label-full { display: none; }
     }
     @media (max-width: 600px) {
       .form-grid, .preset-list, .stat-strip { grid-template-columns: 1fr; }
@@ -352,34 +433,306 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+
+    @font-face {
+      font-family: 'Source Serif Fallback';
+      src: local('Georgia');
+      size-adjust: 102%;
+      ascent-override: 94%;
+      descent-override: 24%;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      background: var(--emerald-ink); color: #FFFFFF; padding: 10px 14px;
+      border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+    .sheet-primary { box-shadow: var(--shadow-card); border-color: var(--line-strong); }
+    .hash-chip {
+      font-family: var(--mono); font-size: 0.75rem; background: var(--surface-subtle);
+      color: var(--ink-muted); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line);
+    }
+    .campaign-list { min-height: 140px; }
+    #modQueueList { min-height: 160px; }
+    .queue-item, .step-item { width: 100%; border: 0; text-align: left; font: inherit; color: inherit; }
+    .queue-item { border-bottom: 1px solid var(--line); }
+    .step-item { border-right: 1px solid var(--line); }
+    .btn-primary:active, .btn-secondary:active, .btn-danger:active { transform: translateY(1px); }
+    a[href], button, summary, select, label[for], [role="button"], [role="tab"] { cursor: pointer; }
+    button:disabled, input:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
+    .filter-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+    .disclosure-cue { font-size: 0.76rem; font-weight: 500; color: var(--ink-muted); }
+    .is-loading { opacity: 0.65; pointer-events: none; cursor: progress; }
+    .empty-state { padding: 32px 22px; text-align: center; color: var(--ink-muted); }
+    .empty-state strong { display: block; color: var(--ink); font-size: 0.94rem; margin-bottom: 4px; }
+    .empty-state p { margin: 0 0 14px; font-size: 0.84rem; }
+    .inline-error {
+      display: none; margin-top: 8px; padding: 9px 12px; border-radius: var(--radius-sm);
+      background: var(--crimson-soft); color: var(--crimson);
+      border: 1px solid rgba(185, 28, 28, 0.25); font-size: 0.82rem; font-weight: 500;
+    }
+    .inline-error.show { display: block; }
+    .stat-strip-4 { grid-template-columns: repeat(4, 1fr); }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll .data-table { min-width: 540px; }
+
+    /* Topbar Language & Live HTTPS Connector Trigger */
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-switch {
+      display: inline-flex; background: var(--surface-subtle); padding: 2px;
+      border-radius: 6px; border: 1px solid var(--line);
+    }
+    .lang-btn {
+      appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+      font-family: var(--sans); font-size: 0.76rem; font-weight: 600;
+      padding: 4px 8px; border-radius: 4px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--surface); color: var(--emerald-ink); box-shadow: 0 1px 2px rgba(13,38,34,0.08); }
+
+    .connector-trigger {
+      appearance: none; display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px;
+      padding: 5px 11px; font-family: var(--sans); font-size: 0.78rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .connector-trigger:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+    .connector-trigger[data-state="connected"] { border-color: var(--emerald); color: var(--emerald-ink); background: var(--emerald-soft); }
+    .connector-trigger[data-state="degraded"],
+    .connector-trigger[data-state="offline"] { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .connector-trigger[data-state="local"] .status-dot { background: var(--ink-faint); }
+    .connector-trigger[data-state="connected"] .status-dot { background: var(--emerald); }
+    .connector-trigger[data-state="connecting"] .status-dot { background: var(--amber); }
+    .connector-trigger[data-state="degraded"] .status-dot,
+    .connector-trigger[data-state="offline"] .status-dot { background: var(--crimson); }
+    .connector-rtt { font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: 500; }
+
+    /* Inline Engine Source Pill */
+    .engine-pill {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+      font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line-strong); color: var(--ink-muted);
+    }
+    .engine-pill.live { border-color: var(--emerald); color: var(--emerald-ink); background: var(--surface); }
+    .engine-pill.fallback { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+
+    /* Inline Wise/Stripe Escrow Checkout Strip */
+    .donate-tray {
+      margin-top: 12px; padding: 12px 14px; background: var(--canvas);
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .donate-controls {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .amt-group { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .amt-chip {
+      appearance: none; border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--ink); font-family: var(--sans); font-size: 0.81rem; font-weight: 600;
+      font-variant-numeric: tabular-nums; padding: 6px 10px; border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .amt-chip[aria-pressed="true"] { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald-ink); }
+    .rail-select {
+      padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.81rem; font-weight: 600;
+    }
+    .escrow-guarantee {
+      font-size: 0.76rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+
+    /* Compact Search & Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; width: 100%; }
+    .filter-search {
+      flex: 1 1 200px; padding: 7px 10px; font-family: var(--sans); font-size: 0.83rem;
+      color: var(--ink); background: var(--canvas); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+    }
+    .filter-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .filter-pill {
+      appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted);
+      font-family: var(--sans); font-size: 0.76rem; font-weight: 600; padding: 5px 10px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .filter-pill.active { background: var(--emerald-soft); color: var(--emerald-ink); border-color: rgba(11,110,92,0.3); }
+
+    /* Collapsible Adversarial Lab in Moderator */
+    .lab-disclosure { border-top: 1px solid var(--line); background: var(--canvas); }
+    .lab-disclosure summary {
+      list-style: none; padding: 14px 24px; font-size: 0.86rem; font-weight: 600;
+      color: var(--emerald-ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .lab-disclosure summary::-webkit-details-marker { display: none; }
+    .lab-disclosure[open] summary { border-bottom: 1px solid var(--line); }
+    .lab-disclosure-body { padding: 18px 24px; }
+
+    /* 2-of-3 Multi-Sig Signer Panel */
+    .multisig-wrap { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .multisig-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .multisig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .signer-card {
+      appearance: none; text-align: left; font-family: var(--sans); width: 100%;
+      background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 12px 13px; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .signer-card:hover { border-color: var(--line-strong); }
+    .signer-card.signed { border-color: var(--emerald); background: var(--emerald-soft); }
+    .signer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .signer-role { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    .signer-org { font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
+    .signer-sig { font-family: var(--mono); font-size: 0.72rem; color: var(--emerald-ink); margin-top: 6px; word-break: break-all; }
+
+    /* Verified Escrow Receipt Modal */
+    .digest-btn {
+      appearance: none; border: 0; background: transparent; padding: 0; cursor: pointer;
+      font-family: var(--mono); font-size: 0.8rem; color: var(--emerald-ink);
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(13, 38, 34, 0.48);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      width: 100%; max-width: 540px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius-md); box-shadow: 0 18px 48px rgba(13, 38, 34, 0.24); overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--emerald-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .modal-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--emerald-ink); margin: 0; }
+    .modal-body { padding: 18px 20px; font-size: 0.86rem; }
+    .receipt-grid { display: grid; grid-template-columns: 136px 1fr; gap: 8px 12px; margin-bottom: 14px; }
+    .receipt-k { color: var(--ink-muted); font-weight: 500; }
+    .receipt-v { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .receipt-hash-box {
+      background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 10px 12px; font-family: var(--mono); font-size: 0.77rem; color: var(--ink);
+      word-break: break-all; line-height: 1.45;
+    }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--line); background: var(--canvas);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Slide-Over Live HTTPS Backend Connector Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(13, 38, 34, 0.36);
+      backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .backend-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 55;
+      width: min(440px, 100vw); background: var(--surface); border-left: 1px solid var(--line);
+      box-shadow: -12px 0 32px rgba(13, 38, 34, 0.14); display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.22s ease;
+    }
+    .backend-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .drawer-head h2 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin: 0; color: var(--ink); }
+    .drawer-sub { font-size: 0.8rem; color: var(--ink-muted); margin: 3px 0 0; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 18px; }
+    .drawer-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; background: var(--canvas); }
+    .drawer-err {
+      display: none; margin-top: 8px; padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--crimson-soft); color: var(--crimson); font-size: 0.79rem;
+    }
+    .drawer-err.show { display: block; }
+    .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .telemetry-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px 10px; }
+    .telemetry-box .stat-label { font-size: 0.72rem; }
+    .telemetry-box .stat-val { font-size: 0.96rem; }
+    .endpoint-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.8rem;
+    }
+    .endpoint-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .endpoint-path { font-family: var(--mono); font-size: 0.76rem; color: var(--ink); }
+    .telemetry-log {
+      max-height: 150px; overflow-y: auto; font-size: 0.76rem; font-variant-numeric: tabular-nums;
+      border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface);
+    }
+    .telemetry-log-row {
+      display: grid; grid-template-columns: 44px 1fr 56px 68px; gap: 6px;
+      padding: 6px 9px; border-bottom: 1px solid var(--line); align-items: center;
+    }
+    .telemetry-log-row:last-child { border-bottom: 0; }
+
+    @media (max-width: 920px) {
+      .stat-strip-4 { grid-template-columns: repeat(2, 1fr); }
+      .stat-strip-4 .stat-cell:nth-child(2n) { border-right: 0; }
+      .stat-strip-4 .stat-cell { border-bottom: 1px solid var(--line); }
+      .multisig-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar-inner { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 10px; }
+      .role-switch { width: 100%; justify-content: space-between; }
+      .role-btn, .subtab, .seg-btn, .btn-primary, .btn-secondary, .btn-danger, .amt-chip {
+        min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      }
+    }
+    @media (max-width: 600px) {
+      .stat-strip-4 { grid-template-columns: 1fr; }
+      .stat-strip-4 .stat-cell { border-right: 0; }
+      .stat-strip-4 .stat-cell:last-child { border-bottom: 0; }
+    }
+    @media print {
+      body > *:not(#escrowReceiptModal) { display: none !important; }
+      #escrowReceiptModal { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-card { box-shadow: none; border: 1px solid #ccc; max-width: 100%; }
+      .modal-foot, .modal-close-btn { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#donor" class="brand" id="brandHome">
+      <a href="#donor" class="brand" id="brandHome" aria-label="Aastha home">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true" style="align-self:center;">
+          <rect width="28" height="28" rx="7" fill="#0B6E5C"/>
+          <path d="M14 6.5v15M6.5 14h15" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
         <span class="brand-name">Aastha</span>
-        <span class="brand-bn">আস্থা</span>
+        <span class="brand-bn" lang="bn">আস্থা</span>
       </a>
       <nav class="role-switch" aria-label="Switch user role">
-        <button type="button" class="role-btn active" data-role="donor">Donor</button>
-        <button type="button" class="role-btn" data-role="fundraiser">Fundraiser</button>
-        <button type="button" class="role-btn" data-role="moderator">Moderator <span class="role-badge" id="modQueueBadge">3</span></button>
-        <button type="button" class="role-btn" data-role="auditor">Auditor <span class="role-badge" id="auditCountBadge">4</span></button>
+        <button type="button" class="role-btn active" data-role="donor" aria-current="page"><span data-i18n="nav.donor">Donor</span></button>
+        <button type="button" class="role-btn" data-role="fundraiser"><span data-i18n="nav.fundraiser">Fundraiser</span></button>
+        <button type="button" class="role-btn" data-role="moderator"><span data-i18n="nav.moderator">Moderator</span> <span class="role-badge" id="modQueueBadge">3</span></button>
+        <button type="button" class="role-btn" data-role="auditor"><span data-i18n="nav.auditor">Auditor</span> <span class="role-badge" id="auditCountBadge">4</span></button>
       </nav>
-      <div class="topbar-meta">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>v0.3.0-rc1 live workspace</span>
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+        <div class="topbar-meta">
+          <button type="button" class="connector-trigger" id="btnOpenConnector" data-state="local"
+                  aria-haspopup="dialog" aria-controls="backendDrawer" aria-expanded="false">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connStatusText">Browser-native</span>
+            <span class="connector-rtt connector-label-full" id="connRttBadge">0 ms</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell" id="mainContent" tabindex="-1">
     <!-- ==================== ROLE 1: DONOR (TrustScan & Live Fund Tracker) ==================== -->
     <section id="role-donor" class="role-view active" aria-label="Donor workspace">
       <div class="page-intro">
-        <h1>Verify before you donate. Track every taka after you give.</h1>
-        <p>Scan an external Facebook or WhatsApp medical post before sending money, or donate to verified Bangladeshi appeals backed by milestone escrow and cryptographic hospital receipts.</p>
+        <h1 data-i18n="hero.donor.title">Verify before you donate. Track every taka after you give.</h1>
+        <p data-i18n="hero.donor.sub">Scan an external Facebook or WhatsApp medical post before sending money, or donate to verified Bangladeshi appeals backed by milestone escrow and cryptographic hospital receipts.</p>
       </div>
 
       <div class="dossier-grid">
@@ -388,15 +741,17 @@
           <div class="sheet-section">
             <h2 class="section-title">TrustScan external post checker</h2>
             <p class="section-desc">Paste any Bangla or English social media appeal or drop an attached hospital bill to get an instant risk check.</p>
+            <label for="donorScanText" class="control-label" style="display:block; margin-bottom:6px;">Social media appeal text (Bangla or English)</label>
             <textarea id="donorScanText" class="appeal-textarea" placeholder="Paste a Facebook or WhatsApp appeal (e.g., জরুরি সাহায্য! ঢাকা মেডিকেল কলেজ হাসপাতালে চিকিৎসার জন্য ৩,৫০,০০০ টাকা প্রয়োজন, বিকাশ 01711-223344)..."></textarea>
-            <div class="pii-note" id="donorPiiBox"></div>
+            <div class="inline-error" id="donorScanError" role="alert"></div>
+            <div class="pii-note" id="donorPiiBox" role="status" aria-live="polite"></div>
             <div style="margin-top:12px;" class="dropzone" id="donorDropzone">
-              <input type="file" id="donorFileInput" accept="image/*,.pdf" aria-label="Upload screenshot or bill to scan" />
+              <input type="file" id="donorFileInput" accept="image/jpeg,image/png,image/webp,.pdf" aria-label="Upload screenshot or bill to scan" />
               <div class="dropzone-title">Attach post screenshot or bill (optional)</div>
               <div class="dropzone-sub">Computes real SHA-256 &amp; checks session image reuse index</div>
             </div>
             <div class="upload-preview" id="donorPreview">
-              <img class="upload-thumb" id="donorThumb" alt="Scanned bill thumbnail" />
+              <img class="upload-thumb" id="donorThumb" width="52" height="52" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Scanned bill thumbnail" />
               <div class="upload-meta">
                 <div class="upload-name" id="donorFileName"></div>
                 <div class="upload-hash" id="donorFileHash"></div>
@@ -408,18 +763,31 @@
             </div>
           </div>
 
-          <div class="sheet-section" id="donorScanResult" style="background:var(--canvas);">
+          <div class="sheet-section" id="donorScanResult" aria-live="polite" style="background:var(--canvas);">
             <strong id="donorScanTitle">Ready to scan</strong>
             <p id="donorScanSummary" style="margin:5px 0 0; font-size:0.86rem; color:var(--ink-muted);">Paste an appeal above or load a suspicious example to see how MoNCE-Tri v3 evaluates external posts before you donate.</p>
           </div>
         </div>
 
         <!-- Right: Verified Campaigns & Live BDT Donation -->
-        <div class="sheet">
-          <div class="sheet-section" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-              <h2 class="section-title">Verified campaigns in milestone escrow</h2>
-              <p class="section-desc" style="margin:0;">Every donation below updates the live escrow pool and writes a masked payment hash to the Auditor ledger.</p>
+        <div class="sheet sheet-primary">
+          <div class="sheet-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 class="section-title">Verified campaigns in milestone escrow</h2>
+                <p class="section-desc" style="margin:0;">Every donation below updates the live escrow pool and writes a masked payment hash to the Auditor ledger.</p>
+              </div>
+              <span class="pill pill-ok" id="donorPoolTotal">Escrow pool: ৳2,74,000</span>
+            </div>
+            <div class="filter-bar">
+              <label for="donorSearchInput" class="filter-label">Search</label>
+              <input type="search" id="donorSearchInput" class="filter-search" placeholder="Search campaign, hospital, or CMP ID..." data-i18n-placeholder="filter.donorPlaceholder" />
+              <div class="filter-pills" id="donorFilterPills">
+                <button type="button" class="filter-pill active" data-dfilter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-dfilter="active" aria-pressed="false">In progress</button>
+                <button type="button" class="filter-pill" data-dfilter="near" aria-pressed="false">Near goal (&ge;70%)</button>
+                <button type="button" class="filter-pill" data-dfilter="funded" aria-pressed="false">Funded</button>
+              </div>
             </div>
           </div>
           <div class="campaign-list" id="donorCampaignList"></div>
@@ -430,18 +798,19 @@
     <!-- ==================== ROLE 2: FUNDRAISER (Submit Real Appeal + Docs) ==================== -->
     <section id="role-fundraiser" class="role-view" aria-label="Fundraiser workspace">
       <div class="page-intro">
-        <h2 class="hero-h">Submit a medical appeal with verifiable clinical evidence.</h2>
-        <p>Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.</p>
+        <h2 class="hero-h" data-i18n="hero.fundraiser.title">Submit a medical appeal with verifiable clinical evidence.</h2>
+        <p data-i18n="hero.fundraiser.sub">Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.</p>
       </div>
 
       <div class="dossier-grid">
         <div class="sheet">
           <div class="sheet-section">
             <h2 class="section-title">Campaign details</h2>
+            <p class="section-desc">Prefilled with a sandbox sample appeal. Edit any field to test live submission.</p>
             <div class="form-grid">
               <div class="field">
                 <label for="frTitle">Appeal title</label>
-                <input type="text" id="frTitle" class="text-input" value="Emergency Cardiac Surgery — Rahima Begum" />
+                <input type="text" id="frTitle" class="text-input" value="Emergency Cardiac Surgery (Sample Appeal)" />
               </div>
               <div class="field">
                 <label for="frHospital">Hospital name</label>
@@ -458,8 +827,8 @@
             </div>
             <div class="field">
               <label for="frStory">Appeal description (Bangla or English)</label>
-              <textarea id="frStory" class="appeal-textarea">রহিমা বেগমের জরুরি হার্ট সার্জারির জন্য ২,৫০,০০০ টাকা প্রয়োজন। ঢাকা মেডিকেল কলেজ হাসপাতালের বিল ও প্রেসক্রিপশন সংযুক্ত করা হলো।</textarea>
-              <div class="pii-note" id="frPiiNote"></div>
+              <textarea id="frStory" class="appeal-textarea">নমুনা আবেদন: জরুরি হার্ট সার্জারির জন্য ২,৫০,০০০ টাকা প্রয়োজন। ঢাকা মেডিকেল কলেজ হাসপাতালের বিল ও প্রেসক্রিপশন সংযুক্ত করা হলো।</textarea>
+              <div class="pii-note" id="frPiiNote" role="status" aria-live="polite"></div>
             </div>
           </div>
 
@@ -467,12 +836,12 @@
             <h2 class="section-title">Upload clinical documents (real-time browser check)</h2>
             <p class="section-desc">Drop a real bill/photo and prescription. Try uploading the same bill twice to trigger live duplicate detection.</p>
             <div class="dropzone" id="frBillDropzone">
-              <input type="file" id="frBillInput" accept="image/*,.pdf" aria-label="Upload hospital bill" />
+              <input type="file" id="frBillInput" accept="image/jpeg,image/png,image/webp,.pdf" aria-label="Upload hospital bill" />
               <div class="dropzone-title">1. Hospital bill or cost estimate (JPG, PNG, PDF)</div>
               <div class="dropzone-sub">Computes SHA-256 digest &amp; 64-bit perceptual reuse hash</div>
             </div>
             <div class="upload-preview" id="frBillPreview">
-              <img class="upload-thumb" id="frBillThumb" alt="Hospital bill preview" />
+              <img class="upload-thumb" id="frBillThumb" width="52" height="52" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Hospital bill preview" />
               <div class="upload-meta">
                 <div class="upload-name" id="frBillName"></div>
                 <div class="upload-hash" id="frBillHash"></div>
@@ -480,12 +849,12 @@
             </div>
 
             <div class="dropzone" id="frRxDropzone" style="margin-top:12px;">
-              <input type="file" id="frRxInput" accept="image/*" aria-label="Upload prescription photo" />
+              <input type="file" id="frRxInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload prescription photo" />
               <div class="dropzone-title">2. Handwritten prescription photo (optional)</div>
               <div class="dropzone-sub">Measures live Laplacian readability SNR against 0.35 floor</div>
             </div>
             <div class="upload-preview" id="frRxPreview">
-              <img class="upload-thumb" id="frRxThumb" alt="Prescription preview" />
+              <img class="upload-thumb" id="frRxThumb" width="52" height="52" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Prescription preview" />
               <div class="upload-meta">
                 <div class="upload-name" id="frRxName"></div>
                 <div class="upload-hash" id="frRxHash"></div>
@@ -514,19 +883,19 @@
           </div>
           <div class="stat-strip">
             <div class="stat-cell">
-              <div class="stat-label">Detected script</div>
+              <div class="stat-label">Language detected</div>
               <div class="stat-val" id="frScriptVal">Bangla</div>
-              <div class="stat-note">Mondrian α = 3%</div>
+              <div class="stat-note">Fairness-calibrated review</div>
             </div>
             <div class="stat-cell">
-              <div class="stat-label">Payment hash</div>
-              <div class="stat-val" id="frHmacVal">HMAC ready</div>
-              <div class="stat-note">Raw MFS never on-chain</div>
+              <div class="stat-label">Payout privacy</div>
+              <div class="stat-val" id="frHmacVal">Protected</div>
+              <div class="stat-note">Phone number masked off-chain</div>
             </div>
             <div class="stat-cell">
-              <div class="stat-label">Bill reuse check</div>
-              <div class="stat-val" id="frReuseVal">Unique</div>
-              <div class="stat-note">64-bit dHash index</div>
+              <div class="stat-label">Hospital bill check</div>
+              <div class="stat-val" id="frReuseVal">Original</div>
+              <div class="stat-note">No prior campaign match</div>
             </div>
           </div>
           <div class="sheet-section">
@@ -540,28 +909,42 @@
     <!-- ==================== ROLE 3: MODERATOR (HITL Queue + MoNCE-Tri v3 + CW-ALG v3) ==================== -->
     <section id="role-moderator" class="role-view" aria-label="Moderator workspace">
       <div class="page-intro">
-        <h2 class="hero-h">Review appeals with monotonic risk guarantees and clinical OCR gating.</h2>
-        <p>Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.</p>
+        <h2 class="hero-h" data-i18n="hero.moderator.title">Review appeals with monotonic risk guarantees and clinical OCR gating.</h2>
+        <p data-i18n="hero.moderator.sub">Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.</p>
       </div>
 
-      <div class="subtabs" role="tablist">
-        <button type="button" class="subtab active" data-modtab="triage">HITL triage &amp; Sybil lab</button>
-        <button type="button" class="subtab" data-modtab="rx">Prescription OCR check (CW-ALG v3)</button>
+      <div class="subtabs" role="tablist" aria-label="Moderator tools">
+        <button type="button" id="tab-mod-triage" class="subtab active" role="tab" aria-selected="true" aria-controls="mod-triage" data-modtab="triage">HITL triage &amp; Sybil lab</button>
+        <button type="button" id="tab-mod-rx" class="subtab" role="tab" aria-selected="false" aria-controls="mod-rx" data-modtab="rx">Prescription OCR check (CW-ALG v3)</button>
       </div>
 
       <!-- Moderator Subpanel 1: HITL Queue + MoNCE-Tri v3 -->
-      <div id="mod-triage" class="subpanel active">
+      <div id="mod-triage" class="subpanel active" role="tabpanel" aria-labelledby="tab-mod-triage">
         <div class="dossier-grid">
           <!-- Left: Live Queue + Sliders -->
           <div class="sheet">
             <div class="sheet-section" style="padding-bottom:12px;">
               <h2 class="section-title">Live moderation queue</h2>
-              <p class="section-desc" style="margin:0;">Click any campaign to inspect signals and approve, hold, or flag it.</p>
+              <p class="section-desc" style="margin:0;">Select any campaign to inspect signals and approve, hold, or flag it.</p>
+              <div class="filter-bar">
+                <label for="modSearchInput" class="filter-label">Filter</label>
+                <input type="search" id="modSearchInput" class="filter-search" placeholder="Filter queue by title, hospital, or ID..." data-i18n-placeholder="filter.modPlaceholder" />
+                <div class="filter-pills" id="modFilterPills">
+                  <button type="button" class="filter-pill active" data-mfilter="all" aria-pressed="true">All</button>
+                  <button type="button" class="filter-pill" data-mfilter="review" aria-pressed="false">Needs review</button>
+                  <button type="button" class="filter-pill" data-mfilter="flagged" aria-pressed="false">Flagged</button>
+                  <button type="button" class="filter-pill" data-mfilter="approved" aria-pressed="false">Approved</button>
+                </div>
+              </div>
             </div>
             <div id="modQueueList"></div>
 
-            <div class="sheet-section">
-              <h2 class="section-title">Interactive signal &amp; Sybil stress controls</h2>
+            <details class="lab-disclosure" open>
+              <summary>
+                <span>Adversarial stress-test controls (optional)</span>
+                <span class="disclosure-cue">Show / hide controls</span>
+              </summary>
+              <div class="lab-disclosure-body">
               <div class="control-group">
                 <div class="control-head">
                   <label class="control-label" for="slReuse">Document &amp; photo reuse similarity</label>
@@ -593,16 +976,16 @@
               <div class="control-group">
                 <div class="control-head"><span class="control-label">Appeal script (Mondrian α = 3%)</span></div>
                 <div class="segmented">
-                  <button type="button" class="seg-btn active" data-script="bangla">Bangla (1.06% FPR)</button>
-                  <button type="button" class="seg-btn" data-script="latin">Latin (1.43% FPR)</button>
+                  <button type="button" class="seg-btn active" data-script="bangla" aria-pressed="true">Bangla (1.06% FPR)</button>
+                  <button type="button" class="seg-btn" data-script="latin" aria-pressed="false">Latin (1.43% FPR)</button>
                 </div>
               </div>
               <div class="control-group">
                 <div class="control-head"><span class="control-label">Sybil benign-link attestation</span></div>
                 <div class="segmented">
-                  <button type="button" class="seg-btn active" data-sybil="none">No links</button>
-                  <button type="button" class="seg-btn" data-sybil="forged">Forged Sybil</button>
-                  <button type="button" class="seg-btn" data-sybil="hmac">HMAC-signed</button>
+                  <button type="button" class="seg-btn active" data-sybil="none" aria-pressed="true">No links</button>
+                  <button type="button" class="seg-btn" data-sybil="forged" aria-pressed="false">Forged Sybil</button>
+                  <button type="button" class="seg-btn" data-sybil="hmac" aria-pressed="false">HMAC-signed</button>
                 </div>
               </div>
               <div class="control-group">
@@ -612,16 +995,18 @@
                 </div>
                 <input type="range" id="slSybilK" min="0" max="15" step="1" value="0" />
               </div>
-            </div>
+              </div>
+            </details>
           </div>
 
           <!-- Right: Live MoNCE-Tri v3 Dossier + Moderator Decision Buttons -->
-          <div class="sheet">
-            <div class="verdict-band approve" id="verdictBand">
+          <div class="sheet sheet-primary">
+            <div class="verdict-band approve" id="verdictBand" aria-live="polite">
               <div class="verdict-top">
                 <div>
                   <div class="verdict-state" id="verdictLabel">Auto-approve</div>
                   <p class="verdict-summary" id="verdictSummary">Low-risk conformal set.</p>
+                  <div class="engine-pill" id="monceEnginePill">Engine: Browser-native | 0 ms</div>
                 </div>
                 <div class="score-readout">
                   <div class="score-num" id="riskScoreNum">0.114</div>
@@ -629,7 +1014,7 @@
                 </div>
               </div>
               <div class="meter-wrap">
-                <div class="meter-track"><div class="meter-fill" id="riskMeterFill" style="width:12%; background:var(--emerald);"></div></div>
+                <div class="meter-track" id="riskMeterTrack" role="progressbar" aria-label="MoNCE-Tri v3 risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><div class="meter-fill" id="riskMeterFill" style="width:12%; background:var(--emerald);"></div></div>
                 <div class="meter-scale">
                   <span>0.00 safe</span>
                   <span id="threshLowLabel">Review ≥ 0.28</span>
@@ -688,29 +1073,31 @@
 
             <div class="sheet-section">
               <h2 class="section-title">Signal breakdown</h2>
+            <div class="table-scroll" tabindex="0" aria-label="Signal attribution table">
               <table class="data-table">
                 <thead><tr><th>Evidence channel</th><th>Input</th><th>Constraint</th><th>Status</th></tr></thead>
                 <tbody id="signalTableBody"></tbody>
               </table>
+            </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Moderator Subpanel 2: CW-ALG v3 Prescription Check -->
-      <div id="mod-rx" class="subpanel">
+      <div id="mod-rx" class="subpanel" role="tabpanel" aria-labelledby="tab-mod-rx">
         <div class="dossier-grid">
           <div class="sheet">
             <div class="sheet-section">
               <h2 class="section-title">Upload prescription photo</h2>
               <p class="section-desc">Drop any prescription image to measure real Laplacian optical sharpness (SNR) and test the 0.35 rejection floor.</p>
               <div class="dropzone" id="rxDropzone">
-                <input type="file" id="rxFileInput" accept="image/*" aria-label="Upload prescription photo" />
+                <input type="file" id="rxFileInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload prescription photo" />
                 <div class="dropzone-title">Drop a prescription image, or click to browse</div>
                 <div class="dropzone-sub">Measures live image sharpness, contrast SNR &amp; SHA-256 hash</div>
               </div>
               <div class="upload-preview" id="rxPreview">
-                <img class="upload-thumb" id="rxThumb" alt="Uploaded prescription preview" />
+                <img class="upload-thumb" id="rxThumb" width="52" height="52" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Uploaded prescription preview" />
                 <div class="upload-meta">
                   <div class="upload-name" id="rxFileName"></div>
                   <div class="upload-hash" id="rxFileMetrics"></div>
@@ -722,12 +1109,12 @@
             <div class="sheet-section">
               <h2 class="section-title">Sample handwritten OCR tokens</h2>
               <div class="preset-list">
-                <button type="button" class="preset-btn active" data-rx="Napa Extr" data-snr="0.90"><span class="preset-title">Napa Extr</span><span class="preset-sub">Missing trailing char</span></button>
-                <button type="button" class="preset-btn" data-rx="Seclo 20" data-snr="0.86"><span class="preset-title">Seclo 20</span><span class="preset-sub">Omeprazole match</span></button>
-                <button type="button" class="preset-btn" data-rx="Monas 1O" data-snr="0.82"><span class="preset-title">Monas 1O</span><span class="preset-sub">0/O confusion</span></button>
-                <button type="button" class="preset-btn" data-rx="XyzUnknown99" data-snr="0.88"><span class="preset-title">XyzUnknown99</span><span class="preset-sub">OOV abstain</span></button>
-                <button type="button" class="preset-btn" data-rx="Napa Extr" data-snr="0.22"><span class="preset-title">Blurry crop</span><span class="preset-sub">Below 0.35 floor</span></button>
-                <button type="button" class="preset-btn" data-rx="Sergel 20" data-snr="0.88"><span class="preset-title">Sergel 20</span><span class="preset-sub">Esomeprazole 20mg</span></button>
+                <button type="button" class="preset-btn active" data-rx="Napa Extr" data-snr="0.90" aria-pressed="true"><span class="preset-title">Napa Extr</span><span class="preset-sub">Missing trailing char</span></button>
+                <button type="button" class="preset-btn" data-rx="Seclo 20" data-snr="0.86" aria-pressed="false"><span class="preset-title">Seclo 20</span><span class="preset-sub">Omeprazole match</span></button>
+                <button type="button" class="preset-btn" data-rx="Monas 1O" data-snr="0.82" aria-pressed="false"><span class="preset-title">Monas 1O</span><span class="preset-sub">0/O confusion</span></button>
+                <button type="button" class="preset-btn" data-rx="XyzUnknown99" data-snr="0.88" aria-pressed="false"><span class="preset-title">XyzUnknown99</span><span class="preset-sub">OOV abstain</span></button>
+                <button type="button" class="preset-btn" data-rx="Napa Extr" data-snr="0.22" aria-pressed="false"><span class="preset-title">Blurry crop</span><span class="preset-sub">Below 0.35 floor</span></button>
+                <button type="button" class="preset-btn" data-rx="Sergel 20" data-snr="0.88" aria-pressed="false"><span class="preset-title">Sergel 20</span><span class="preset-sub">Esomeprazole 20mg</span></button>
               </div>
             </div>
 
@@ -746,19 +1133,20 @@
               <div class="control-group">
                 <div class="control-head"><span class="control-label">Patient cohort calibration</span></div>
                 <div class="segmented">
-                  <button type="button" class="seg-btn active" data-cohort="recurring">Recurring (65.96%)</button>
-                  <button type="button" class="seg-btn" data-cohort="coldstart">Cold-start (63.88%)</button>
+                  <button type="button" class="seg-btn active" data-cohort="recurring" aria-pressed="true">Recurring (65.96%)</button>
+                  <button type="button" class="seg-btn" data-cohort="coldstart" aria-pressed="false">Cold-start (63.88%)</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="sheet">
-            <div class="verdict-band approve" id="rxVerdictBand">
+          <div class="sheet sheet-primary">
+            <div class="verdict-band approve" id="rxVerdictBand" aria-live="polite">
               <div class="verdict-top">
                 <div>
                   <div class="verdict-state" id="rxRouteTitle">Auto-accept</div>
                   <p class="verdict-summary" id="rxRouteSub">Resolved to Napa Extra from the Bangladesh DGDA lexicon.</p>
+                  <div class="engine-pill" id="rxEnginePill">Engine: Browser-native | 0 ms</div>
                 </div>
                 <div class="score-readout">
                   <div class="score-num" id="rxPlattNum">0.941</div>
@@ -785,10 +1173,12 @@
             </div>
             <div class="sheet-section">
               <h2 class="section-title">Top DGDA lexicon candidates</h2>
+              <div class="table-scroll" tabindex="0" aria-label="DGDA lexicon candidates table">
               <table class="data-table">
                 <thead><tr><th>Brand</th><th>Generic composition</th><th>CW similarity</th><th>Margin</th></tr></thead>
                 <tbody id="rxCandidateBody"></tbody>
               </table>
+              </div>
             </div>
           </div>
         </div>
@@ -798,17 +1188,17 @@
     <!-- ==================== ROLE 4: AUDITOR (Live Hash Ledger + Escrow + Surge + Benchmarks) ==================== -->
     <section id="role-auditor" class="role-view" aria-label="Auditor workspace">
       <div class="page-intro">
-        <h2 class="hero-h">Audit every escrow milestone, receipt hash, and system benchmark.</h2>
-        <p>Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.</p>
+        <h2 class="hero-h" data-i18n="hero.auditor.title">Audit every escrow milestone, receipt hash, and system benchmark.</h2>
+        <p data-i18n="hero.auditor.sub">Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.</p>
       </div>
 
-      <div class="subtabs" role="tablist">
-        <button type="button" class="subtab active" data-audtab="ledger">Live audit log &amp; escrow</button>
-        <button type="button" class="subtab" data-audtab="bench">Verified v0.3.0-rc1 benchmarks</button>
+      <div class="subtabs" role="tablist" aria-label="Auditor tools">
+        <button type="button" id="tab-aud-ledger" class="subtab active" role="tab" aria-selected="true" aria-controls="aud-ledger" data-audtab="ledger">Live audit log &amp; escrow</button>
+        <button type="button" id="tab-aud-bench" class="subtab" role="tab" aria-selected="false" aria-controls="aud-bench" data-audtab="bench">Verified v0.3.0-rc1 benchmarks</button>
       </div>
 
       <!-- Auditor Subpanel 1: Live Ledger + Escrow + Surge -->
-      <div id="aud-ledger" class="subpanel active">
+      <div id="aud-ledger" class="subpanel active" role="tabpanel" aria-labelledby="tab-aud-ledger">
         <div class="sheet" style="margin-bottom:24px;">
           <div class="sheet-section">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
@@ -819,10 +1209,12 @@
               </div>
             </div>
             <p class="section-desc">Every submission, moderator approval, and donor BDT contribution in this session appends a hashed event below.</p>
+            <div class="table-scroll" tabindex="0" aria-label="Cryptographic audit log table">
             <table class="data-table">
-              <thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>Campaign</th><th>Anchored digest</th></tr></thead>
+              <thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>Campaign</th><th>Anchored digest (click for receipt)</th></tr></thead>
               <tbody id="auditLedgerBody"></tbody>
             </table>
+            </div>
           </div>
         </div>
 
@@ -838,10 +1230,36 @@
             </div>
           </div>
           <div class="stepper" id="escrowStepper">
-            <div class="step-item current" data-step="0" tabindex="0" role="button"><div class="step-num">1</div><div class="step-name">Campaign locked</div><div class="step-desc">Hashed bKash/Nagad ID anchored</div></div>
-            <div class="step-item" data-step="1" tabindex="0" role="button"><div class="step-num">2</div><div class="step-name">AI attested</div><div class="step-desc">MoNCE-Tri &amp; CW-ALG digest signed</div></div>
-            <div class="step-item" data-step="2" tabindex="0" role="button"><div class="step-num">3</div><div class="step-name">Milestone released</div><div class="step-desc">2-of-3 multi-sig hospital payout</div></div>
-            <div class="step-item" data-step="3" tabindex="0" role="button"><div class="step-num">4</div><div class="step-name">Publicly audited</div><div class="step-desc">Immutable receipt hash open to donors</div></div>
+            <button type="button" class="step-item current" data-step="0" aria-current="step"><div class="step-num">1</div><div class="step-name">Campaign locked</div><div class="step-desc">Hashed bKash/Nagad ID anchored</div></button>
+            <button type="button" class="step-item" data-step="1"><div class="step-num">2</div><div class="step-name">AI attested</div><div class="step-desc">MoNCE-Tri &amp; CW-ALG digest signed</div></button>
+            <button type="button" class="step-item" data-step="2"><div class="step-num">3</div><div class="step-name">Milestone released</div><div class="step-desc">2-of-3 multi-sig hospital payout</div></button>
+            <button type="button" class="step-item" data-step="3"><div class="step-num">4</div><div class="step-name">Publicly audited</div><div class="step-desc">Immutable receipt hash open to donors</div></button>
+          </div>
+          <div class="multisig-wrap" id="multisigPanel">
+            <div class="multisig-head">
+              <div>
+                <strong style="font-size:0.88rem;">2-of-3 EIP-712 Quorum Signer (Tranche 1: ৳1,20,000)</strong>
+                <div class="section-desc" style="margin:2px 0 0;" id="multisigStatusText">0 of 2 required signatures collected for CMP-1041. Click any two governance keys to authorize disbursement.</div>
+              </div>
+              <button type="button" class="btn-primary" id="btnReleaseTranche1" disabled>Release Tranche 1 (0/2)</button>
+            </div>
+            <div class="multisig-grid" id="multisigGrid">
+              <button type="button" class="signer-card" data-signer="hospital" aria-pressed="false">
+                <div class="signer-top"><span class="signer-role">Hospital Key</span><span class="pill pill-warn" data-signer-badge="hospital">Pending</span></div>
+                <div class="signer-org">BSMMU Clinical Billing Desk</div>
+                <div class="signer-sig" data-signer-sig="hospital">Click to sign EIP-712 typed digest</div>
+              </button>
+              <button type="button" class="signer-card" data-signer="ngo" aria-pressed="false">
+                <div class="signer-top"><span class="signer-role">NGO Oversight Key</span><span class="pill pill-warn" data-signer-badge="ngo">Pending</span></div>
+                <div class="signer-org">Independent Field Verifier</div>
+                <div class="signer-sig" data-signer-sig="ngo">Click to sign EIP-712 typed digest</div>
+              </button>
+              <button type="button" class="signer-card" data-signer="platform" aria-pressed="false">
+                <div class="signer-top"><span class="signer-role">Platform Escrow Key</span><span class="pill pill-warn" data-signer-badge="platform">Pending</span></div>
+                <div class="signer-org">Aastha Governance Guard</div>
+                <div class="signer-sig" data-signer-sig="platform">Click to sign EIP-712 typed digest</div>
+              </button>
+            </div>
           </div>
           <div class="sheet-section" style="background:var(--canvas);">
             <strong id="escrowDetailTitle">Stage 1: Campaign locked</strong>
@@ -854,9 +1272,9 @@
             <div class="sheet-section">
               <h2 class="section-title">Three-ledger operating cost</h2>
               <div class="ledger-grid">
-                <button type="button" class="ledger-opt active" data-ledger="polygon"><div class="ledger-name">Polygon PoS</div><div class="ledger-cost">BDT 0.54–0.67</div><div class="ledger-note">Public L2 / campaign</div></button>
-                <button type="button" class="ledger-opt" data-ledger="arbitrum"><div class="ledger-name">Arbitrum</div><div class="ledger-cost">BDT 5.51–6.30</div><div class="ledger-note">ETH L2 / campaign</div></button>
-                <button type="button" class="ledger-opt" data-ledger="fabric"><div class="ledger-name">Hyperledger Fabric</div><div class="ledger-cost">BDT 0 gas</div><div class="ledger-note">0.65–0.72s finality</div></button>
+                <button type="button" class="ledger-opt active" data-ledger="polygon" aria-pressed="true"><div class="ledger-name">Polygon PoS</div><div class="ledger-cost">BDT 0.54–0.67</div><div class="ledger-note">Public L2 / campaign</div></button>
+                <button type="button" class="ledger-opt" data-ledger="arbitrum" aria-pressed="false"><div class="ledger-name">Arbitrum</div><div class="ledger-cost">BDT 5.51–6.30</div><div class="ledger-note">ETH L2 / campaign</div></button>
+                <button type="button" class="ledger-opt" data-ledger="fabric" aria-pressed="false"><div class="ledger-name">Hyperledger Fabric</div><div class="ledger-cost">BDT 0 gas</div><div class="ledger-note">0.65–0.72s finality</div></button>
               </div>
               <div class="control-group">
                 <div class="control-head">
@@ -874,9 +1292,9 @@
               <h2 class="section-title">1,000/day disaster flood surge test</h2>
               <p class="section-desc">72-hour Bangladesh flood crisis with a 10-analyst moderation team.</p>
               <div class="segmented" style="margin-bottom:16px;">
-                <button type="button" class="seg-btn" data-surge="normal">Normal (50/day)</button>
-                <button type="button" class="seg-btn" data-surge="no_ai">1k/day no AI</button>
-                <button type="button" class="seg-btn active" data-surge="aastha">1k/day Aastha</button>
+                <button type="button" class="seg-btn" data-surge="normal" aria-pressed="false">Normal (50/day)</button>
+                <button type="button" class="seg-btn" data-surge="no_ai" aria-pressed="false">1k/day no AI</button>
+                <button type="button" class="seg-btn active" data-surge="aastha" aria-pressed="true">1k/day Aastha</button>
               </div>
               <div class="stat-strip" style="border:1px solid var(--line); border-radius:var(--radius-sm);">
                 <div class="stat-cell"><div class="stat-label">Fraud prevented</div><div class="stat-val" id="surgeFraudVal">97.32%</div><div class="stat-note" id="surgeFraudNote">BDT 515.62M saved</div></div>
@@ -889,9 +1307,9 @@
       </div>
 
       <!-- Auditor Subpanel 2: Verified Benchmarks -->
-      <div id="aud-bench" class="subpanel">
+      <div id="aud-bench" class="subpanel" role="tabpanel" aria-labelledby="tab-aud-bench">
         <div class="sheet" style="margin-bottom:24px;">
-          <div class="stat-strip" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="stat-strip stat-strip-4">
             <div class="stat-cell"><div class="stat-label">MoNCE-Tri v3 F1 / AUROC</div><div class="stat-val">0.9820 / 0.9839</div><div class="stat-note">Brier 0.0154 · ECE 0.0041</div></div>
             <div class="stat-cell"><div class="stat-label">Monotonicity violations</div><div class="stat-val">0 / 100,000</div><div class="stat-note">vs. 20,405/100k LGBM</div></div>
             <div class="stat-cell"><div class="stat-label">CW-ALG v3 @ 80% cov</div><div class="stat-val">77.48% exact</div><div class="stat-note">11.79% CER · AURC 0.14543</div></div>
@@ -899,6 +1317,7 @@
           </div>
           <div class="sheet-section">
             <h2 class="section-title">Verified subsystem upgrade ledger (v0.1.0 to v0.3.0-rc1)</h2>
+            <div class="table-scroll" tabindex="0" aria-label="Subsystem benchmark upgrade table">
             <table class="data-table">
               <thead><tr><th>Subsystem</th><th>v0.1.0 baseline</th><th>v0.3.0-rc1 release</th><th>Verified outcome</th></tr></thead>
               <tbody>
@@ -910,6 +1329,7 @@
                 <tr><td><strong>Escrow &amp; governance</strong></td><td>Conceptual chaincode outline</td><td>AasthaMilestoneEscrow + 2-of-3 EIP-712 multi-sig</td><td>15/15 escrow + 8/8 multi-sig tests PASS; 97.32% flood surge fraud prevented</td></tr>
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 
@@ -917,16 +1337,16 @@
           <div class="sheet chart-box">
             <h2 class="section-title">Clean false-positive rate by script (α = 3%)</h2>
             <p class="section-desc">Mondrian calibration eliminates the +2.83 pp Bangla disparity.</p>
-            <svg viewBox="0 0 460 210" role="img" aria-label="Clean FPR comparison across scripts">
+            <svg viewBox="0 0 460 210" role="img" aria-label="Clean FPR comparison across scripts"><title>Clean False Positive Rate by Script</title><desc>Bangla FPR drops from 4.35% to 1.06% and Latin FPR drops from 1.52% to 1.43% under Mondrian alpha=3% calibration.</desc>
               <line x1="60" y1="30" x2="430" y2="30" stroke="#DCE5E2" stroke-dasharray="4 4" />
-              <text x="52" y="34" text-anchor="end" font-size="11" fill="#748A85">4.5%</text>
+              <text x="52" y="34" text-anchor="end" font-size="11" fill="#536B66">4.5%</text>
               <line x1="60" y1="80" x2="430" y2="80" stroke="#B91C1C" stroke-dasharray="4 4" opacity="0.65" />
               <text x="52" y="84" text-anchor="end" font-size="11" fill="#B91C1C">3.0%</text>
               <text x="428" y="74" text-anchor="end" font-size="10" fill="#B91C1C">α = 3% bound</text>
               <line x1="60" y1="130" x2="430" y2="130" stroke="#DCE5E2" stroke-dasharray="4 4" />
-              <text x="52" y="134" text-anchor="end" font-size="11" fill="#748A85">1.5%</text>
+              <text x="52" y="134" text-anchor="end" font-size="11" fill="#536B66">1.5%</text>
               <line x1="60" y1="180" x2="430" y2="180" stroke="#C2D2CD" />
-              <text x="52" y="184" text-anchor="end" font-size="11" fill="#748A85">0.0%</text>
+              <text x="52" y="184" text-anchor="end" font-size="11" fill="#536B66">0.0%</text>
               <rect x="95" y="35" width="44" height="145" rx="4" fill="#C2D2CD" />
               <text x="117" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#4A625D">4.35%</text>
               <rect x="148" y="145" width="44" height="35" rx="4" fill="#0B6E5C" />
@@ -943,7 +1363,7 @@
           <div class="sheet chart-box">
             <h2 class="section-title">Prescription exact match on RxHandBD (38.65% OOV)</h2>
             <p class="section-desc">CW-ALG v3 avoids OOV collapse and reaches 77.48% at 80% coverage.</p>
-            <svg viewBox="0 0 460 210" role="img" aria-label="Prescription OCR accuracy comparison">
+            <svg viewBox="0 0 460 210" role="img" aria-label="Prescription OCR accuracy comparison"><title>Prescription Exact Match on RxHandBD</title><desc>Unconstrained snap 47.67%, Raw TrOCR 53.63%, CW-ALG v3 cold-start 63.88%, CW-ALG v3 at 80% coverage 77.48%.</desc>
               <text x="145" y="42" text-anchor="end" font-size="12" fill="#4A625D">Unconstrained snap</text>
               <rect x="155" y="29" width="128" height="18" rx="4" fill="#C2D2CD" />
               <text x="291" y="42" font-size="12" font-weight="600" fill="#4A625D">47.67%</text>
@@ -963,32 +1383,214 @@
     </section>
   </main>
 
+  <!-- Verified Escrow Receipt Modal -->
+  <div id="escrowReceiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rcptTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="rcptTitle">Verified Escrow Receipt</h2>
+          <div style="font-size:0.76rem; color:var(--emerald-ink);" id="rcptSubtitle">Zero-PII cryptographic proof (Aastha v0.3.0-rc1)</div>
+        </div>
+        <button type="button" class="btn-secondary modal-close-btn" id="btnCloseReceipt" aria-label="Close receipt">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt-grid" id="rcptMetaGrid"></div>
+        <div style="font-size:0.78rem; font-weight:600; color:var(--ink-muted); margin-bottom:5px;">SHA-256 Anchored Proof Digest</div>
+        <div class="receipt-hash-box" id="rcptFullHash"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:0.76rem; color:var(--ink-faint);">Raw bKash/Nagad &amp; NID never stored on-chain</span>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="btnCopyReceipt">Copy proof</button>
+          <button type="button" class="btn-primary" id="btnPrintReceipt">Print / PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live HTTPS Backend Connector Drawer (Sandbox-Safe, Opt-In Only) -->
+  <div class="drawer-backdrop" id="backendBackdrop" aria-hidden="true"></div>
+  <aside class="backend-drawer" id="backendDrawer" role="dialog" aria-modal="true" aria-labelledby="backendDrawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="backendDrawerTitle">Live HTTPS Backend Connector</h2>
+        <p class="drawer-sub">Optional FastAPI <code>v0.3.0-rc1</code> bridge (Cloudflare Tunnel / Render). Automatic browser-native fallback.</p>
+      </div>
+      <button type="button" class="btn-secondary" id="btnCloseConnector" style="padding:5px 10px;" aria-label="Close connector drawer">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-card">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="backendUrlInput">FastAPI Base URL (strict <code>https://</code> only)</label>
+          <input type="url" id="backendUrlInput" class="text-input" autocomplete="off" spellcheck="false" placeholder="https://aastha-api.trycloudflare.com" />
+          <div class="control-hint">Blocks <code>http://</code>, <code>localhost</code>, and private LAN IPs to stay sandbox-safe.</div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="backendTokenInput">Optional Bearer Token (memory-only, never saved)</label>
+          <input type="password" id="backendTokenInput" class="text-input" autocomplete="off" placeholder="Leave blank if endpoint is open" />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btnConnectBackend">Test &amp; connect</button>
+          <button type="button" class="btn-secondary" id="btnDisconnectBackend" disabled>Disconnect</button>
+        </div>
+        <div class="drawer-err" id="backendErrorBox" role="alert"></div>
+      </div>
+      <div class="drawer-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.86rem;">Active Engine &amp; Routes</strong>
+          <span class="pill pill-warn" id="drawerModePill">Browser-native</span>
+        </div>
+        <div style="margin-top:8px;">
+          <div class="endpoint-row"><span class="endpoint-path">POST /v2/triage/monce-tri</span><span class="pill pill-ok" id="epMonceStatus">Local</span></div>
+          <div class="endpoint-row"><span class="endpoint-path">POST /v2/rx/cw-alg</span><span class="pill pill-ok" id="epRxStatus">Local</span></div>
+        </div>
+        <div class="telemetry-grid">
+          <div class="telemetry-box"><div class="stat-label">Last RTT</div><div class="stat-val" id="telLastRtt">-</div></div>
+          <div class="telemetry-box"><div class="stat-label">p50 / p95</div><div class="stat-val" id="telPercentiles">-</div></div>
+          <div class="telemetry-box"><div class="stat-label">Live / Fallback</div><div class="stat-val" id="telCounts">0 / 0</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="font-size:0.84rem;">Recent Latency Telemetry (last 20)</strong>
+          <button type="button" class="btn-secondary" id="btnClearTelemetry" style="padding:4px 9px; font-size:0.75rem;">Clear</button>
+        </div>
+        <div class="telemetry-log" id="telemetryLogList">
+          <div style="padding:12px; color:var(--ink-faint); text-align:center;">No remote requests yet. Running 100% browser-native.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <footer class="site-footer">
-    <span>Project Aastha — UIU CSE Software Engineering Lab, Group 7 (Team Anirban)</span>
-    <span>Verify before you donate. Track after you donate.</span>
+    <span>Project Aastha (Team Anirban, UIU CSE Software Engineering Lab, Group 7)</span>
+    <span>Interactive sandbox. All escrow hashes and ML checks run locally in your browser unless connected to an HTTPS API.</span>
   </footer>
 
   <script>
     (function () {
+      // ===== SECURITY, PRIVACY & FORMATTING HELPERS =====
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/`/g, '&#96;');
+      }
+
+      function normalizeBnDigits(text) {
+        return String(text ?? '').replace(/[\u09E6-\u09EF]/g, ch =>
+          String(ch.charCodeAt(0) - 0x09E6)
+        );
+      }
+
+      const BD_PHONE_RE = /(?<!\d)(?:(?:\+?88|0088)[\s.-]?)?\(?01[3-9]\)?(?:[\s.-]?\d){8}(?!\d)/g;
+      const BD_NID_RE = /(?<!\d)(?:\d(?:[\s-]?\d){16}|\d(?:[\s-]?\d){12}|\d(?:[\s-]?\d){9})(?!\d)/g;
+
+      function redactPii(text) {
+        const normalized = normalizeBnDigits(text);
+        let phoneCount = 0;
+        let nidCount = 0;
+        const afterPhones = normalized.replace(BD_PHONE_RE, () => {
+          phoneCount++;
+          return '[REDACTED_MFS]';
+        });
+        const redacted = afterPhones.replace(BD_NID_RE, () => {
+          nidCount++;
+          return '[REDACTED_NID]';
+        });
+        return {
+          redacted,
+          hasBangla: /[\u0980-\u09FF]/.test(String(text ?? '')),
+          phones: phoneCount,
+          nids: nidCount
+        };
+      }
+
+      function randomHex(bytes = 8) {
+        if (window.crypto && crypto.getRandomValues) {
+          const arr = new Uint8Array(bytes);
+          crypto.getRandomValues(arr);
+          return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return '0'.repeat(bytes * 2);
+      }
+
+      function formatBDT(amount) {
+        return '৳' + Number(amount || 0).toLocaleString('en-IN');
+      }
+
+      function maskMfsNumber(raw = '01711889900') {
+        const digits = normalizeBnDigits(raw).replace(/\D/g, '');
+        return digits.length >= 11 ? digits.slice(0, 3) + '**-***' + digits.slice(-3) : '017**-***900';
+      }
+
+      const VALID_ROLES = new Set(['donor', 'fundraiser', 'moderator', 'auditor']);
+      const VALID_STATUS = new Set(['approved', 'review', 'flagged']);
+      const VALID_SCRIPT = new Set(['bangla', 'latin']);
+      const VALID_SYBIL = new Set(['none', 'forged', 'hmac']);
+      const ALLOWED_IMG = new Set(['image/jpeg', 'image/png', 'image/webp']);
+      const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+      const BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+      function sanitizeCampaign(c) {
+        if (!c || typeof c !== 'object') return null;
+        const target = Math.max(5000, Math.min(1e9, Math.round(Number(c.target) || 100000)));
+        const raised = Math.max(0, Math.min(1e9, Math.round(Number(c.raised) || 0)));
+        const clamp01 = v => Math.max(0, Math.min(1, Number(v) || 0));
+        return {
+          id: String(c.id || 'CMP-0000').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20),
+          title: redactPii(String(c.title || 'Untitled Appeal').slice(0, 140)).redacted,
+          hospital: redactPii(String(c.hospital || 'Unknown Hospital').slice(0, 140)).redacted,
+          target,
+          raised,
+          script: VALID_SCRIPT.has(c.script) ? c.script : 'bangla',
+          status: VALID_STATUS.has(c.status) ? c.status : 'review',
+          reuse: clamp01(c.reuse),
+          redirect: clamp01(c.redirect),
+          mismatch: clamp01(c.mismatch),
+          velocity: clamp01(c.velocity),
+          sybilMode: VALID_SYBIL.has(c.sybilMode) ? c.sybilMode : 'none',
+          sybilK: Math.max(0, Math.min(15, parseInt(c.sybilK, 10) || 0)),
+          digest: String(c.digest || '').replace(/[^a-fA-F0-9]/g, '').slice(0, 64) || '0000000000000000',
+          isSample: Boolean(c.isSample)
+        };
+      }
+
+      function sanitizeAuditEntry(a) {
+        if (!a || typeof a !== 'object') return null;
+        return {
+          time: String(a.time || '--:--').replace(/[^0-9:]/g, '').slice(0, 8),
+          actor: redactPii(String(a.actor || 'System').slice(0, 32)).redacted,
+          event: redactPii(String(a.event || '').slice(0, 160)).redacted,
+          campaign: String(a.campaign || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20),
+          digest: String(a.digest || '').replace(/[^0-9a-fA-Fx.]/g, '').slice(0, 24),
+          rail: a.rail ? String(a.rail).slice(0, 24) : 'bKash / Nagad',
+          maskedMfs: a.maskedMfs ? String(a.maskedMfs).slice(0, 20) : '017**-***900'
+        };
+      }
+
       // ===== SHARED IN-MEMORY PLATFORM STATE ACROSS ALL 4 ROLES =====
       const seenImageHashes = [];
       const campaigns = [
         {
-          id: 'CMP-1041', title: 'Pediatric Leukemia Care — Baby Tanvir', hospital: 'Bangabandhu Sheikh Mujib Medical University',
+          id: 'CMP-1041', title: 'Pediatric Leukemia Care (Sample Case A)', hospital: 'Bangabandhu Sheikh Mujib Medical University', isSample: true,
           target: 400000, raised: 274000, script: 'bangla', status: 'approved',
           reuse: 0.12, redirect: 0.080, mismatch: 0.14, velocity: 0.10, sybilMode: 'none', sybilK: 0,
           digest: '9f4a21c8e70b4d12'
         },
         {
-          id: 'CMP-1042', title: 'Renal Dialysis Appeal — Karim Uddin', hospital: 'Chattogram Medical College Hospital',
+          id: 'CMP-1042', title: 'Renal Dialysis Support (Sample Case B)', hospital: 'Chattogram Medical College Hospital', isSample: true,
           target: 180000, raised: 42000, script: 'latin', status: 'review',
           reuse: 0.42, redirect: 0.360, mismatch: 0.62, velocity: 0.35, sybilMode: 'none', sybilK: 0,
           digest: '4c82d1a07b119e3f'
         },
         {
-          id: 'CMP-1043', title: 'Urgent ICU Fund — Unknown Clinic Redirect', hospital: 'Unverified Private Clinic, Dhaka',
+          id: 'CMP-1043', title: 'Unverified ICU Appeal (Sample Case C: Clinic Redirect)', hospital: 'Unverified Private Clinic, Dhaka', isSample: true,
           target: 550000, raised: 0, script: 'bangla', status: 'flagged',
           reuse: 0.82, redirect: 0.995, mismatch: 0.74, velocity: 0.68, sybilMode: 'forged', sybilK: 10,
           digest: 'e17b09f34a62c801'
@@ -996,12 +1598,22 @@
       ];
 
       const auditLog = [
-        { time: '09:12', actor: 'Fundraiser', event: 'Campaign & bill hash submitted', campaign: 'CMP-1041', digest: '0x9f4a21c8...4d12' },
-        { time: '09:14', actor: 'Moderator', event: 'MoNCE-Tri v3 Auto-approve anchored', campaign: 'CMP-1041', digest: '0x3b8c77a1...90e4' },
-        { time: '09:30', actor: 'Donor', event: 'bKash BDT 5,000 escrow deposit', campaign: 'CMP-1041', digest: '0x71d9f02a...c318' },
-        { time: '10:05', actor: 'Moderator', event: 'Sybil forged-link attack blocked (10 links)', campaign: 'CMP-1043', digest: '0xe17b09f3...c801' }
+        { time: '09:12', actor: 'Fundraiser', event: 'Campaign & bill hash submitted', campaign: 'CMP-1041', digest: '0x9f4a21c8...4d12', rail: 'Hospital Escrow', maskedMfs: '017**-***900' },
+        { time: '09:14', actor: 'Moderator', event: 'MoNCE-Tri v3 Auto-approve anchored', campaign: 'CMP-1041', digest: '0x3b8c77a1...90e4', rail: 'Polygon PoS', maskedMfs: '017**-***900' },
+        { time: '09:30', actor: 'Donor', event: 'bKash ৳5,000 escrow deposit', campaign: 'CMP-1041', digest: '0x71d9f02a...c318', rail: 'bKash', maskedMfs: '017**-***412' },
+        { time: '10:05', actor: 'Moderator', event: 'Sybil forged-link attack blocked (10 links)', campaign: 'CMP-1043', digest: '0xe17b09f3...c801', rail: 'AttestationGuard', maskedMfs: '018**-***301' }
       ];
 
+      const multisigState = {
+        campaignId: 'CMP-1041',
+        trancheBdt: 120000,
+        released: false,
+        signers: { hospital: null, ngo: null, platform: null }
+      };
+
+      const filterState = { donorQuery: '', donorTab: 'all', modQuery: '', modTab: 'all' };
+      const donorSelectedAmt = {};
+      const donorSelectedRail = {};
       let selectedCaseId = 'CMP-1042';
       const modState = { reuse: 0.42, redirect: 0.360, mismatch: 0.62, velocity: 0.35, script: 'latin', sybilMode: 'none', sybilK: 0 };
 
@@ -1019,19 +1631,66 @@
         return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
 
-      let pushAudit = function (actor, event, campaign, digest) {
-        auditLog.unshift({ time: nowHHMM(), actor, event, campaign, digest: '0x' + digest.slice(0, 8) + '...' + digest.slice(-4) });
-        renderAuditLedger();
-        updateBadges();
-      }
-
       function updateBadges() {
         const pending = campaigns.filter(c => c.status !== 'approved').length;
         document.getElementById('modQueueBadge').textContent = String(pending);
         document.getElementById('auditCountBadge').textContent = String(auditLog.length);
       }
 
-      // ===== ROLE SWITCHING & SUBTABS =====
+      const STORAGE_KEY = 'aastha_v030_workspace_v2';
+      function saveWorkspace() {
+        try {
+          const safeCamps = campaigns.map(sanitizeCampaign).filter(Boolean).slice(0, 100);
+          const safeAudit = auditLog.map(sanitizeAuditEntry).filter(Boolean).slice(0, 100);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ campaigns: safeCamps, auditLog: safeAudit, multisigState }));
+        } catch (_) {}
+      }
+
+      function loadWorkspace() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.campaigns) && parsed.campaigns.length) {
+            const clean = parsed.campaigns.map(sanitizeCampaign).filter(Boolean).slice(0, 100);
+            if (clean.length) { campaigns.length = 0; clean.forEach(c => campaigns.push(c)); }
+          }
+          if (Array.isArray(parsed.auditLog) && parsed.auditLog.length) {
+            const cleanA = parsed.auditLog.map(sanitizeAuditEntry).filter(Boolean).slice(0, 100);
+            if (cleanA.length) { auditLog.length = 0; cleanA.forEach(a => auditLog.push(a)); }
+          }
+          if (parsed.multisigState && typeof parsed.multisigState === 'object') {
+            multisigState.released = Boolean(parsed.multisigState.released);
+            ['hospital', 'ngo', 'platform'].forEach(k => {
+              const s = parsed.multisigState.signers && parsed.multisigState.signers[k];
+              if (s && typeof s.sig === 'string' && typeof s.ts === 'string') {
+                multisigState.signers[k] = { sig: s.sig.replace(/[^a-fA-F0-9]/g, '').slice(0, 64), ts: s.ts.slice(0, 8) };
+              }
+            });
+          }
+        } catch (_) {}
+      }
+
+      function pushAudit(actor, event, campaign, digest, meta = {}) {
+        const cleanHex = String(digest || randomHex(8)).replace(/[^a-fA-F0-9]/g, '') || randomHex(8);
+        const entry = sanitizeAuditEntry({
+          time: nowHHMM(),
+          actor,
+          event,
+          campaign,
+          digest: '0x' + cleanHex.slice(0, 8) + '...' + cleanHex.slice(-4),
+          rail: meta.rail || 'Polygon PoS',
+          maskedMfs: meta.maskedMfs || '017**-***900'
+        });
+        if (!entry) return;
+        auditLog.unshift(entry);
+        if (auditLog.length > 100) auditLog.pop();
+        renderAuditLedger();
+        updateBadges();
+        saveWorkspace();
+      }
+
+      // ===== ROLE SWITCHING, SAFE HASH ROUTING & ARIA SUBTABS =====
       const roleBtns = document.querySelectorAll('.role-btn');
       const roleViews = {
         donor: document.getElementById('role-donor'),
@@ -1040,27 +1699,95 @@
         auditor: document.getElementById('role-auditor')
       };
 
-      let switchRole = function (role) {
-        roleBtns.forEach(b => b.classList.toggle('active', b.dataset.role === role));
+      function switchRole(role, updateHash = true) {
+        if (!VALID_ROLES.has(role)) return;
+        roleBtns.forEach(b => { const on = b.dataset.role === role; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
         Object.keys(roleViews).forEach(k => roleViews[k].classList.toggle('active', k === role));
+        if (updateHash) {
+          try { if (window.location.hash !== '#' + role) history.replaceState(null, '', '#' + role); } catch (_) {}
+        }
       }
 
       roleBtns.forEach(b => b.addEventListener('click', () => switchRole(b.dataset.role)));
       document.getElementById('brandHome').addEventListener('click', (e) => { e.preventDefault(); switchRole('donor'); });
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '').replace('#', '');
+        if (VALID_ROLES.has(h)) switchRole(h, false);
+      });
 
       document.querySelectorAll('[data-modtab]').forEach(b => b.addEventListener('click', () => {
         const k = b.dataset.modtab;
-        document.querySelectorAll('[data-modtab]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-modtab]').forEach(x => {
+          const active = x === b;
+          x.classList.toggle('active', active);
+          x.setAttribute('aria-selected', String(active));
+        });
         document.getElementById('mod-triage').classList.toggle('active', k === 'triage');
         document.getElementById('mod-rx').classList.toggle('active', k === 'rx');
       }));
 
       document.querySelectorAll('[data-audtab]').forEach(b => b.addEventListener('click', () => {
         const k = b.dataset.audtab;
-        document.querySelectorAll('[data-audtab]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-audtab]').forEach(x => {
+          const active = x === b;
+          x.classList.toggle('active', active);
+          x.setAttribute('aria-selected', String(active));
+        });
         document.getElementById('aud-ledger').classList.toggle('active', k === 'ledger');
         document.getElementById('aud-bench').classList.toggle('active', k === 'bench');
       }));
+
+      // ===== EN / BANGLA LANGUAGE TOGGLE =====
+      const I18N = {
+        en: {
+          'nav.donor': 'Donor',
+          'nav.fundraiser': 'Fundraiser',
+          'nav.moderator': 'Moderator',
+          'nav.auditor': 'Auditor',
+          'hero.donor.title': 'Verify before you donate. Track every taka after you give.',
+          'hero.donor.sub': 'Scan an external Facebook or WhatsApp medical post before sending money, or donate to verified Bangladeshi appeals backed by milestone escrow and cryptographic hospital receipts.',
+          'hero.fundraiser.title': 'Submit a medical appeal with verifiable clinical evidence.',
+          'hero.fundraiser.sub': 'Upload a real hospital estimate and handwritten prescription. Aastha hashes your documents locally, redacts personal NID and phone numbers, and routes your case straight into the live Moderator queue.',
+          'hero.moderator.title': 'Review appeals with monotonic risk guarantees and clinical OCR gating.',
+          'hero.moderator.sub': 'Inspect queued appeals (including any case just submitted by a Fundraiser), test Sybil forged-link resistance in real time, and verify handwritten prescriptions with CW-ALG v3.',
+          'hero.auditor.title': 'Audit every escrow milestone, receipt hash, and system benchmark.',
+          'hero.auditor.sub': 'Inspect the tamper-evident event log written by Fundraiser, Moderator, and Donor actions in this session, simulate 2-of-3 multi-sig disbursements, and verify v0.3.0-rc1 benchmark proofs.',
+          'filter.donorPlaceholder': 'Search campaign, hospital, or CMP ID...',
+          'filter.modPlaceholder': 'Filter queue by title, hospital, or ID...'
+        },
+        bn: {
+          'nav.donor': 'দাতা',
+          'nav.fundraiser': 'আবেদনকারী',
+          'nav.moderator': 'মডারেটর',
+          'nav.auditor': 'অডিটর',
+          'hero.donor.title': 'অনুদানের আগে যাচাই করুন, প্রতিটি টাকার হিসাব জানুন।',
+          'hero.donor.sub': 'টাকা পাঠানোর আগে ফেসবুক বা হোয়াটসঅ্যাপের চিকিৎসা আবেদন যাচাই করুন, অথবা মাইলস্টোন এসক্রো ও ক্রিপ্টোগ্রাফিক হাসপাতালের রসিদসহ অনুমোদিত তহবিলে অনুদান দিন।',
+          'hero.fundraiser.title': 'যাচাইযোগ্য চিকিৎসাপত্রসহ সাহায্যের আবেদন জমা দিন।',
+          'hero.fundraiser.sub': 'হাসপাতালের বিল ও হাতে লেখা প্রেসক্রিপশন আপলোড করুন। আস্থা আপনার ডিভাইসেই হ্যাশ তৈরি করে, ব্যক্তিগত এনআইডি ও ফোন নম্বর গোপন রেখে সরাসরি মডারেটর কিউতে পাঠায়।',
+          'hero.moderator.title': 'মনোটোনিক ঝুঁকি নিশ্চয়তা ও ক্লিনিক্যাল ওসিআর যাচাইয়ে আবেদন পর্যালোচনা করুন।',
+          'hero.moderator.sub': 'জমা পড়া আবেদনগুলো পরীক্ষা করুন, রিয়েল-টাইমে সিবিল ভুয়া লিংক প্রতিরোধ যাচাই করুন এবং CW-ALG v3 দিয়ে হাতে লেখা প্রেসক্রিপশন মিলিয়ে দেখুন।',
+          'hero.auditor.title': 'প্রতিটি এসক্রো ধাপ, রসিদ হ্যাশ ও সিস্টেম বেঞ্চমার্ক নিরীক্ষা করুন।',
+          'hero.auditor.sub': 'এই সেশনের প্রতিটি লেনদেন ও অনুমোদনের অপরিবর্তনীয় লগ দেখুন, ২-অফ-৩ মাল্টি-সিগ ছাড়করণ পরীক্ষা করুন এবং v0.3.0-rc1 বেঞ্চমার্ক প্রমাণ যাচাই করুন।',
+          'filter.donorPlaceholder': 'ক্যাম্পেইন, হাসপাতাল বা CMP আইডি খুঁজুন...',
+          'filter.modPlaceholder': 'শিরোনাম, হাসপাতাল বা আইডি দিয়ে খুঁজুন...'
+        }
+      };
+
+      function applyLanguage(lang) {
+        const cur = I18N[lang] ? lang : 'en';
+        document.documentElement.lang = cur;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const val = I18N[cur][el.dataset.i18n];
+          if (val) el.textContent = val;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const val = I18N[cur][el.dataset.i18nPlaceholder];
+          if (val) el.placeholder = val;
+        });
+        document.querySelectorAll('[data-lang]').forEach(b => { const on = b.dataset.lang === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+        try { localStorage.setItem('aastha_lang', cur); } catch (_) {}
+      }
+      document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
 
       // ===== CRYPTO & IMAGE HASHING ENGINE (CLIENT-SIDE REAL TIME) =====
       async function sha256Hex(buffer) {
@@ -1071,7 +1798,7 @@
         let h = 2166136261;
         const view = new Uint8Array(buffer);
         for (let i = 0; i < view.length; i++) { h ^= view[i]; h = Math.imul(h, 16777619); }
-        return ('00000000' + (h >>> 0).toString(16)).slice(-8) + 'a8f1092c';
+        return ('00000000' + (h >>> 0).toString(16)).slice(-8) + randomHex(4);
       }
 
       function computeImageDHashAndSnr(img) {
@@ -1106,6 +1833,7 @@
       }
 
       function hammingSim(b1, b2) {
+        if (!b1.length || b1.length !== b2.length) return 0;
         let s = 0; for (let i = 0; i < b1.length; i++) if (b1[i] === b2[i]) s++;
         return s / b1.length;
       }
@@ -1120,52 +1848,363 @@
         input.addEventListener('change', () => { if (input.files && input.files[0]) fn(input.files[0]); });
       }
 
-      function analyzePii(text) {
-        const hasBangla = /[\u0980-\u09FF]/.test(text);
-        const phones = text.match(/(?:\+?88)?01[3-9]\d{2}[-\s]?\d{6}/g) || [];
-        const nids = text.match(/\b\d{10}(?:\d{3}|\d{7})?\b/g) || [];
-        return { hasBangla, phones: phones.length, nids: nids.length };
+      // ===== VERIFIED ESCROW RECEIPT MODAL =====
+      async function openEscrowReceipt(payload) {
+        const modal = document.getElementById('escrowReceiptModal');
+        const fullHash = payload.fullHash && payload.fullHash.length === 64
+          ? payload.fullHash
+          : await sha256Hex(new TextEncoder().encode([payload.campaignId, payload.event, payload.digest, payload.time].join('|')));
+
+        const rows = [
+          ['Campaign', payload.campaignId + ': ' + payload.title],
+          ['Event', payload.event],
+          ['Payment Rail', (payload.rail || 'bKash / Nagad') + ' (' + (payload.maskedMfs || maskMfsNumber()) + ')'],
+          ['Amount / Pool', payload.amountText || 'Milestone escrow anchored'],
+          ['Actor & Time', payload.actor + ' at ' + payload.time],
+          ['Ledger Anchor', payload.ledger || 'Polygon PoS (EIP-712)']
+        ];
+
+        document.getElementById('rcptMetaGrid').innerHTML = rows
+          .map(([k, v]) => '<div class="receipt-k">' + escapeHtml(k) + '</div><div class="receipt-v">' + escapeHtml(v) + '</div>')
+          .join('');
+        document.getElementById('rcptFullHash').textContent = '0x' + fullHash;
+
+        modal.dataset.copyPayload = [
+          'Project Aastha Verified Escrow Receipt',
+          ...rows.map(([k, v]) => k + ': ' + v),
+          'SHA-256: 0x' + fullHash
+        ].join('\n');
+
+        modal.hidden = false;
+        document.getElementById('btnCopyReceipt').focus();
       }
 
-      // ===== ROLE 1: DONOR (TrustScan + Live BDT Donations) =====
+      function closeEscrowReceipt() {
+        document.getElementById('escrowReceiptModal').hidden = true;
+      }
+      document.getElementById('btnCloseReceipt').addEventListener('click', closeEscrowReceipt);
+      document.getElementById('escrowReceiptModal').addEventListener('click', (e) => {
+        if (e.target.id === 'escrowReceiptModal') closeEscrowReceipt();
+      });
+      document.getElementById('btnCopyReceipt').addEventListener('click', async () => {
+        const text = document.getElementById('escrowReceiptModal').dataset.copyPayload || '';
+        try { await navigator.clipboard.writeText(text); } catch (_) {}
+        showToast('SHA-256 escrow receipt copied to clipboard');
+      });
+      document.getElementById('btnPrintReceipt').addEventListener('click', () => window.print());
+
+      // ===== LIVE HTTPS BACKEND CONNECTOR (SANDBOX-SAFE, OPT-IN ONLY) =====
+      const BACKEND_URL_KEY = 'aastha_v030_https_backend_url';
+      const backend = {
+        mode: 'local',
+        baseUrl: '',
+        token: '',
+        consecutiveFailures: 0,
+        maxFailures: 3,
+        rtts: [],
+        logs: [],
+        liveCount: 0,
+        fallbackCount: 0,
+        controllers: { monce: null, rx: null },
+        timers: { monce: null, rx: null },
+        seq: { monce: 0, rx: 0 }
+      };
+
+      function validateHttpsEndpoint(raw) {
+        const trimmed = (raw || '').trim().replace(/\/+$/, '');
+        if (!trimmed) return { ok: false, error: 'Enter an https:// FastAPI URL (e.g., Cloudflare Tunnel or Render).' };
+        let parsed;
+        try { parsed = new URL(trimmed); }
+        catch (_) { return { ok: false, error: 'Invalid URL syntax.' }; }
+        if (parsed.protocol !== 'https:') {
+          return { ok: false, error: 'Blocked: only https:// endpoints are allowed (http:// is disabled for sandbox safety).' };
+        }
+        const host = parsed.hostname.toLowerCase();
+        const blockedHost =
+          host === 'localhost' || host === '0.0.0.0' || host === '::1' || host === '[::1]' ||
+          host.endsWith('.local') || host.endsWith('.internal') ||
+          /^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host) ||
+          /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) || /^169\.254\./.test(host);
+        if (blockedHost) {
+          return { ok: false, error: 'Blocked: localhost and private LAN hosts are disallowed. Use a public HTTPS tunnel (trycloudflare.com or onrender.com).' };
+        }
+        return { ok: true, url: parsed.origin + parsed.pathname.replace(/\/+$/, '') };
+      }
+
+      function percentile(arr, p) {
+        if (!arr.length) return null;
+        const sorted = [...arr].sort((a, b) => a - b);
+        const idx = Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1);
+        return Math.round(sorted[idx]);
+      }
+
+      function recordTelemetry(endpoint, ok, rttMs, detail) {
+        if (ok) {
+          backend.liveCount++;
+          backend.consecutiveFailures = 0;
+          backend.rtts.push(rttMs);
+          if (backend.rtts.length > 20) backend.rtts.shift();
+        } else {
+          backend.fallbackCount++;
+          backend.consecutiveFailures++;
+        }
+        backend.logs.unshift({
+          time: nowHHMM(), endpoint, ok,
+          rtt: rttMs != null ? Math.round(rttMs) + ' ms' : '-',
+          detail
+        });
+        if (backend.logs.length > 20) backend.logs.pop();
+        if (!ok && backend.mode === 'connected' && backend.consecutiveFailures >= backend.maxFailures) {
+          backend.mode = navigator.onLine === false ? 'offline' : 'degraded';
+          showToast('Live HTTPS backend unreachable: switched to automatic browser-native fallback');
+        }
+        renderConnectorUI();
+      }
+
+      function renderConnectorUI() {
+        const trigger = document.getElementById('btnOpenConnector');
+        const statusText = document.getElementById('connStatusText');
+        const rttBadge = document.getElementById('connRttBadge');
+        const modePill = document.getElementById('drawerModePill');
+        const btnDisc = document.getElementById('btnDisconnectBackend');
+
+        trigger.dataset.state = backend.mode;
+        btnDisc.disabled = backend.mode === 'local';
+
+        const lastRtt = backend.rtts.length ? Math.round(backend.rtts[backend.rtts.length - 1]) : null;
+        const p50 = percentile(backend.rtts, 50);
+        const p95 = percentile(backend.rtts, 95);
+
+        if (backend.mode === 'connected') {
+          statusText.textContent = 'Live HTTPS';
+          rttBadge.textContent = lastRtt != null ? lastRtt + ' ms' : 'Connected';
+          modePill.className = 'pill pill-ok';
+          modePill.textContent = 'Connected (v0.3.0-rc1)';
+        } else if (backend.mode === 'connecting') {
+          statusText.textContent = 'Connecting...';
+          rttBadge.textContent = '...';
+          modePill.className = 'pill pill-warn';
+          modePill.textContent = 'Probing HTTPS';
+        } else if (backend.mode === 'offline' || backend.mode === 'degraded') {
+          statusText.textContent = 'Fallback (Local)';
+          rttBadge.textContent = backend.mode === 'offline' ? 'Offline' : 'Degraded';
+          modePill.className = 'pill pill-bad';
+          modePill.textContent = backend.mode === 'offline' ? 'Offline (Local fallback)' : 'Degraded (Local fallback)';
+        } else {
+          statusText.textContent = 'Browser-native';
+          rttBadge.textContent = '0 ms';
+          modePill.className = 'pill pill-warn';
+          modePill.textContent = 'Browser-native';
+        }
+
+        document.getElementById('telLastRtt').textContent = lastRtt != null ? lastRtt + ' ms' : '-';
+        document.getElementById('telPercentiles').textContent = (p50 != null && p95 != null) ? (p50 + ' / ' + p95 + ' ms') : '-';
+        document.getElementById('telCounts').textContent = backend.liveCount + ' / ' + backend.fallbackCount;
+
+        const isLive = backend.mode === 'connected';
+        const epMonce = document.getElementById('epMonceStatus');
+        const epRx = document.getElementById('epRxStatus');
+        epMonce.className = 'pill ' + (isLive ? 'pill-ok' : 'pill-warn');
+        epMonce.textContent = isLive ? 'Live HTTPS' : 'Local';
+        epRx.className = 'pill ' + (isLive ? 'pill-ok' : 'pill-warn');
+        epRx.textContent = isLive ? 'Live HTTPS' : 'Local';
+
+        const logBox = document.getElementById('telemetryLogList');
+        logBox.textContent = '';
+        if (!backend.logs.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'padding:12px; color:var(--ink-faint); text-align:center;';
+          empty.textContent = 'No remote requests yet. Running 100% browser-native.';
+          logBox.appendChild(empty);
+          return;
+        }
+        backend.logs.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'telemetry-log-row';
+          const c1 = document.createElement('span'); c1.textContent = item.time; c1.style.color = 'var(--ink-faint)';
+          const c2 = document.createElement('span'); c2.textContent = item.endpoint; c2.style.overflow = 'hidden'; c2.style.textOverflow = 'ellipsis';
+          const c3 = document.createElement('span'); c3.textContent = item.rtt; c3.style.textAlign = 'right';
+          const c4 = document.createElement('span');
+          c4.className = 'pill ' + (item.ok ? 'pill-ok' : 'pill-warn');
+          c4.textContent = item.ok ? 'LIVE' : 'LOCAL';
+          c4.title = item.detail || '';
+          row.append(c1, c2, c3, c4);
+          logBox.appendChild(row);
+        });
+      }
+
+      async function fetchBackendJson(path, payload, { timeoutMs = 5000, slot = null } = {}) {
+        if (navigator.onLine === false) throw new Error('Browser offline');
+        if (slot && backend.controllers[slot]) backend.controllers[slot].abort();
+        const ctrl = new AbortController();
+        if (slot) backend.controllers[slot] = ctrl;
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        if (backend.token) headers['Authorization'] = 'Bearer ' + backend.token;
+        const t0 = performance.now();
+        try {
+          const res = await fetch(backend.baseUrl + path, {
+            method: payload ? 'POST' : 'GET',
+            mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+            headers, body: payload ? JSON.stringify(payload) : undefined, signal: ctrl.signal
+          });
+          const rttMs = performance.now() - t0;
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const serverMs = Number(data?.latency_ms ?? res.headers.get('X-Process-Time-Ms'));
+          return { data, rttMs, serverMs: Number.isFinite(serverMs) ? serverMs : null };
+        } finally {
+          clearTimeout(timer);
+          if (slot && backend.controllers[slot] === ctrl) backend.controllers[slot] = null;
+        }
+      }
+
+      async function connectBackend() {
+        const errBox = document.getElementById('backendErrorBox');
+        errBox.classList.remove('show');
+        const check = validateHttpsEndpoint(document.getElementById('backendUrlInput').value);
+        if (!check.ok) { errBox.textContent = check.error; errBox.classList.add('show'); return; }
+        backend.baseUrl = check.url;
+        backend.token = document.getElementById('backendTokenInput').value.trim();
+        backend.mode = 'connecting';
+        backend.consecutiveFailures = 0;
+        renderConnectorUI();
+        try {
+          let probe;
+          try {
+            probe = await fetchBackendJson('/health', null, { timeoutMs: 4000 });
+            recordTelemetry('/health', true, probe.rttMs, 'Connected');
+          } catch (_) {
+            probe = await fetchBackendJson('/v2/triage/monce-tri', {
+              case_id: selectedCaseId, reuse: modState.reuse, redirect: modState.redirect,
+              mismatch: modState.mismatch, velocity: modState.velocity,
+              script: modState.script, sybil_mode: modState.sybilMode, sybil_k: modState.sybilK
+            }, { timeoutMs: 4500 });
+            recordTelemetry('/v2/triage/monce-tri', true, probe.rttMs, 'Probe OK');
+          }
+          backend.mode = 'connected';
+          try { localStorage.setItem(BACKEND_URL_KEY, backend.baseUrl); } catch (_) {}
+          renderConnectorUI();
+          showToast('Connected to live HTTPS backend (' + Math.round(probe.rttMs) + ' ms)');
+          computeRisk();
+          updateRx();
+        } catch (err) {
+          backend.mode = 'local';
+          recordTelemetry('connect', false, null, err.message || 'Connection failed');
+          errBox.textContent = 'Could not reach HTTPS endpoint (' + (err.name === 'AbortError' ? 'timeout' : err.message) + '). Verify CORS allows this origin and the tunnel is live. Continuing in browser-native mode.';
+          errBox.classList.add('show');
+          renderConnectorUI();
+        }
+      }
+
+      function disconnectBackend() {
+        if (backend.controllers.monce) backend.controllers.monce.abort();
+        if (backend.controllers.rx) backend.controllers.rx.abort();
+        clearTimeout(backend.timers.monce);
+        clearTimeout(backend.timers.rx);
+        backend.mode = 'local';
+        backend.token = '';
+        document.getElementById('backendTokenInput').value = '';
+        renderConnectorUI();
+        computeRisk();
+        updateRx();
+        showToast('Disconnected: running 100% browser-native engine');
+      }
+
+      function setDrawerOpen(open) {
+        const drawer = document.getElementById('backendDrawer');
+        const backdrop = document.getElementById('backendBackdrop');
+        const trigger = document.getElementById('btnOpenConnector');
+        if (open) {
+          drawer.hidden = false;
+          requestAnimationFrame(() => { drawer.classList.add('open'); backdrop.classList.add('open'); });
+          trigger.setAttribute('aria-expanded', 'true');
+          document.getElementById('backendUrlInput').focus();
+        } else {
+          drawer.classList.remove('open');
+          backdrop.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+          setTimeout(() => { if (!drawer.classList.contains('open')) drawer.hidden = true; }, 220);
+        }
+      }
+      document.getElementById('btnOpenConnector').addEventListener('click', () => setDrawerOpen(true));
+      document.getElementById('btnCloseConnector').addEventListener('click', () => setDrawerOpen(false));
+      document.getElementById('backendBackdrop').addEventListener('click', () => setDrawerOpen(false));
+      document.getElementById('btnConnectBackend').addEventListener('click', connectBackend);
+      document.getElementById('btnDisconnectBackend').addEventListener('click', disconnectBackend);
+      document.getElementById('btnClearTelemetry').addEventListener('click', () => {
+        backend.logs.length = 0; backend.rtts.length = 0; backend.liveCount = 0; backend.fallbackCount = 0;
+        renderConnectorUI();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('escrowReceiptModal').hidden) closeEscrowReceipt();
+          if (!document.getElementById('backendDrawer').hidden) setDrawerOpen(false);
+        }
+      });
+      window.addEventListener('offline', () => {
+        if (backend.mode === 'connected') {
+          backend.mode = 'offline';
+          renderConnectorUI();
+          showToast('Network offline: fell back to browser-native engine');
+        }
+      });
+      window.addEventListener('online', () => {
+        if (backend.mode === 'offline' && backend.baseUrl) showToast('Network restored: open Live HTTPS Connector to reconnect');
+      });
+
+      // ===== ROLE 1: DONOR (TrustScan + Inline Escrow Checkout + Search/Filter) =====
       let donorReuseScore = 0.14;
       let donorDigest = 'c91e04b27a881f3d';
 
       wireDrop(document.getElementById('donorDropzone'), document.getElementById('donorFileInput'), async (file) => {
-        const buf = await file.arrayBuffer();
-        const hex = await sha256Hex(buf);
-        donorDigest = hex.slice(0, 16);
-        document.getElementById('donorPreview').classList.add('show');
-        document.getElementById('donorFileName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
-        const thumb = document.getElementById('donorThumb');
-        if (file.type.startsWith('image/')) {
-          const url = URL.createObjectURL(file);
-          thumb.style.display = 'block'; thumb.src = url;
-          const img = new Image();
-          img.onload = () => {
-            const { bits } = computeImageDHashAndSnr(img);
-            let maxSim = 0.12;
-            for (const prev of seenImageHashes) maxSim = Math.max(maxSim, hammingSim(bits, prev.bits));
-            seenImageHashes.push({ name: file.name, bits, hex });
-            donorReuseScore = maxSim >= 0.85 ? Number(maxSim.toFixed(2)) : 0.14;
-            document.getElementById('donorFileHash').textContent = 'SHA-256: ' + hex.slice(0, 14) + '... · ' + (maxSim >= 0.85 ? 'Duplicate photo match (' + Math.round(maxSim * 100) + '%)' : 'Unique photo');
-            URL.revokeObjectURL(url);
-          };
-          img.src = url;
-        } else {
-          thumb.style.display = 'none';
-          document.getElementById('donorFileHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '...';
-        }
+        const zone = document.getElementById('donorDropzone');
+        if (file.size > MAX_UPLOAD_BYTES) { showToast('File exceeds 10 MB limit. Upload a smaller image or PDF.'); return; }
+        const isImg = ALLOWED_IMG.has(file.type);
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isImg && !isPdf) { showToast('Please upload a JPG, PNG, WebP image or PDF.'); return; }
+        zone.classList.add('is-loading');
+        try {
+          const buf = await file.arrayBuffer();
+          const hex = await sha256Hex(buf);
+          donorDigest = hex.slice(0, 16);
+          document.getElementById('donorPreview').classList.add('show');
+          document.getElementById('donorFileName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+          const thumb = document.getElementById('donorThumb');
+          if (isImg) {
+            const url = URL.createObjectURL(file);
+            thumb.style.display = 'block'; thumb.src = url;
+            const img = new Image();
+            img.onload = () => {
+              setTimeout(() => {
+                const { bits } = computeImageDHashAndSnr(img);
+                let maxSim = 0.12;
+                for (const prev of seenImageHashes) maxSim = Math.max(maxSim, hammingSim(bits, prev.bits));
+                seenImageHashes.push({ bits, hex });
+                donorReuseScore = maxSim >= 0.85 ? Number(maxSim.toFixed(2)) : 0.14;
+                document.getElementById('donorFileHash').textContent = 'SHA-256: ' + hex.slice(0, 14) + '... | ' + (maxSim >= 0.85 ? 'Duplicate photo match (' + Math.round(maxSim * 100) + '%)' : 'Unique photo');
+                zone.classList.remove('is-loading');
+              }, 0);
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); thumb.src = BLANK_IMG; zone.classList.remove('is-loading'); showToast('Invalid image file'); };
+            img.src = url;
+          } else {
+            thumb.style.display = 'none';
+            document.getElementById('donorFileHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '...';
+            zone.classList.remove('is-loading');
+          }
+        } catch (_) { zone.classList.remove('is-loading'); }
       });
 
       document.getElementById('donorScanText').addEventListener('input', (e) => {
+        document.getElementById('donorScanError').classList.remove('show');
         const box = document.getElementById('donorPiiBox');
         if (!e.target.value.trim()) { box.classList.remove('show'); return; }
-        const p = analyzePii(e.target.value);
+        const p = redactPii(e.target.value);
         const parts = ['Script: ' + (p.hasBangla ? 'Bangla' : 'Latin')];
         if (p.phones) parts.push(p.phones + ' BD MFS number(s) masked');
         if (p.nids) parts.push(p.nids + ' NID(s) redacted');
-        box.textContent = parts.join(' · ');
+        box.textContent = parts.join(' | ');
         box.classList.add('show');
       });
 
@@ -1178,118 +2217,235 @@
 
       document.getElementById('btnRunTrustScan').addEventListener('click', () => {
         const txt = document.getElementById('donorScanText').value.trim();
+        const hasFile = document.getElementById('donorPreview').classList.contains('show');
+        const err = document.getElementById('donorScanError');
+        if (!txt && !hasFile) {
+          err.textContent = 'Paste a social media post or attach a bill image before running TrustScan.';
+          err.classList.add('show');
+          document.getElementById('donorScanText').focus();
+          return;
+        }
+        err.classList.remove('show');
         const urgentFlag = /urgent|immediately|today only|personal bkash|জরুরি/i.test(txt);
         const score = Math.min(0.96, 0.10 + donorReuseScore * 0.55 + (urgentFlag ? 0.28 : 0.06));
         const titleEl = document.getElementById('donorScanTitle');
         const sumEl = document.getElementById('donorScanSummary');
         if (score >= 0.64) {
-          titleEl.textContent = 'High concern (' + score.toFixed(2) + ') — Do not send direct personal transfer';
+          titleEl.textContent = 'High risk (' + score.toFixed(2) + '): Do not send money to a personal account.';
           titleEl.style.color = 'var(--crimson)';
-          sumEl.textContent = 'Detected high-risk urgency/reuse indicators. Recommend waiting for Aastha hospital verification before donating.';
+          sumEl.textContent = 'Detected high-risk urgency or reuse indicators. Wait for Aastha hospital verification before donating.';
         } else if (score >= 0.28) {
-          titleEl.textContent = 'Review required (' + score.toFixed(2) + ') — Partial verification';
+          titleEl.textContent = 'Needs verification (' + score.toFixed(2) + '): Wait for hospital bill confirmation.';
           titleEl.style.color = 'var(--amber)';
-          sumEl.textContent = 'Some claim details need hospital bill cross-checking by a human moderator.';
+          sumEl.textContent = 'Some claim details require hospital invoice cross-checking by a human moderator.';
         } else {
-          titleEl.textContent = 'Low concern (' + score.toFixed(2) + ') — Consistent appeal signals';
+          titleEl.textContent = 'No red flags found (' + score.toFixed(2) + '): Signals match a genuine appeal.';
           titleEl.style.color = 'var(--emerald-ink)';
           sumEl.textContent = 'No duplicate document match or payment-redirect anomalies detected (digest ' + donorDigest.slice(0, 10) + ').';
         }
         showToast('TrustScan completed in real time');
       });
 
+      function matchesQuery(camp, q) {
+        if (!q) return true;
+        const needle = q.trim().toLowerCase();
+        return (camp.id + ' ' + camp.title + ' ' + camp.hospital).toLowerCase().includes(needle);
+      }
+
+      function getFilteredDonorCampaigns() {
+        return campaigns.filter(c => {
+          if (c.status !== 'approved') return false;
+          if (!matchesQuery(c, filterState.donorQuery)) return false;
+          const pct = c.target > 0 ? (c.raised / c.target) * 100 : 0;
+          if (filterState.donorTab === 'active') return pct < 100;
+          if (filterState.donorTab === 'near') return pct >= 70 && pct < 100;
+          if (filterState.donorTab === 'funded') return pct >= 100;
+          return true;
+        });
+      }
+
       function renderDonorCampaigns() {
-        const approved = campaigns.filter(c => c.status === 'approved');
+        const allApproved = campaigns.filter(c => c.status === 'approved');
+        const totalPool = allApproved.reduce((acc, c) => acc + Number(c.raised || 0), 0);
+        document.getElementById('donorPoolTotal').textContent = 'Escrow pool: ' + formatBDT(totalPool);
+
         const list = document.getElementById('donorCampaignList');
+        if (!allApproved.length) {
+          list.innerHTML = '<div class="empty-state"><strong>No verified campaigns live yet</strong><p>Approve a pending medical appeal in the Moderator workspace to open it for escrow donations.</p><button type="button" class="btn-secondary" id="btnGoModFromEmpty">Open Moderator queue</button></div>';
+          document.getElementById('btnGoModFromEmpty').addEventListener('click', () => switchRole('moderator'));
+          return;
+        }
+        const approved = getFilteredDonorCampaigns();
+        if (!approved.length) {
+          list.innerHTML = '<div class="empty-state"><strong>No matching campaigns</strong><p>Try clearing your search or choosing another status filter.</p></div>';
+          return;
+        }
+
         list.innerHTML = approved.map(c => {
-          const pct = Math.min(100, Math.round((c.raised / c.target) * 100));
+          const target = Math.max(1, Number(c.target) || 1);
+          const raised = Math.max(0, Number(c.raised) || 0);
+          const pct = Math.max(0, Math.min(100, Math.round((raised / target) * 100)));
+          const selAmt = donorSelectedAmt[c.id] || 1000;
+          const selRail = donorSelectedRail[c.id] || 'bKash';
+          const cid = escapeHtml(c.id);
           return '<div class="campaign-row">' +
             '<div class="campaign-head">' +
-              '<div><div class="campaign-name">' + c.title + '</div><div class="campaign-sub">' + c.hospital + ' · ' + c.id + ' · Escrow hash 0x' + c.digest.slice(0, 8) + '</div></div>' +
+              '<div><div class="campaign-name">' + escapeHtml(c.title) + '</div><div class="campaign-sub">' + escapeHtml(c.hospital) + ' (' + cid + ') <span class="hash-chip">0x' + escapeHtml(c.digest.slice(0, 8)) + '</span>' + (c.isSample ? ' <span class="hash-chip">Sandbox sample</span>' : '') + '</div></div>' +
               '<span class="pill pill-ok">Verified escrow</span>' +
             '</div>' +
-            '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:0.83rem;">' +
-              '<span><strong>BDT ' + c.raised.toLocaleString() + '</strong> raised of BDT ' + c.target.toLocaleString() + ' (' + pct + '%)</span>' +
-              '<div class="btn-row">' +
-                '<button type="button" class="btn-secondary" data-donate="' + c.id + '" data-amt="1000">Donate BDT 1,000 (bKash)</button>' +
-                '<button type="button" class="btn-primary" data-donate="' + c.id + '" data-amt="5000">Donate BDT 5,000 (Nagad)</button>' +
+            '<div class="progress-bar" role="progressbar" aria-label="' + escapeHtml(c.title) + ' funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.83rem;">' +
+              '<span><strong>' + formatBDT(raised) + '</strong> raised of ' + formatBDT(target) + ' (' + pct + '%)</span>' +
+              '<button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.78rem;" data-receipt-camp="' + cid + '">View receipt</button>' +
+            '</div>' +
+            '<div class="donate-tray">' +
+              '<div class="donate-controls">' +
+                '<div class="amt-group" role="group" aria-label="Select donation amount">' +
+                  [500, 1000, 5000].map(a =>
+                    '<button type="button" class="amt-chip" data-pick-amt="' + a + '" data-cid="' + cid + '" aria-pressed="' + (selAmt === a) + '">' + formatBDT(a) + '</button>'
+                  ).join('') +
+                  '<select class="rail-select" data-pick-rail="' + cid + '" aria-label="Payment rail">' +
+                    '<option value="bKash"' + (selRail === 'bKash' ? ' selected' : '') + '>bKash</option>' +
+                    '<option value="Nagad"' + (selRail === 'Nagad' ? ' selected' : '') + '>Nagad</option>' +
+                  '</select>' +
+                '</div>' +
+                '<button type="button" class="btn-primary" data-donate="' + cid + '">Send ' + formatBDT(selAmt) + ' to escrow</button>' +
               '</div>' +
+              '<div class="escrow-guarantee"><span>100% locked in hospital milestone escrow.</span><span>৳0 platform fee (sandbox)</span></div>' +
             '</div>' +
           '</div>';
         }).join('');
 
+        list.querySelectorAll('[data-pick-amt]').forEach(btn => btn.addEventListener('click', () => {
+          donorSelectedAmt[btn.dataset.cid] = parseInt(btn.dataset.pickAmt, 10);
+          renderDonorCampaigns();
+        }));
+        list.querySelectorAll('[data-pick-rail]').forEach(sel => sel.addEventListener('change', () => {
+          donorSelectedRail[sel.dataset.pickRail] = sel.value;
+        }));
         list.querySelectorAll('[data-donate]').forEach(btn => btn.addEventListener('click', () => {
           const cid = btn.dataset.donate;
-          const amt = parseInt(btn.dataset.amt, 10);
           const camp = campaigns.find(x => x.id === cid);
           if (!camp) return;
+          const amt = donorSelectedAmt[cid] || 1000;
+          const rail = donorSelectedRail[cid] || 'bKash';
           camp.raised += amt;
-          const randHash = Math.random().toString(16).slice(2) + camp.digest.slice(0, 8);
-          pushAudit('Donor', 'Escrow deposit BDT ' + amt.toLocaleString() + ' anchored', cid, randHash);
+          const randHash = randomHex(8) + camp.digest.slice(0, 8);
+          pushAudit('Donor', rail + ' ' + formatBDT(amt) + ' escrow deposit anchored', cid, randHash, { rail, maskedMfs: maskMfsNumber() });
           renderDonorCampaigns();
-          showToast('BDT ' + amt.toLocaleString() + ' anchored to ' + cid + ' escrow & logged for Auditor');
+          showToast(formatBDT(amt) + ' anchored to ' + cid + ' escrow & logged for Auditor');
+        }));
+        list.querySelectorAll('[data-receipt-camp]').forEach(btn => btn.addEventListener('click', () => {
+          const camp = campaigns.find(x => x.id === btn.dataset.receiptCamp);
+          if (!camp) return;
+          openEscrowReceipt({
+            campaignId: camp.id,
+            title: camp.title,
+            event: 'Verified Milestone Escrow Pool',
+            rail: 'bKash / Nagad Escrow',
+            maskedMfs: maskMfsNumber(),
+            amountText: formatBDT(camp.raised) + ' raised of ' + formatBDT(camp.target),
+            actor: 'Aastha Escrow Contract',
+            time: nowHHMM(),
+            digest: camp.digest
+          });
         }));
       }
 
+      document.getElementById('donorSearchInput').addEventListener('input', (e) => {
+        filterState.donorQuery = e.target.value;
+        renderDonorCampaigns();
+      });
+      document.getElementById('donorFilterPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-dfilter]');
+        if (!pill) return;
+        filterState.donorTab = pill.dataset.dfilter;
+        document.querySelectorAll('[data-dfilter]').forEach(p => {
+          p.classList.toggle('active', p === pill);
+          p.setAttribute('aria-pressed', String(p === pill));
+        });
+        renderDonorCampaigns();
+      });
+
       // ===== ROLE 2: FUNDRAISER (Real Upload + Submit into Live Queue) =====
-      const frState = { billReuse: 0.14, billDigest: 'a21f90c3e7b4410d', rxSnr: 0.88 };
+      const frState = { billReuse: 0.14, billDigest: 'a21f90c3e7b4410d', billUploaded: false, rxSnr: 0.88 };
 
       wireDrop(document.getElementById('frBillDropzone'), document.getElementById('frBillInput'), async (file) => {
-        const buf = await file.arrayBuffer();
-        const hex = await sha256Hex(buf);
-        frState.billDigest = hex.slice(0, 16);
-        document.getElementById('frBillPreview').classList.add('show');
-        document.getElementById('frBillName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
-        const thumb = document.getElementById('frBillThumb');
-        if (file.type.startsWith('image/')) {
-          const url = URL.createObjectURL(file);
-          thumb.style.display = 'block'; thumb.src = url;
-          const img = new Image();
-          img.onload = () => {
-            const { bits } = computeImageDHashAndSnr(img);
-            let maxSim = 0.12;
-            for (const prev of seenImageHashes) maxSim = Math.max(maxSim, hammingSim(bits, prev.bits));
-            seenImageHashes.push({ name: file.name, bits, hex });
-            frState.billReuse = maxSim >= 0.85 ? Number(maxSim.toFixed(2)) : 0.14;
-            document.getElementById('frBillHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '... · ' + (maxSim >= 0.85 ? 'DUPLICATE DETECTED (' + Math.round(maxSim * 100) + '%)' : 'Unique bill registered');
+        const zone = document.getElementById('frBillDropzone');
+        if (file.size > MAX_UPLOAD_BYTES) { showToast('File exceeds 10 MB limit.'); return; }
+        const isImg = ALLOWED_IMG.has(file.type);
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isImg && !isPdf) { showToast('Hospital bill must be JPG, PNG, WebP, or PDF.'); return; }
+        zone.classList.add('is-loading');
+        try {
+          const buf = await file.arrayBuffer();
+          const hex = await sha256Hex(buf);
+          frState.billDigest = hex.slice(0, 16);
+          frState.billUploaded = true;
+          document.getElementById('frBillPreview').classList.add('show');
+          document.getElementById('frBillName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+          const thumb = document.getElementById('frBillThumb');
+          if (isImg) {
+            const url = URL.createObjectURL(file);
+            thumb.style.display = 'block'; thumb.src = url;
+            const img = new Image();
+            img.onload = () => {
+              setTimeout(() => {
+                const { bits } = computeImageDHashAndSnr(img);
+                let maxSim = 0.12;
+                for (const prev of seenImageHashes) maxSim = Math.max(maxSim, hammingSim(bits, prev.bits));
+                seenImageHashes.push({ bits, hex });
+                frState.billReuse = maxSim >= 0.85 ? Number(maxSim.toFixed(2)) : 0.14;
+                document.getElementById('frBillHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '... | ' + (maxSim >= 0.85 ? 'DUPLICATE DETECTED (' + Math.round(maxSim * 100) + '%)' : 'Unique bill registered');
+                updateFundraiserPrecheck();
+                zone.classList.remove('is-loading');
+              }, 0);
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); thumb.src = BLANK_IMG; zone.classList.remove('is-loading'); showToast('Invalid image file'); };
+            img.src = url;
+          } else {
+            thumb.style.display = 'none';
+            const dup = seenImageHashes.find(x => x.hex === hex);
+            seenImageHashes.push({ bits: [], hex });
+            frState.billReuse = dup ? 0.94 : 0.14;
+            document.getElementById('frBillHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '... | ' + (dup ? 'EXACT DUPLICATE' : 'Unique PDF');
             updateFundraiserPrecheck();
-            URL.revokeObjectURL(url);
-          };
-          img.src = url;
-        } else {
-          thumb.style.display = 'none';
-          const dup = seenImageHashes.find(x => x.hex === hex);
-          seenImageHashes.push({ name: file.name, bits: [], hex });
-          frState.billReuse = dup ? 0.94 : 0.14;
-          document.getElementById('frBillHash').textContent = 'SHA-256: ' + hex.slice(0, 16) + '... · ' + (dup ? 'EXACT DUPLICATE' : 'Unique PDF');
-          updateFundraiserPrecheck();
-        }
+            zone.classList.remove('is-loading');
+          }
+        } catch (_) { zone.classList.remove('is-loading'); }
       });
 
       wireDrop(document.getElementById('frRxDropzone'), document.getElementById('frRxInput'), async (file) => {
-        if (!file.type.startsWith('image/')) return;
-        const buf = await file.arrayBuffer();
-        const hex = await sha256Hex(buf);
-        const url = URL.createObjectURL(file);
-        document.getElementById('frRxPreview').classList.add('show');
-        document.getElementById('frRxThumb').src = url;
-        document.getElementById('frRxName').textContent = file.name;
-        const img = new Image();
-        img.onload = () => {
-          const { snr } = computeImageDHashAndSnr(img);
-          frState.rxSnr = Number(snr.toFixed(2));
-          document.getElementById('frRxHash').textContent = 'Measured SNR: ' + frState.rxSnr.toFixed(2) + (frState.rxSnr < 0.35 ? ' (Blurry — retake advised)' : ' (Readable)') + ' · SHA-256: ' + hex.slice(0, 12);
-          URL.revokeObjectURL(url);
-        };
-        img.src = url;
+        const zone = document.getElementById('frRxDropzone');
+        if (file.size > MAX_UPLOAD_BYTES) { showToast('File exceeds 10 MB limit.'); return; }
+        if (!ALLOWED_IMG.has(file.type)) { showToast('Prescription check requires a JPG, PNG, or WebP image.'); return; }
+        zone.classList.add('is-loading');
+        try {
+          const buf = await file.arrayBuffer();
+          const hex = await sha256Hex(buf);
+          const url = URL.createObjectURL(file);
+          document.getElementById('frRxPreview').classList.add('show');
+          document.getElementById('frRxThumb').src = url;
+          document.getElementById('frRxName').textContent = file.name;
+          const img = new Image();
+          img.onload = () => {
+            setTimeout(() => {
+              const { snr } = computeImageDHashAndSnr(img);
+              frState.rxSnr = Number(snr.toFixed(2));
+              document.getElementById('frRxHash').textContent = 'Measured SNR: ' + frState.rxSnr.toFixed(2) + (frState.rxSnr < 0.35 ? ' (Blurry: retake advised)' : ' (Readable)') + ' | SHA-256: ' + hex.slice(0, 12);
+              zone.classList.remove('is-loading');
+            }, 0);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); document.getElementById('frRxThumb').src = BLANK_IMG; zone.classList.remove('is-loading'); showToast('Invalid image file'); };
+          img.src = url;
+        } catch (_) { zone.classList.remove('is-loading'); }
       });
 
       function updateFundraiserPrecheck() {
         const story = document.getElementById('frStory').value;
-        const p = analyzePii(story + ' ' + document.getElementById('frMfs').value);
+        const p = redactPii(story + ' ' + document.getElementById('frMfs').value);
         document.getElementById('frScriptVal').textContent = p.hasBangla ? 'Bangla' : 'Latin';
-        document.getElementById('frReuseVal').textContent = frState.billReuse >= 0.85 ? 'Duplicate!' : 'Unique';
+        document.getElementById('frReuseVal').textContent = frState.billReuse >= 0.85 ? 'Duplicate' : 'Original';
         const preRisk = Math.min(0.95, 0.08 + frState.billReuse * 0.55);
         document.getElementById('frPreScore').textContent = preRisk.toFixed(2);
         const band = document.getElementById('frPrecheckBand');
@@ -1301,50 +2457,74 @@
           note.classList.add('show');
         } else { note.classList.remove('show'); }
       }
-
       document.getElementById('frStory').addEventListener('input', updateFundraiserPrecheck);
       document.getElementById('frMfs').addEventListener('input', updateFundraiserPrecheck);
 
-      document.getElementById('btnSubmitAppeal').addEventListener('click', () => {
-        const title = document.getElementById('frTitle').value.trim() || 'Untitled Medical Appeal';
-        const hospital = document.getElementById('frHospital').value.trim() || 'Dhaka Hospital';
+      document.getElementById('btnSubmitAppeal').addEventListener('click', async () => {
+        const rawTitle = document.getElementById('frTitle').value.trim();
+        const rawHospital = document.getElementById('frHospital').value.trim();
+        if (!rawTitle || !rawHospital) { showToast('Enter both an appeal title and hospital name.'); return; }
+        const title = redactPii(rawTitle).redacted || 'Untitled Medical Appeal';
+        const hospital = redactPii(rawHospital).redacted || 'Dhaka Hospital';
         const target = Math.max(5000, parseInt(document.getElementById('frTarget').value, 10) || 100000);
-        const p = analyzePii(document.getElementById('frStory').value);
+        const p = redactPii(document.getElementById('frStory').value);
+        const mfsMasked = maskMfsNumber(document.getElementById('frMfs').value);
         const newId = 'CMP-' + (1041 + campaigns.length);
         const isDup = frState.billReuse >= 0.85;
+        const digest = frState.billUploaded
+          ? frState.billDigest
+          : (await sha256Hex(new TextEncoder().encode(newId + '|' + title + '|' + target))).slice(0, 16);
 
-        const newCamp = {
+        const newCamp = sanitizeCampaign({
           id: newId, title, hospital, target, raised: 0,
           script: p.hasBangla ? 'bangla' : 'latin',
           status: isDup ? 'flagged' : 'review',
           reuse: frState.billReuse, redirect: 0.110, mismatch: isDup ? 0.58 : 0.18, velocity: 0.15,
-          sybilMode: 'none', sybilK: 0, digest: frState.billDigest
-        };
+          sybilMode: 'none', sybilK: 0, digest
+        });
         campaigns.unshift(newCamp);
         selectedCaseId = newId;
-        pushAudit('Fundraiser', 'Submitted appeal + SHA-256 clinical bill', newId, frState.billDigest);
+        pushAudit(
+          'Fundraiser',
+          frState.billUploaded ? 'Submitted appeal + SHA-256 clinical bill' : 'Submitted appeal (bill upload pending)',
+          newId, digest, { rail: 'HMAC-Masked MFS', maskedMfs: mfsMasked }
+        );
         renderModQueue();
         loadCaseIntoModerator(newId);
         switchRole('moderator');
-        showToast(newId + ' submitted — now open in Moderator HITL queue');
+        showToast(newId + ' submitted: now open in Moderator HITL queue');
       });
 
-      // ===== ROLE 3: MODERATOR (Live Queue + MoNCE-Tri v3 + CW-ALG v3) =====
+      // ===== ROLE 3: MODERATOR (Live Queue + Filter + MoNCE-Tri v3 + CW-ALG v3) =====
       const slReuse = document.getElementById('slReuse');
       const slRedirect = document.getElementById('slRedirect');
       const slMismatch = document.getElementById('slMismatch');
       const slVelocity = document.getElementById('slVelocity');
       const slSybilK = document.getElementById('slSybilK');
 
+      function getFilteredModCampaigns() {
+        return campaigns.filter(c => {
+          if (!matchesQuery(c, filterState.modQuery)) return false;
+          return filterState.modTab === 'all' || c.status === filterState.modTab;
+        });
+      }
+
       function renderModQueue() {
         const container = document.getElementById('modQueueList');
-        container.innerHTML = campaigns.map(c => {
+        const list = getFilteredModCampaigns();
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state"><strong>No cases match filter</strong><p>Reset the search or status filter to view all queued appeals.</p></div>';
+          updateBadges();
+          return;
+        }
+        container.innerHTML = list.map(c => {
           const pillCls = c.status === 'approved' ? 'pill-ok' : c.status === 'flagged' ? 'pill-bad' : 'pill-warn';
           const pillTxt = c.status === 'approved' ? 'Approved' : c.status === 'flagged' ? 'Flagged' : 'Needs review';
-          return '<div class="queue-item ' + (c.id === selectedCaseId ? 'selected' : '') + '" data-cid="' + c.id + '">' +
-            '<div><div class="queue-title">' + c.id + ' · ' + c.title + '</div><div class="queue-meta">' + c.hospital + ' · BDT ' + c.target.toLocaleString() + '</div></div>' +
+          const isSel = c.id === selectedCaseId;
+          return '<button type="button" class="queue-item ' + (isSel ? 'selected' : '') + '" data-cid="' + escapeHtml(c.id) + '" aria-pressed="' + isSel + '">' +
+            '<div><div class="queue-title">' + escapeHtml(c.id) + ': ' + escapeHtml(c.title) + '</div><div class="queue-meta">' + escapeHtml(c.hospital) + ' (' + formatBDT(c.target) + ')</div></div>' +
             '<span class="pill ' + pillCls + '">' + pillTxt + '</span>' +
-          '</div>';
+          '</button>';
         }).join('');
 
         container.querySelectorAll('[data-cid]').forEach(row => row.addEventListener('click', () => {
@@ -1353,18 +2533,35 @@
         updateBadges();
       }
 
+      document.getElementById('modSearchInput').addEventListener('input', (e) => {
+        filterState.modQuery = e.target.value;
+        renderModQueue();
+      });
+      document.getElementById('modFilterPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-mfilter]');
+        if (!pill) return;
+        filterState.modTab = pill.dataset.mfilter;
+        document.querySelectorAll('[data-mfilter]').forEach(p => {
+          p.classList.toggle('active', p === pill);
+          p.setAttribute('aria-pressed', String(p === pill));
+        });
+        renderModQueue();
+      });
+
       function loadCaseIntoModerator(cid) {
         const c = campaigns.find(x => x.id === cid);
         if (!c) return;
         selectedCaseId = cid;
         Object.assign(modState, {
           reuse: c.reuse, redirect: c.redirect, mismatch: c.mismatch, velocity: c.velocity,
-          script: c.script, sybilMode: c.sybilMode, sybilK: c.sybilK
+          script: VALID_SCRIPT.has(c.script) ? c.script : 'bangla',
+          sybilMode: VALID_SYBIL.has(c.sybilMode) ? c.sybilMode : 'none',
+          sybilK: parseInt(c.sybilK, 10) || 0
         });
-        slReuse.value = c.reuse; slRedirect.value = c.redirect; slMismatch.value = c.mismatch;
-        slVelocity.value = c.velocity; slSybilK.value = c.sybilK;
-        document.querySelectorAll('[data-script]').forEach(b => b.classList.toggle('active', b.dataset.script === c.script));
-        document.querySelectorAll('[data-sybil]').forEach(b => b.classList.toggle('active', b.dataset.sybil === c.sybilMode));
+        slReuse.value = modState.reuse; slRedirect.value = modState.redirect; slMismatch.value = modState.mismatch;
+        slVelocity.value = modState.velocity; slSybilK.value = modState.sybilK;
+        document.querySelectorAll('[data-script]').forEach(b => { const on = b.dataset.script === modState.script; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+        document.querySelectorAll('[data-sybil]').forEach(b => { const on = b.dataset.sybil === modState.sybilMode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
         renderModQueue();
         computeRisk();
       }
@@ -1402,43 +2599,47 @@
         document.getElementById('verdictLabel').textContent = label;
         document.getElementById('verdictSummary').textContent = summary;
         document.getElementById('riskScoreNum').textContent = monce.toFixed(3);
-        document.getElementById('riskMeterFill').style.width = (monce * 100).toFixed(1) + '%';
+        const pctStr = (monce * 100).toFixed(1);
+        document.getElementById('riskMeterFill').style.width = pctStr + '%';
         document.getElementById('riskMeterFill').style.background = fillColor;
-        document.getElementById('threshLowLabel').textContent = 'Review ≥ ' + qLow.toFixed(2);
-        document.getElementById('threshHighLabel').textContent = 'Flag ≥ ' + qHigh.toFixed(2);
+        document.getElementById('riskMeterTrack').setAttribute('aria-valuenow', String(Math.round(monce * 100)));
+        document.getElementById('threshLowLabel').textContent = 'Review >= ' + qLow.toFixed(2);
+        document.getElementById('threshHighLabel').textContent = 'Flag >= ' + qHigh.toFixed(2);
 
         const snrEl = document.getElementById('snrGateVal');
         snrEl.textContent = snrActive ? 'Triggered' : 'Standby';
         snrEl.style.color = snrActive ? 'var(--crimson)' : 'var(--ink)';
 
-        document.getElementById('barMonce').style.width = (monce * 100).toFixed(1) + '%';
+        document.getElementById('barMonce').style.width = pctStr + '%';
         document.getElementById('barMonce').style.background = fillColor;
         document.getElementById('numMonce').textContent = monce.toFixed(3);
         document.getElementById('barBase').style.width = (baseline * 100).toFixed(1) + '%';
         document.getElementById('numBase').textContent = baseline.toFixed(3);
 
         const alertEl = document.getElementById('sybilAlert');
-        if (modState.sybilMode === 'forged' && modState.sybilK > 0) {
+        const safeK = parseInt(modState.sybilK, 10) || 0;
+        if (modState.sybilMode === 'forged' && safeK > 0) {
           alertEl.className = 'sybil-alert warn';
-          alertEl.innerHTML = '<strong>Sybil attack neutralized:</strong> ' + modState.sybilK + ' unattested benign links rejected by AttestationGuard. Unconstrained LGBM drops from ' + monce.toFixed(3) + ' to ' + baseline.toFixed(3) + '.';
-        } else if (modState.sybilMode === 'hmac' && modState.sybilK > 0) {
+          alertEl.innerHTML = '<strong>Sybil attack neutralized:</strong> ' + escapeHtml(safeK) + ' unattested benign links rejected by AttestationGuard. Unconstrained LGBM drops from ' + escapeHtml(monce.toFixed(3)) + ' to ' + escapeHtml(baseline.toFixed(3)) + '.';
+        } else if (modState.sybilMode === 'hmac' && safeK > 0) {
           alertEl.className = 'sybil-alert';
-          alertEl.innerHTML = '<strong>HMAC-SHA256 verified:</strong> ' + modState.sybilK + ' signed hospital/moderator endorsements authenticated.';
+          alertEl.innerHTML = '<strong>HMAC-SHA256 verified:</strong> ' + escapeHtml(safeK) + ' signed hospital/moderator endorsements authenticated.';
         } else {
           alertEl.className = 'sybil-alert';
           alertEl.textContent = 'No forged benign links detected. Both models evaluate primary evidence.';
         }
 
+        const safeSybilMode = VALID_SYBIL.has(modState.sybilMode) ? modState.sybilMode : 'none';
         const rows = [
           ['Document & photo reuse', modState.reuse.toFixed(2), '+1 monotonic', modState.reuse >= 0.65 ? ['Elevated', 'pill-bad'] : modState.reuse >= 0.35 ? ['Watch', 'pill-warn'] : ['Normal', 'pill-ok']],
-          ['Payment redirect (Matcher-XGB)', modState.redirect.toFixed(3), 'SNR ≥ 0.994', snrActive ? ['Edge active', 'pill-bad'] : ['Pruned', 'pill-ok']],
+          ['Payment redirect (Matcher-XGB)', modState.redirect.toFixed(3), 'SNR >= 0.994', snrActive ? ['Edge active', 'pill-bad'] : ['Pruned', 'pill-ok']],
           ['Claim vs. bill mismatch', modState.mismatch.toFixed(2), '+1 monotonic', modState.mismatch >= 0.55 ? ['Mismatch', 'pill-bad'] : modState.mismatch >= 0.30 ? ['Check bill', 'pill-warn'] : ['Consistent', 'pill-ok']],
           ['Submission burst velocity', modState.velocity.toFixed(2), '+1 monotonic', modState.velocity >= 0.60 ? ['Burst flag', 'pill-bad'] : ['Steady', 'pill-ok']],
-          ['Benign link attestation', modState.sybilMode === 'none' ? 'None' : modState.sybilK + ' (' + modState.sybilMode + ')', 'HMAC-SHA256', modState.sybilMode === 'forged' && modState.sybilK > 0 ? ['Blocked', 'pill-bad'] : modState.sybilMode === 'hmac' && modState.sybilK > 0 ? ['Signed', 'pill-ok'] : ['Idle', 'pill-ok']]
+          ['Benign link attestation', safeSybilMode === 'none' ? 'None' : safeK + ' (' + safeSybilMode + ')', 'HMAC-SHA256', safeSybilMode === 'forged' && safeK > 0 ? ['Blocked', 'pill-bad'] : safeSybilMode === 'hmac' && safeK > 0 ? ['Signed', 'pill-ok'] : ['Idle', 'pill-ok']]
         ];
         const cfEl = document.getElementById('counterfactualBox');
         if (monce < qLow) {
-          cfEl.innerHTML = '<strong>Counterfactual recourse:</strong> Already in the Auto-approve conformal region (' + monce.toFixed(3) + ' < ' + qLow.toFixed(2) + '). No evidence adjustment needed.';
+          cfEl.innerHTML = '<strong>Counterfactual recourse:</strong> Already in the Auto-approve conformal region (' + escapeHtml(monce.toFixed(3)) + ' &lt; ' + escapeHtml(qLow.toFixed(2)) + '). No evidence adjustment needed.';
         } else {
           const gap = (monce - qLow + 0.01).toFixed(3);
           const levers = [];
@@ -1446,30 +2647,89 @@
           if (modState.reuse >= 0.45) levers.push('provide original un-reused hospital bill');
           if (modState.mismatch >= 0.40) levers.push('reconcile claimed BDT amount with itemized invoice');
           if (!levers.length) levers.push('obtain 2 HMAC-signed hospital endorsements');
-          cfEl.innerHTML = '<strong>Counterfactual recourse (v0.3.0-rc1):</strong> Reduce risk by ' + gap + ' to enter Auto-approve — ' + levers.join('; ') + '.';
+          cfEl.innerHTML = '<strong>Counterfactual recourse (v0.3.0-rc1):</strong> Reduce risk by ' + escapeHtml(gap) + ' to enter Auto-approve: ' + escapeHtml(levers.join('; ')) + '.';
         }
 
         document.getElementById('signalTableBody').innerHTML = rows.map(r =>
-          '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><span class="pill ' + r[3][1] + '">' + r[3][0] + '</span></td></tr>'
+          '<tr><td>' + escapeHtml(r[0]) + '</td><td>' + escapeHtml(r[1]) + '</td><td>' + escapeHtml(r[2]) + '</td><td><span class="pill ' + escapeHtml(r[3][1]) + '">' + escapeHtml(r[3][0]) + '</span></td></tr>'
         ).join('');
+
+        // Optional Live HTTPS Bridge for /v2/triage/monce-tri
+        const moncePill = document.getElementById('monceEnginePill');
+        if (backend.mode !== 'connected') {
+          moncePill.className = 'engine-pill' + (backend.mode === 'degraded' || backend.mode === 'offline' ? ' fallback' : '');
+          moncePill.textContent = backend.mode === 'local'
+            ? 'Engine: Browser-native | 0 ms'
+            : 'Engine: Browser-native fallback (remote ' + backend.mode + ')';
+          return;
+        }
+        moncePill.className = 'engine-pill';
+        moncePill.textContent = 'Engine: Syncing /v2/triage/monce-tri...';
+        clearTimeout(backend.timers.monce);
+        const reqId = ++backend.seq.monce;
+        backend.timers.monce = setTimeout(async () => {
+          try {
+            const { data, rttMs, serverMs } = await fetchBackendJson('/v2/triage/monce-tri', {
+              case_id: selectedCaseId, reuse: modState.reuse, redirect: modState.redirect,
+              mismatch: modState.mismatch, velocity: modState.velocity,
+              script: modState.script, sybil_mode: modState.sybilMode, sybil_k: modState.sybilK
+            }, { slot: 'monce', timeoutMs: 5000 });
+            if (reqId !== backend.seq.monce) return;
+            const liveRisk = Number(data.risk_score ?? data.monce_risk);
+            if (!Number.isFinite(liveRisk)) throw new Error('Invalid risk_score');
+            const clamped = Math.min(0.995, Math.max(0.01, liveRisk));
+            const liveBase = Number.isFinite(Number(data.baseline_score)) ? Number(data.baseline_score) : clamped;
+            const lqLow = Number.isFinite(Number(data.q_low)) ? Number(data.q_low) : qLow;
+            const lqHigh = Number.isFinite(Number(data.q_high)) ? Number(data.q_high) : qHigh;
+            let lRoute = 'approve', lLabel = 'Auto-approve', lFill = 'var(--emerald)';
+            if (clamped >= lqHigh) { lRoute = 'flag'; lLabel = 'Auto-flag for investigation'; lFill = 'var(--crimson)'; }
+            else if (clamped >= lqLow) { lRoute = 'review'; lLabel = 'Human review required'; lFill = 'var(--amber)'; }
+            document.getElementById('verdictBand').className = 'verdict-band ' + lRoute;
+            document.getElementById('verdictLabel').textContent = lLabel;
+            document.getElementById('riskScoreNum').textContent = clamped.toFixed(3);
+            document.getElementById('riskMeterFill').style.width = (clamped * 100).toFixed(1) + '%';
+            document.getElementById('riskMeterFill').style.background = lFill;
+            document.getElementById('barMonce').style.width = (clamped * 100).toFixed(1) + '%';
+            document.getElementById('barMonce').style.background = lFill;
+            document.getElementById('numMonce').textContent = clamped.toFixed(3);
+            document.getElementById('barBase').style.width = (liveBase * 100).toFixed(1) + '%';
+            document.getElementById('numBase').textContent = liveBase.toFixed(3);
+            if (typeof data.counterfactual === 'string' && data.counterfactual.trim()) {
+              document.getElementById('counterfactualBox').textContent = 'Counterfactual recourse (live API): ' + data.counterfactual.trim();
+            }
+            moncePill.className = 'engine-pill live';
+            moncePill.textContent = 'Engine: Live HTTPS | ' + Math.round(rttMs) + ' ms' + (serverMs != null ? ' (server ' + serverMs.toFixed(1) + ' ms)' : '');
+            recordTelemetry('/v2/triage/monce-tri', true, rttMs, 'OK');
+          } catch (err) {
+            if (err.name === 'AbortError' && reqId !== backend.seq.monce) return;
+            moncePill.className = 'engine-pill fallback';
+            moncePill.textContent = 'Engine: Browser-native fallback (' + (err.name === 'AbortError' ? 'timeout' : err.message) + ')';
+            recordTelemetry('/v2/triage/monce-tri', false, null, err.message);
+          }
+        }, 280);
       }
 
-      slReuse.addEventListener('input', () => { modState.reuse = parseFloat(slReuse.value); computeRisk(); });
-      slRedirect.addEventListener('input', () => { modState.redirect = parseFloat(slRedirect.value); computeRisk(); });
-      slMismatch.addEventListener('input', () => { modState.mismatch = parseFloat(slMismatch.value); computeRisk(); });
-      slVelocity.addEventListener('input', () => { modState.velocity = parseFloat(slVelocity.value); computeRisk(); });
-      slSybilK.addEventListener('input', () => { modState.sybilK = parseInt(slSybilK.value, 10); computeRisk(); });
+      let riskRaf = 0;
+      function scheduleComputeRisk() {
+        if (riskRaf) return;
+        riskRaf = requestAnimationFrame(() => { riskRaf = 0; computeRisk(); });
+      }
+      slReuse.addEventListener('input', () => { modState.reuse = parseFloat(slReuse.value); scheduleComputeRisk(); });
+      slRedirect.addEventListener('input', () => { modState.redirect = parseFloat(slRedirect.value); scheduleComputeRisk(); });
+      slMismatch.addEventListener('input', () => { modState.mismatch = parseFloat(slMismatch.value); scheduleComputeRisk(); });
+      slVelocity.addEventListener('input', () => { modState.velocity = parseFloat(slVelocity.value); scheduleComputeRisk(); });
+      slSybilK.addEventListener('input', () => { modState.sybilK = parseInt(slSybilK.value, 10); scheduleComputeRisk(); });
 
       document.querySelectorAll('[data-script]').forEach(b => b.addEventListener('click', () => {
         modState.script = b.dataset.script;
-        document.querySelectorAll('[data-script]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-script]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         computeRisk();
       }));
       document.querySelectorAll('[data-sybil]').forEach(b => b.addEventListener('click', () => {
         modState.sybilMode = b.dataset.sybil;
         if (modState.sybilMode === 'none') { modState.sybilK = 0; slSybilK.value = 0; }
         else if (modState.sybilK === 0) { modState.sybilK = 6; slSybilK.value = 6; }
-        document.querySelectorAll('[data-sybil]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-sybil]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         computeRisk();
       }));
 
@@ -1482,7 +2742,6 @@
         renderDonorCampaigns();
         showToast(c.id + ': ' + actionLabel);
       }
-
       document.getElementById('btnModApprove').addEventListener('click', () => applyModDecision('approved', 'Approved & anchored to escrow (live for Donors)'));
       document.getElementById('btnModHold').addEventListener('click', () => applyModDecision('review', 'Held for additional hospital invoice'));
       document.getElementById('btnModFlag').addEventListener('click', () => applyModDecision('flagged', 'Flagged for fraud investigation & payout paused'));
@@ -1554,50 +2813,114 @@
         document.getElementById('rxPlattNum').textContent = platt.toFixed(3);
         document.getElementById('rxSimVal').textContent = best.sim.toFixed(3);
         document.getElementById('rxCandidateBody').innerHTML = scored.slice(0, 4).map((c, idx) =>
-          '<tr><td><strong>' + c.brand + '</strong></td><td>' + c.generic + '</td><td>' + c.sim.toFixed(3) + '</td><td>' + (idx === 0 ? '+' + margin.toFixed(2) : '-' + (c.dist - best.dist).toFixed(2)) + '</td></tr>'
+          '<tr><td><strong>' + escapeHtml(c.brand) + '</strong></td><td>' + escapeHtml(c.generic) + '</td><td>' + escapeHtml(c.sim.toFixed(3)) + '</td><td>' + escapeHtml(idx === 0 ? '+' + margin.toFixed(2) : '-' + (c.dist - best.dist).toFixed(2)) + '</td></tr>'
         ).join('');
+
+        // Optional Live HTTPS Bridge for /v2/rx/cw-alg
+        const rxPill = document.getElementById('rxEnginePill');
+        if (backend.mode !== 'connected') {
+          rxPill.className = 'engine-pill' + (backend.mode === 'degraded' || backend.mode === 'offline' ? ' fallback' : '');
+          rxPill.textContent = backend.mode === 'local'
+            ? 'Engine: Browser-native | 0 ms'
+            : 'Engine: Browser-native fallback (remote ' + backend.mode + ')';
+          return;
+        }
+        rxPill.className = 'engine-pill';
+        rxPill.textContent = 'Engine: Syncing /v2/rx/cw-alg...';
+        clearTimeout(backend.timers.rx);
+        const reqId = ++backend.seq.rx;
+        backend.timers.rx = setTimeout(async () => {
+          try {
+            const { data, rttMs, serverMs } = await fetchBackendJson('/v2/rx/cw-alg', {
+              raw_token: raw, snr: rxState.snr, cohort: rxState.cohort
+            }, { slot: 'rx', timeoutMs: 5000 });
+            if (reqId !== backend.seq.rx) return;
+            if (Number.isFinite(Number(data.platt_confidence))) document.getElementById('rxPlattNum').textContent = Number(data.platt_confidence).toFixed(3);
+            if (Number.isFinite(Number(data.cw_similarity))) document.getElementById('rxSimVal').textContent = Number(data.cw_similarity).toFixed(3);
+            if (typeof data.best_generic === 'string' && data.best_generic.trim()) document.getElementById('rxGenericVal').textContent = data.best_generic.trim();
+            rxPill.className = 'engine-pill live';
+            rxPill.textContent = 'Engine: Live HTTPS | ' + Math.round(rttMs) + ' ms' + (serverMs != null ? ' (server ' + serverMs.toFixed(1) + ' ms)' : '');
+            recordTelemetry('/v2/rx/cw-alg', true, rttMs, 'OK');
+          } catch (err) {
+            if (err.name === 'AbortError' && reqId !== backend.seq.rx) return;
+            rxPill.className = 'engine-pill fallback';
+            rxPill.textContent = 'Engine: Browser-native fallback (' + (err.name === 'AbortError' ? 'timeout' : err.message) + ')';
+            recordTelemetry('/v2/rx/cw-alg', false, null, err.message);
+          }
+        }, 280);
       }
 
       wireDrop(document.getElementById('rxDropzone'), document.getElementById('rxFileInput'), async (file) => {
-        if (!file.type.startsWith('image/')) return;
-        const buf = await file.arrayBuffer();
-        const hex = await sha256Hex(buf);
-        const url = URL.createObjectURL(file);
-        document.getElementById('rxPreview').classList.add('show');
-        document.getElementById('rxThumb').src = url;
-        document.getElementById('rxFileName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
-        const img = new Image();
-        img.onload = () => {
-          const { snr } = computeImageDHashAndSnr(img);
-          rxState.snr = Number(snr.toFixed(2)); slRxSnr.value = rxState.snr;
-          document.getElementById('rxFileMetrics').textContent = 'Measured SNR: ' + rxState.snr.toFixed(2) + (rxState.snr < 0.35 ? ' (Below 0.35 floor)' : ' (Readable)') + ' · SHA-256: ' + hex.slice(0, 12);
-          updateRx(); URL.revokeObjectURL(url);
-        };
-        img.src = url;
+        const zone = document.getElementById('rxDropzone');
+        if (file.size > MAX_UPLOAD_BYTES) { showToast('File exceeds 10 MB limit.'); return; }
+        if (!ALLOWED_IMG.has(file.type)) { showToast('Prescription check requires a JPG, PNG, or WebP image.'); return; }
+        zone.classList.add('is-loading');
+        try {
+          const buf = await file.arrayBuffer();
+          const hex = await sha256Hex(buf);
+          const url = URL.createObjectURL(file);
+          document.getElementById('rxPreview').classList.add('show');
+          document.getElementById('rxThumb').src = url;
+          document.getElementById('rxFileName').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+          const img = new Image();
+          img.onload = () => {
+            setTimeout(() => {
+              const { snr } = computeImageDHashAndSnr(img);
+              rxState.snr = Number(snr.toFixed(2)); slRxSnr.value = rxState.snr;
+              document.getElementById('rxFileMetrics').textContent = 'Measured SNR: ' + rxState.snr.toFixed(2) + (rxState.snr < 0.35 ? ' (Below 0.35 floor)' : ' (Readable)') + ' | SHA-256: ' + hex.slice(0, 12);
+              updateRx();
+              zone.classList.remove('is-loading');
+            }, 0);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); document.getElementById('rxThumb').src = BLANK_IMG; zone.classList.remove('is-loading'); showToast('Invalid image file'); };
+          img.src = url;
+        } catch (_) { zone.classList.remove('is-loading'); }
       });
       document.getElementById('btnClearRx').addEventListener('click', () => {
         document.getElementById('rxPreview').classList.remove('show');
+        document.getElementById('rxThumb').src = BLANK_IMG;
         document.getElementById('rxFileInput').value = '';
       });
       document.querySelectorAll('[data-rx]').forEach(b => b.addEventListener('click', () => {
         rxState.token = b.dataset.rx; rxState.snr = parseFloat(b.dataset.snr);
         rxInput.value = rxState.token; slRxSnr.value = rxState.snr;
-        document.querySelectorAll('[data-rx]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-rx]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         updateRx();
       }));
       rxInput.addEventListener('input', () => { rxState.token = rxInput.value; updateRx(); });
       slRxSnr.addEventListener('input', () => { rxState.snr = parseFloat(slRxSnr.value); updateRx(); });
       document.querySelectorAll('[data-cohort]').forEach(b => b.addEventListener('click', () => {
         rxState.cohort = b.dataset.cohort;
-        document.querySelectorAll('[data-cohort]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-cohort]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         updateRx();
       }));
 
-      // ===== ROLE 4: AUDITOR (Live Ledger + Escrow + Surge) =====
+      // ===== ROLE 4: AUDITOR (Live Ledger + Receipt + 2-of-3 Multi-Sig + Escrow + Surge) =====
       function renderAuditLedger() {
-        document.getElementById('auditLedgerBody').innerHTML = auditLog.map(row =>
-          '<tr><td>' + row.time + '</td><td><strong>' + row.actor + '</strong></td><td>' + row.event + '</td><td>' + row.campaign + '</td><td>' + row.digest + '</td></tr>'
+        const tbody = document.getElementById('auditLedgerBody');
+        if (!auditLog.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:20px;">No audit events recorded yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = auditLog.map((row, idx) =>
+          '<tr><td>' + escapeHtml(row.time) + '</td><td><strong>' + escapeHtml(row.actor) + '</strong></td><td>' + escapeHtml(row.event) + '</td><td>' + escapeHtml(row.campaign) + '</td><td><button type="button" class="digest-btn" data-receipt-idx="' + idx + '">' + escapeHtml(row.digest) + '</button></td></tr>'
         ).join('');
+        tbody.querySelectorAll('[data-receipt-idx]').forEach(btn => btn.addEventListener('click', () => {
+          const row = auditLog[parseInt(btn.dataset.receiptIdx, 10)];
+          if (!row) return;
+          const camp = campaigns.find(x => x.id === row.campaign);
+          openEscrowReceipt({
+            campaignId: row.campaign,
+            title: camp ? camp.title : 'Medical Fundraising Appeal',
+            event: row.event,
+            rail: row.rail || 'Polygon PoS',
+            maskedMfs: row.maskedMfs || '017**-***900',
+            amountText: camp ? (formatBDT(camp.raised) + ' / ' + formatBDT(camp.target)) : 'Milestone anchored',
+            actor: row.actor,
+            time: row.time,
+            digest: row.digest
+          });
+        }));
       }
 
       let escrowStep = 0;
@@ -1611,6 +2934,8 @@
         document.querySelectorAll('.step-item').forEach((el, idx) => {
           el.classList.toggle('done', idx < escrowStep);
           el.classList.toggle('current', idx === escrowStep);
+          if (idx === escrowStep) el.setAttribute('aria-current', 'step');
+          else el.removeAttribute('aria-current');
         });
         document.getElementById('escrowDetailTitle').textContent = escrowDetails[escrowStep][0];
         document.getElementById('escrowDetailText').textContent = escrowDetails[escrowStep][1];
@@ -1618,35 +2943,96 @@
       document.querySelectorAll('.step-item').forEach(el => el.addEventListener('click', () => { escrowStep = parseInt(el.dataset.step, 10); renderEscrow(); }));
       document.getElementById('btnEscrowNext').addEventListener('click', () => {
         escrowStep = (escrowStep + 1) % 4; renderEscrow();
-        pushAudit('Auditor', 'Escrow moved to ' + escrowDetails[escrowStep][0], 'CMP-1041', Math.random().toString(16).slice(2) + '89ab4c12');
+        pushAudit('Auditor', 'Escrow moved to ' + escrowDetails[escrowStep][0], 'CMP-1041', randomHex(8));
       });
-      document.getElementById('btnEscrowReset').addEventListener('click', () => { escrowStep = 0; renderEscrow(); });
+      document.getElementById('btnEscrowReset').addEventListener('click', () => {
+        escrowStep = 0;
+        multisigState.released = false;
+        multisigState.signers = { hospital: null, ngo: null, platform: null };
+        renderEscrow();
+        renderMultisig();
+        saveWorkspace();
+      });
+
+      function renderMultisig() {
+        const keys = ['hospital', 'ngo', 'platform'];
+        const signedKeys = keys.filter(k => Boolean(multisigState.signers[k]));
+        const quorumMet = signedKeys.length >= 2;
+        keys.forEach(k => {
+          const entry = multisigState.signers[k];
+          const card = document.querySelector('[data-signer="' + k + '"]');
+          const badge = document.querySelector('[data-signer-badge="' + k + '"]');
+          const sigEl = document.querySelector('[data-signer-sig="' + k + '"]');
+          card.classList.toggle('signed', Boolean(entry));
+          card.setAttribute('aria-pressed', String(Boolean(entry)));
+          badge.className = 'pill ' + (entry ? 'pill-ok' : 'pill-warn');
+          badge.textContent = entry ? 'Signed' : 'Pending';
+          sigEl.textContent = entry ? ('0x' + entry.sig.slice(0, 14) + '... (' + entry.ts + ')') : 'Click to sign EIP-712 typed digest';
+        });
+        const btnRel = document.getElementById('btnReleaseTranche1');
+        btnRel.disabled = !quorumMet || multisigState.released;
+        btnRel.textContent = multisigState.released ? 'Tranche 1 released' : ('Release Tranche 1 (' + signedKeys.length + '/2)');
+        document.getElementById('multisigStatusText').textContent = multisigState.released
+          ? ('Tranche 1 (' + formatBDT(multisigState.trancheBdt) + ') disbursed via ' + signedKeys.join(' + ') + ' quorum.')
+          : quorumMet
+            ? ('Quorum met (' + signedKeys.length + '/3 signed). Ready to release Tranche 1 disbursement.')
+            : (signedKeys.length + ' of 2 required signatures collected for ' + multisigState.campaignId + '. Click any two governance keys to authorize disbursement.');
+      }
+
+      document.getElementById('multisigGrid').addEventListener('click', async (e) => {
+        const card = e.target.closest('[data-signer]');
+        if (!card || multisigState.released) return;
+        const role = card.dataset.signer;
+        if (multisigState.signers[role]) {
+          multisigState.signers[role] = null;
+        } else {
+          const ts = nowHHMM();
+          const raw = 'EIP712|AasthaMilestoneEscrow|' + multisigState.campaignId + '|Tranche1|' + role + '|' + ts;
+          const sig = await sha256Hex(new TextEncoder().encode(raw));
+          multisigState.signers[role] = { sig, ts };
+        }
+        renderMultisig();
+        saveWorkspace();
+      });
+
+      document.getElementById('btnReleaseTranche1').addEventListener('click', async () => {
+        const signed = Object.entries(multisigState.signers).filter(([, v]) => v);
+        if (signed.length < 2 || multisigState.released) return;
+        const combined = await sha256Hex(new TextEncoder().encode(signed.map(([r, v]) => r + v.sig).join('|')));
+        multisigState.released = true;
+        escrowStep = 2;
+        renderEscrow();
+        renderMultisig();
+        pushAudit('Auditor', '2-of-3 Multi-Sig Tranche 1 released (' + formatBDT(multisigState.trancheBdt) + ', ' + signed.map(([r]) => r).join('+') + ')', multisigState.campaignId, combined, { rail: 'EIP-712 Multi-Sig' });
+        showToast('2-of-3 multi-sig quorum verified: Tranche 1 released');
+      });
 
       let activeLedger = 'polygon';
       const slVolume = document.getElementById('slVolume');
       function updateLedger() {
-        const vol = parseInt(slVolume.value, 10);
+        const vol = Math.max(1000, parseInt(slVolume.value, 10) || 10000);
         document.getElementById('valVolume').textContent = vol.toLocaleString() + ' campaigns';
         const box = document.getElementById('ledgerEstimateBox');
-        if (activeLedger === 'polygon') box.innerHTML = 'Annual Polygon PoS cost for ' + vol.toLocaleString() + ' campaigns: <strong>BDT ' + Math.round(vol * 0.54).toLocaleString() + ' – ' + Math.round(vol * 0.67).toLocaleString() + '</strong>.';
-        else if (activeLedger === 'arbitrum') box.innerHTML = 'Annual Arbitrum cost for ' + vol.toLocaleString() + ' campaigns: <strong>BDT ' + Math.round(vol * 5.51).toLocaleString() + ' – ' + Math.round(vol * 6.30).toLocaleString() + '</strong>.';
-        else box.innerHTML = 'Hyperledger Fabric incurs <strong>BDT 0 gas</strong> for ' + vol.toLocaleString() + ' campaigns (0.65–0.72s Raft finality).';
+        if (activeLedger === 'polygon') box.innerHTML = 'Annual Polygon PoS cost for ' + escapeHtml(vol.toLocaleString()) + ' campaigns: <strong>BDT ' + escapeHtml(Math.round(vol * 0.54).toLocaleString()) + ' to ' + escapeHtml(Math.round(vol * 0.67).toLocaleString()) + '</strong>.';
+        else if (activeLedger === 'arbitrum') box.innerHTML = 'Annual Arbitrum cost for ' + escapeHtml(vol.toLocaleString()) + ' campaigns: <strong>BDT ' + escapeHtml(Math.round(vol * 5.51).toLocaleString()) + ' to ' + escapeHtml(Math.round(vol * 6.30).toLocaleString()) + '</strong>.';
+        else box.innerHTML = 'Hyperledger Fabric incurs <strong>BDT 0 gas</strong> for ' + escapeHtml(vol.toLocaleString()) + ' campaigns (0.65-0.72s Raft finality).';
       }
       document.querySelectorAll('[data-ledger]').forEach(b => b.addEventListener('click', () => {
         activeLedger = b.dataset.ledger;
-        document.querySelectorAll('[data-ledger]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-ledger]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         updateLedger();
       }));
       slVolume.addEventListener('input', updateLedger);
 
       const surgeData = {
-        normal: { fraud: '98.1%', fNote: 'Steady-state daily queue', wait: '0.04 h', wNote: 'Within 10-analyst SLA', auto: '86.6%', aNote: 'Conformal α = 3% active' },
+        normal: { fraud: '98.1%', fNote: 'Steady-state daily queue', wait: '0.04 h', wNote: 'Within 10-analyst SLA', auto: '86.6%', aNote: 'Conformal alpha = 3% active' },
         no_ai:  { fraud: '31.4%', fNote: 'Severe backlog leakage', wait: '113.55 h', wNote: '4.7-day queue collapse', auto: '0.0%', aNote: 'Manual review only' },
         aastha: { fraud: '97.32%', fNote: 'BDT 515.62M saved', wait: '0.05 h', wNote: 'Down from 113.55 h', auto: '86.6%', aNote: '87.9% flag recall' }
       };
       document.querySelectorAll('[data-surge]').forEach(b => b.addEventListener('click', () => {
+        if (!Object.prototype.hasOwnProperty.call(surgeData, b.dataset.surge)) return;
         const d = surgeData[b.dataset.surge];
-        document.querySelectorAll('[data-surge]').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-surge]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         document.getElementById('surgeFraudVal').textContent = d.fraud;
         document.getElementById('surgeFraudNote').textContent = d.fNote;
         document.getElementById('surgeWaitVal').textContent = d.wait;
@@ -1655,71 +3041,39 @@
         document.getElementById('surgeAutoNote').textContent = d.aNote;
       }));
 
-      // ===== URL HASH ROUTING, LOCALSTORAGE PERSISTENCE & JSON AUDIT EXPORT =====
-      const STORAGE_KEY = 'aastha_v030_workspace_v1';
-      function saveWorkspace() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ campaigns, auditLog }));
-        } catch (e) { /* sandbox-safe ignore */ }
-      }
-      function loadWorkspace() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.campaigns) && parsed.campaigns.length) {
-            campaigns.length = 0;
-            parsed.campaigns.forEach(c => campaigns.push(c));
-          }
-          if (Array.isArray(parsed.auditLog) && parsed.auditLog.length) {
-            auditLog.length = 0;
-            parsed.auditLog.forEach(a => auditLog.push(a));
-          }
-        } catch (e) { /* sandbox-safe ignore */ }
-      }
-
-      const origPushAudit = pushAudit;
-      pushAudit = function (actor, event, campaign, digest) {
-        origPushAudit(actor, event, campaign, digest);
-        saveWorkspace();
-      };
-
-      const origSwitchRole = switchRole;
-      switchRole = function (role) {
-        origSwitchRole(role);
-        try { if (window.location.hash !== '#' + role) history.replaceState(null, '', '#' + role); } catch (e) {}
-      };
-      window.addEventListener('hashchange', () => {
-        const h = (window.location.hash || '').replace('#', '');
-        if (roleViews[h]) origSwitchRole(h);
-      });
-
       document.getElementById('btnExportAudit').addEventListener('click', () => {
         const payload = {
           platform: 'Project Aastha v0.3.0-rc1',
           exported_at: new Date().toISOString(),
+          zero_pii_verified: true,
           campaigns_count: campaigns.length,
-          audit_events: auditLog
+          audit_events: auditLog.map(sanitizeAuditEntry).filter(Boolean)
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = 'aastha_audit_bundle.json';
+        a.href = url; a.download = 'aastha_audit_bundle.json'; a.rel = 'noopener noreferrer';
         document.body.appendChild(a); a.click(); a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Exported cryptographic audit bundle (JSON)');
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Exported zero-PII cryptographic audit bundle (JSON)');
       });
 
       document.getElementById('btnResetDemo').addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
         window.location.reload();
       });
 
+      // ===== INITIALIZE WORKSPACE =====
       loadWorkspace();
+      try {
+        const savedUrl = localStorage.getItem(BACKEND_URL_KEY);
+        if (savedUrl && validateHttpsEndpoint(savedUrl).ok) document.getElementById('backendUrlInput').value = savedUrl;
+      } catch (_) {}
+      try { applyLanguage(localStorage.getItem('aastha_lang') || 'en'); } catch (_) { applyLanguage('en'); }
       const initialHash = (window.location.hash || '').replace('#', '');
-      if (roleViews[initialHash]) origSwitchRole(initialHash);
+      if (VALID_ROLES.has(initialHash)) switchRole(initialHash, false);
 
-      // Initial render across all 4 roles
+      renderConnectorUI();
       renderDonorCampaigns();
       updateFundraiserPrecheck();
       renderModQueue();
@@ -1727,6 +3081,7 @@
       updateRx();
       renderAuditLedger();
       renderEscrow();
+      renderMultisig();
       updateLedger();
       updateBadges();
     })();
