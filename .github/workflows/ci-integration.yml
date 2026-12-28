@@ -62,8 +62,8 @@ jobs:
           KEY=$(openssl rand -hex 24)
           echo "::add-mask::$KEY"
           echo "KEY=$KEY" >> "$GITHUB_ENV"
-          printf 'AASTHA_API_KEYS=%s\nAASTHA_HMAC_KEY=%s\nAASTHA_DB_PASSWORD=%s\n' "$KEY" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > ml/.env
-      - run: $COMPOSE --profile https up -d --build
+          printf 'AASTHA_API_KEYS=%s\nAASTHA_HMAC_KEY=%s\nAASTHA_DB_PASSWORD=%s\nAASTHA_HTTP_PORT=8081\nAASTHA_HTTPS_PORT=8443\n' "$KEY" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > ml/.env
+      - run: $COMPOSE --profile https up -d --build || { sudo ss -tlnp; exit 1; }   # port 443 is sometimes taken on GitHub's machines, so 8443
       - name: Known vulnerabilities in the image that can be fixed
         run: |
           trivy() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy:/root/.cache aquasec/trivy:0.77.0 image -q --ignore-unfixed "$@" ghcr.io/smalakar-is-here/aastha-ml:0.5.0; }
@@ -76,7 +76,7 @@ jobs:
         run: AASTHA_ML_BASE_URL=$URL AASTHA_ML_API_KEY="$KEY" AASTHA_ML_OCR=true sh ./mvnw -B -q test -Dtest=AasthaMlClientTest
       - name: HTTPS, audit log and metrics
         run: |
-          curl -sfk --retry 10 --retry-all-errors https://localhost/health; echo
+          curl -sfk --retry 10 --retry-all-errors https://localhost:8443/health; echo
           curl -sf -H "X-API-Key: $KEY" "$URL/v1/audit?limit=3"; echo
           curl -sf -H "Authorization: Bearer $KEY" $URL/metrics | grep aastha_analyses_total
           test "$(curl -s -o /dev/null -w '%{http_code}' $URL/v1/audit)$(curl -s -o /dev/null -w '%{http_code}' $URL/metrics)" = 401401
