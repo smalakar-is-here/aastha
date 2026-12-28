@@ -15,3 +15,13 @@ the scores do not change (66.8% found at 5% false alarms). 271 faulty and 62 hon
 an honest repeated one, moves from `low_concern` to `review_required`. The models already reported the others.
 
 These generated appeals always name an illness. The rule matters where none can be read: `test_a_copied_appeal_always_goes_to_a_person`.
+
+## Version 0.5.0
+
+The rules became stricter: 97% the same words for appeals of 80 letters or more, the same words for another patient when a payment number is missing,
+and a campaign whose documents tell nothing. On 6,000 new development campaigns (`dev_rules_050.py`, seeds 32001 to 32006) 11 honest strangers of 3,541 honest
+campaigns were taken for a copy, and 207 real copies were found.
+
+On the 10 test blocks (`test_blocks_050.py`, `test_blocks_050.json`, run once): scores unchanged; 14 honest and 5 faulty campaigns move from
+`low_concern` to `review_required`. 227 of 4,069 faulty campaigns (5.6%) stay `low_concern`. All generated campaigns have documents and payment numbers, so the
+rules for missing ones are only covered by tests with single examples.

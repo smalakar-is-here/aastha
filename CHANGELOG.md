@@ -4,6 +4,24 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - not released (branch `release/0.5.0`)
+
+### Added
+- Several instances can use one PostgreSQL database. Each sees the campaigns of the others at once, and none is missed when two arrive at the same moment.
+- Audit log: who analyzed or erased which campaign, when, with which result (`GET /v1/audit`).
+- One JSON log line for each request with a request ID (`X-Request-ID`), and numbers for Prometheus at `/metrics`. Neither contains personal data.
+- `ml/docker-compose.yml`: a tested daily backup with restore, HTTPS (`--profile https`), and a read-only container without extra rights.
+- Exact package versions with checksums in the image, scans for known vulnerabilities on every push and every week, Dependabot, a load test (`integration/tests/load_test.py`).
+- Signals `NOTHING_FOUND_IN_DOCS` and `DOC_EDITED` (the file says that a program such as Photoshop saved it).
+
+### Changed
+- **Never `low_concern`:** a campaign without documents, or with documents in which nothing was found, or with a file saved by an editing program.
+- `COPIED_APPEAL` also finds long appeals with small changes (97% the same words), and the same words for another patient when a payment number is missing.
+- Pictures must be JPG, PNG or WebP. Other formats are refused.
+- `DELETE /v1/cases/{id}` keeps the bare ID, so that all instances forget the campaign, and in the audit log.
+
+The models and their scores are those of 0.3.0. On the 10 test blocks 19 of 10,000 campaigns move from `low_concern` to `review_required` (14 honest, 5 faulty): `ml/results/copied_appeal_rule/`.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added

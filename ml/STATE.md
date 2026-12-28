@@ -2,6 +2,10 @@
 
 _Last updated: 2026-12-28 (version 0.4.0: saved campaigns, API key, PDF reading; evaluated link and risk models are the default)_
 
+## Version 0.5.0 (branch `release/0.5.0`, not released)
+- Several instances on one database, audit log, metrics, HTTPS, backups with a tested restore, pinned packages, vulnerability scans, load test. Stricter fixed rules, see `CHANGELOG.md` and [results/copied_appeal_rule/](results/copied_appeal_rule/README.md).
+- **Still open, cannot be solved by code alone:** no test on real appeals; no independent security test; 5.6% of the faulty test campaigns are `low_concern`; a well-made forged document is not recognised; a rewritten appeal is not recognised as a copy.
+
 ## Version 0.4.0 (2026-12-28, current)
 - Added: campaigns saved in PostgreSQL or SQLite, API keys with limits, PDF reading, erasure of a campaign, compose file with database. The risk and link models are those of 0.3.0; the example campaigns get the same scores.
 - Checked on GitHub Actions: test suite with a real PostgreSQL; Docker image with OCR, API key and PostgreSQL, also after replacing the containers and with the database stopped; Java client with a PDF.

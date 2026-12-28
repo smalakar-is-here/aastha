@@ -32,7 +32,7 @@ docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" -e AA
 
 To check a running service: `python integration/tests/check_ml_service.py` (with `--key` if it needs one).
 
-### With database and API key (0.4.0)
+### With database, API key and backup
 
 ```bash
 cd ml
@@ -41,7 +41,9 @@ docker compose pull        # the published image; or build it yourself: docker c
 docker compose up -d
 ```
 
-This starts the service and its own PostgreSQL. Campaigns survive a restart, and requests need the header `X-API-Key`.
+This starts the service, its own PostgreSQL and a daily backup (the last 14 are kept; copy them to another computer, too). Campaigns survive a restart, and requests need the header `X-API-Key`.
+
+If the backend runs on another computer, set `AASTHA_DOMAIN` in `.env` and add HTTPS: `docker compose --profile https up -d`. The certificate comes by itself if the name is public and ports 80 and 443 are open. To restore a backup, see the comment in `docker-compose.yml`.
 
 | Variable | Meaning |
 |---|---|
@@ -52,8 +54,6 @@ This starts the service and its own PostgreSQL. Campaigns survive a restart, and
 | `AASTHA_RATE_PER_MINUTE` | Requests a minute for each key, default 120, then 429 |
 | `AASTHA_MAX_BODY_MB` | Largest request, default 40, then 413. Base64 makes files a third larger |
 | `AASTHA_MAX_PDF_PAGES` | Pages read of each PDF, default 5 |
-
-The service speaks HTTP. If the backend runs on another host, put HTTPS in front of it.
 
 ## 2. Backend
 
@@ -100,7 +100,9 @@ The service speaks HTTP. If the backend runs on another host, put HTTPS in front
 - **After a restart** a service with `AASTHA_DATABASE_URL` still knows all campaigns. Without it they are forgotten: send them again, oldest first. Sending the same `campaign_id` again is safe and replaces the old version.
 - **503 means not saved.** The database was not reachable. The client returns an empty result; send the campaign again later.
 - **Erasure:** when a campaign or account is deleted, call `mlClient.eraseCampaign(id)`.
-- Run one instance only: each would remember different campaigns.
+- **Several instances** are possible with one PostgreSQL database (not with SQLite on different computers, and not without a database). The request limit counts for each instance.
+- **Send the campaign again when its payment number is added or changed.** Copies with another number are only found when the number is known.
+- **Who did what:** `GET /v1/audit?campaign_id=...` lists every analysis and erasure. Monitoring: `/health`, and `/metrics` for Prometheus (`Authorization: Bearer <API key>`).
 
 ## 3. Frontend
 
@@ -120,10 +122,12 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 |---|---|
 | `HOSPITAL_MISMATCH`, `PATIENT_NAME_MISMATCH`, `DIAGNOSIS_MISMATCH` | The campaign and its document disagree |
 | `AMOUNT_EXCEEDS_EVIDENCE` | More money is asked for than the documents show |
-| `NO_EVIDENCE`, `NO_COST_DOCUMENT` | No document, or none with a cost. **The level can still be `low_concern`**, so show this signal clearly |
+| `NO_EVIDENCE`, `NOTHING_FOUND_IN_DOCS` | No document, or none in which something was found. Never `low_concern` (since 0.5.0) |
+| `NO_COST_DOCUMENT` | No document with a cost. **The level can still be `low_concern`**, so show this signal clearly |
+| `DOC_EDITED` | The file says that a program such as Photoshop saved it. No proof: compare it with the original. A missing signal proves nothing either |
 | `DOC_UNREADABLE`, `PHOTO_UNREADABLE` | A file could not be read |
 | `DOC_PARTLY_READ` | Only the first pages of a long PDF were checked |
-| `COPIED_APPEAL` | The same words as another campaign, but another payment number |
+| `COPIED_APPEAL` | Nearly the same words as another campaign, but another payment number or patient |
 | `document_reuse` | The same document was used for another patient |
 | `payment_shared` | One payment number for different patients |
 | `payment_redirect` | The same patient, but another payment number: possibly a copied appeal |
@@ -142,6 +146,7 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 | `POST /v1/documents/handwriting` | A handwritten prescription (needs the extra models) |
 | `GET /v1/cases/{campaign_id}/graph` | Links around a campaign, for a drawing |
 | `DELETE /v1/cases/{campaign_id}` | Forget a campaign |
+| `GET /v1/audit` | Who analyzed or erased which campaign |
 
 **Do not build on `/v2/*`, `openapi-v0.2.0.yaml`, the Postman collection, `backend/spring-boot-gateway/` or `frontend/web-portal/`.** They describe requests that the service does not understand. Until version 0.3.0 a whole campaign sent to `/v2/triage/monce-tri` was answered with `AUTO_APPROVE` without being read; now it is refused with 422.
 
