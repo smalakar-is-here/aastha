@@ -1,0 +1,36 @@
+{
+ "campaigns": 10000,
+ "faulty": 4069,
+ "honest": 5931,
+ "faulty_levels_models_only": {
+  "high": 2600,
+  "low": 232,
+  "review": 1237
+ },
+ "faulty_levels_with_rule": {
+  "high": 2600,
+  "low": 232,
+  "review": 1237
+ },
+ "faulty_with_signal": {
+  "duplicate_appeal": 271
+ },
+ "faulty_low_to_review": {},
+ "honest_levels_models_only": {
+  "low": 4874,
+  "high": 255,
+  "review": 802
+ },
+ "honest_levels_with_rule": {
+  "low": 4873,
+  "high": 255,
+  "review": 803
+ },
+ "honest_with_signal": {
+  "repeat_campaign": 62
+ },
+ "honest_low_to_review": {
+  "repeat_campaign": 1
+ },
+ "recall_at_5_percent_false_alarms_from_scores": 0.6679773900221184
+}
