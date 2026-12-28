@@ -1,14 +1,14 @@
 # ML STATE
 
-_Last updated: 2026-12-28 (0.5.0 is published; 0.6.0 is on the branch `release/0.6.0`; the evaluated link and risk models are the default)_
+_Last updated: 2026-12-28 (version 0.6.0 is published; the evaluated link and risk models are the default)_
 
-## Version 0.6.0 (branch `release/0.6.0`, not merged or published)
+## Version 0.6.0 (2026-12-28, current)
 - Background jobs, decisions of the verifiers, quality report and alarms, module for the Spring Boot backend, panel for the verifier page, kit for the test on real appeals. Models, rules and scores are those of 0.5.0.
 - **The website cannot use it completely yet:** no branch of the team's repository has campaigns in the backend. When they exist, one class (`CampaignEvidence`) connects them. Until then the module is tested with invented campaigns against the real service and PostgreSQL, and the panel in a browser with recorded answers.
 - Thresholds of the alarms (10 points, p < 0.001, at least 30 and 100 analyses) are chosen by reasoning, not measured: no real traffic exists.
 - Do not train on `GET /v1/decisions` without care: the verifiers saw the answer of the service first.
 
-## Version 0.5.0 (2026-12-28, published)
+## Version 0.5.0 (2026-12-28)
 - Several instances on one database, audit log, metrics, HTTPS, backups with a tested restore, pinned packages, vulnerability scans, load test. Stricter fixed rules, see `CHANGELOG.md` and [results/copied_appeal_rule/](results/copied_appeal_rule/README.md).
 - **Still open, cannot be solved by code alone:** no test on real appeals; no independent security test; 5.6% of the faulty test campaigns are `low_concern`; a well-made forged document is not recognised; a rewritten appeal is not recognised as a copy.
 
