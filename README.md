@@ -38,7 +38,7 @@ UIU CSE, Software Engineering Lab, Group 7 (Team Anirban)
 **Connecting the website? Follow [integration/ML_INTEGRATION_GUIDE.md](integration/ML_INTEGRATION_GUIDE.md)** (Java client, TypeScript types, real examples).
 
 ```bash
-docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.4.0
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.5.0
 ```
 
 The models for Bangla names and handwriting are extra files in Git LFS (about 800 MB): clone with `git lfs install` done and add `-v "$PWD/ml/models:/models:ro"`.
