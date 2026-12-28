@@ -1,12 +1,33 @@
-# Local run for the backend team:  docker compose up --build
+# ML service with its database. Copy .env.example to .env, fill in the three secrets, then:  docker compose up -d --build
 services:
   aastha-ml:
     build: .
-    image: aastha-ml:latest
-    ports: ["8000:8000"]
+    image: aastha-ml:0.4.0
+    ports: ["127.0.0.1:8000:8000"]   # reachable from this computer only; the backend on another host needs HTTPS in front
     environment:
-      AASTHA_HMAC_KEY: ${AASTHA_HMAC_KEY:-dev-only-change-me}
-      AASTHA_DEMO: "1"
+      AASTHA_ENV: production
+      AASTHA_API_KEYS: ${AASTHA_API_KEYS:?copy .env.example to .env and fill it in}
+      AASTHA_HMAC_KEY: ${AASTHA_HMAC_KEY:?copy .env.example to .env and fill it in}
+      AASTHA_DATABASE_URL: postgresql://aastha_ml:${AASTHA_DB_PASSWORD:?copy .env.example to .env and fill it in}@db:5432/aastha_ml
     volumes:
       - ./models:/models:ro   # fine-tuned NER + handwriting models (scripts/stage_models.py)
+    depends_on:
+      db: {condition: service_healthy}
     restart: unless-stopped
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: aastha_ml
+      POSTGRES_DB: aastha_ml
+      POSTGRES_PASSWORD: ${AASTHA_DB_PASSWORD:?copy .env.example to .env and fill it in}
+    volumes:
+      - cases:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aastha_ml"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  cases:

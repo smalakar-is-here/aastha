@@ -261,7 +261,7 @@ def test_matcher_snr_gate_payment_redirect_threshold():
 
 # ---------- (f) FastAPI TestClient End-to-End Tests (/v2/* and /v1/*) ----------
 def test_fastapi_v2_and_v1_endpoints():
-    assert __version__ == "0.3.0"
+    assert __version__ == "0.4.0"
     assert app.version == __version__
     client = TestClient(app)
 

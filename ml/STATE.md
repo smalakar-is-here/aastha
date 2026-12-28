@@ -2,11 +2,17 @@
 
 _Last updated: 2026-12-28 (version 0.3.0: ready for the team's backend; evaluated link and risk models are the default)_
 
+## Version 0.4.0 (branch `release/0.4.0`, not released)
+- Added: campaigns saved in PostgreSQL or SQLite, API keys with limits, PDF reading, erasure of a campaign, compose file with database. The risk and link models are those of 0.3.0; the example campaigns get the same scores.
+- Checked on GitHub Actions: test suite with a real PostgreSQL; Docker image with OCR, API key and PostgreSQL, also after replacing the containers and with the database stopped; Java client with a PDF.
+- **Known limit, also in 0.3.0:** a word-for-word copy of an appeal with another payment number is `low_concern` when no illness can be read (link probability 0.79, reported from 0.90). `test_copied_appeal_without_an_illness` is marked as an expected failure.
+- Known limits: one instance only, no HTTPS in the service, no test on real appeals. The offline image needs three more wheels (end of `requirements-serve.lock.txt`).
+
 ## Integration with the website (2026-12-28, version 0.3.0)
 - The team works in `mahmudul286/Aastha` (Spring Boot 4.2, Next.js). Their backend had no call to the ML service yet. Guide, Java client, TypeScript types, examples and check: [../integration/ML_INTEGRATION_GUIDE.md](../integration/ML_INTEGRATION_GUIDE.md).
 - Endpoint for the website: `/v1/analyze/campaign`, with the fields of the campaign form. The published `/v2` contract, Postman collection and gateway never matched the service.
 - Checked on `uiu` with OCR and all models: 123 tests passed, 2 skipped; `integration/tests/check_ml_service.py` passed. First bill picture: 29 s on 2 cores.
-- Known limits: no PDF, cases are kept in memory only (send them again after a restart), an appeal without documents can still be `low_concern` (signal `NO_EVIDENCE`), no test on real appeals.
+- Known limits of 0.3.0: no PDF, cases are kept in memory only (send them again after a restart), an appeal without documents can still be `low_concern` (signal `NO_EVIDENCE`), no test on real appeals.
 - Datasets used by the shipped models: NHFCBD-2025, B-NER, BLUGE, DHP-BD, RxHandBD, and generated campaigns. `bd_medicines` was used in the evaluation of handwriting only.
 
 ## Approach

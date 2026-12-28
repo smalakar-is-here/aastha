@@ -42,25 +42,25 @@ class ClinicalOcrTriage(str, Enum):
 
 # ---------- v0.1.0 inputs ----------
 class DocumentIn(BaseModel):
-    doc_id: str
+    doc_id: str = Field(..., max_length=200)
     doc_type: DocType = DocType.other
-    text: Optional[str] = Field(None, description="Pre-extracted text; if absent, OCR runs on image_b64")
-    image_b64: Optional[str] = Field(None, description="Base64 image of the document (png/jpg)")
+    text: Optional[str] = Field(None, max_length=100_000, description="Pre-extracted text; if absent, OCR runs on image_b64")
+    image_b64: Optional[str] = Field(None, description="Base64 file of the document: PNG, JPG, WebP or PDF")
 
 
 class CampaignIn(BaseModel):
-    campaign_id: str
+    campaign_id: str = Field(..., min_length=1, max_length=200)
     category: Category = Category.medical
-    source: str = Field("aastha", description="aastha | facebook | other platform name")
-    text: str = Field(..., description="Appeal text (Bangla / English / Banglish)")
+    source: str = Field("aastha", max_length=100, description="aastha | facebook | other platform name")
+    text: str = Field(..., max_length=20_000, description="Appeal text (Bangla / English / Banglish)")
     payment_number: Optional[str] = Field(None, description="bKash/Nagad number; HMAC-ed, never stored raw")
-    documents: list[DocumentIn] = []
-    images: list[str] = Field([], description="Base64 photos attached to the appeal")
+    documents: list[DocumentIn] = Field([], max_length=20)
+    images: list[str] = Field([], max_length=20, description="Base64 photos attached to the appeal")
     # What the fundraiser typed into the form. A value given here is used instead of the one read from `text`.
-    patient_name: Optional[str] = Field(None, description="Beneficiary name from the campaign form")
-    hospital: Optional[str] = Field(None, description="Hospital or institution from the campaign form")
+    patient_name: Optional[str] = Field(None, max_length=200, description="Beneficiary name from the campaign form")
+    hospital: Optional[str] = Field(None, max_length=300, description="Hospital or institution from the campaign form")
     amount_bdt: Optional[float] = Field(None, gt=0, description="Requested amount (BDT) from the campaign form")
-    diagnosis: Optional[str] = Field(None, description="Illness from the campaign form, if it has such a field")
+    diagnosis: Optional[str] = Field(None, max_length=300, description="Illness from the campaign form, if it has such a field")
 
 
 class HandwritingIn(BaseModel):
@@ -85,6 +85,8 @@ class DocumentResult(BaseModel):
     fields: ExtractedFields
     phash: Optional[str] = None
     ocr_confidence: Optional[float] = None
+    pages: Optional[int] = Field(None, description="Pages in the file")
+    pages_read: Optional[int] = Field(None, description="Pages that were checked; less than `pages` for a long PDF")
 
 
 class MedicineCandidate(BaseModel):
@@ -242,7 +244,7 @@ class SnrGateResponse(BaseModel):
 
 class SotaHealthResponse(BaseModel):
     status: str = "ok"
-    service_version: str = "0.3.0"
+    service_version: str = "0.4.0"
     engines: dict[str, str]
     active_defenses: list[str]
     benchmarks: dict[str, dict[str, Any]]

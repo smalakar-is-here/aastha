@@ -4,6 +4,27 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - not released (branch `release/0.4.0`)
+
+### Added
+- Campaigns can be saved in PostgreSQL or SQLite (`AASTHA_DATABASE_URL`) and are known again after a restart. `DELETE /v1/cases/{id}` erases one.
+- API keys (`AASTHA_API_KEYS`, header `X-API-Key`), limits for the size and number of requests, and `AASTHA_ENV=production`, which refuses to start without secrets.
+- PDF documents are read, by default the first 5 pages (`DOC_PARTLY_READ` if there are more).
+- `ml/docker-compose.yml` starts the service with its own PostgreSQL. It now needs a `.env` file (`ml/.env.example`).
+- Java client: API key, `DocumentInput.ofFile`, `eraseCampaign`.
+- `COPIED_APPEAL`: an appeal with the same words as another campaign but a different payment number is at least `review_required`. Before, it could be `low_concern` when no illness was named.
+
+### Changed
+- A campaign sent again replaces its earlier version completely. Before, old hospital, payment and document links remained.
+- Limits: 20 documents and 20 photos for a campaign, 20,000 characters of text, 64 million pixels for a picture.
+- `/demo` does not exist when API keys are set.
+
+### Fixed
+- The service no longer stops at the start when the large models were cloned without Git LFS. It runs without them and says so.
+- Campaigns analysed at the same moment could miss each other or fail.
+
+The risk and link models and their scores are those of 0.3.0. `COPIED_APPEAL` is a fixed rule beside them.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added
