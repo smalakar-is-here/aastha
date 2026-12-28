@@ -95,7 +95,7 @@ The service speaks HTTP. If the backend runs on another host, put HTTPS in front
 - **Run it in the background** (`@Async`). Reading a scanned page took 29 seconds for the first page on 2 CPU cores, so do not let the fundraiser wait for it.
 - **PDF files are read** (since 0.4.0), the first 5 pages. A longer file gives the signal `DOC_PARTLY_READ`, a damaged or password-protected one `DOC_UNREADABLE`. Photos of the appeal must be pictures. Several long scans can take longer than the 120 seconds the client waits; raise `read-timeout-seconds` if that happens.
 - **Send the payment number when there is one.** Two of the four kinds of links depend on it. `CreateCampaignPayload` has no such field yet.
-- **The appeal text must name the illness** (send title, summary and the full story). Without it, even a word-for-word copy with another payment number is currently answered with `low_concern`.
+- **Send the whole appeal** (title, summary and full story), so that the illness can be read and copies are recognised. An appeal with the same words as another one but a different payment number is never `low_concern` (since 0.4.0).
 - **After a restart** a service with `AASTHA_DATABASE_URL` still knows all campaigns. Without it they are forgotten: send them again, oldest first. Sending the same `campaign_id` again is safe and replaces the old version.
 - **503 means not saved.** The database was not reachable. The client returns an empty result; send the campaign again later.
 - **Erasure:** when a campaign or account is deleted, call `mlClient.eraseCampaign(id)`.
@@ -122,9 +122,11 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 | `NO_EVIDENCE`, `NO_COST_DOCUMENT` | No document, or none with a cost. **The level can still be `low_concern`**, so show this signal clearly |
 | `DOC_UNREADABLE`, `PHOTO_UNREADABLE` | A file could not be read |
 | `DOC_PARTLY_READ` | Only the first pages of a long PDF were checked |
+| `COPIED_APPEAL` | The same words as another campaign, but another payment number |
 | `document_reuse` | The same document was used for another patient |
 | `payment_shared` | One payment number for different patients |
 | `payment_redirect` | The same patient, but another payment number: possibly a copied appeal |
+| `similar_text` | The same words as the other campaign |
 | `same_case_consistent` | The same patient again, without contradiction. Usually harmless |
 
 ## 4. Examples

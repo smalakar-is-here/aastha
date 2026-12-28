@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - PDF documents are read, by default the first 5 pages (`DOC_PARTLY_READ` if there are more).
 - `ml/docker-compose.yml` starts the service with its own PostgreSQL. It now needs a `.env` file (`ml/.env.example`).
 - Java client: API key, `DocumentInput.ofFile`, `eraseCampaign`.
+- `COPIED_APPEAL`: an appeal with the same words as another campaign but a different payment number is at least `review_required`. Before, it could be `low_concern` when no illness was named.
 
 ### Changed
 - A campaign sent again replaces its earlier version completely. Before, old hospital, payment and document links remained.
@@ -22,7 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The service no longer stops at the start when the large models were cloned without Git LFS. It runs without them and says so.
 - Campaigns analysed at the same moment could miss each other or fail.
 
-The risk and link models are those of 0.3.0.
+The risk and link models and their scores are those of 0.3.0. `COPIED_APPEAL` is a fixed rule beside them.
 
 ## [0.3.0] - 2026-12-28
 

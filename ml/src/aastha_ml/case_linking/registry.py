@@ -124,6 +124,7 @@ class CaseRegistry:
         self._by_hosp: dict[str, set[str]] = defaultdict(set)
         self._by_pay: dict[str, set[str]] = defaultdict(set)
         self._by_name: dict[str, set[str]] = defaultdict(set)
+        self._by_text: dict[str, set[str]] = defaultdict(set)
         self._hash_ids: list[str] = []
         self._hash_bits: list[np.ndarray] = []
 
@@ -149,6 +150,15 @@ class CaseRegistry:
         c.discard(rec.campaign_id)
         return c
 
+    def copies(self, rec: CaseRecord) -> list[str]:
+        """Campaigns with the same words (numbers and punctuation do not count) but another payment number.
+
+        Only identical words: at 92% similarity, a third of the honest generated campaigns had such a "copy".
+        """
+        pay = rec.fields.phone_hmac
+        same = self._by_text.get(_text_key(rec.text), ()) if pay else ()
+        return sorted(i for i in same if i != rec.campaign_id and self.cases[i].fields.phone_hmac not in (None, pay))
+
     def classify(self, f: dict[str, float]) -> tuple[str, float, list[str]] | None:
         return self.matcher.classify(f) if self.matcher else classify_pair(f)
 
@@ -167,7 +177,7 @@ class CaseRegistry:
         """Forget a campaign, with the hospital, payment and document nodes that only it had."""
         if self.cases.pop(cid, None) is None:
             return False
-        for index in (self._by_hosp, self._by_pay, self._by_name):
+        for index in (self._by_hosp, self._by_pay, self._by_name, self._by_text):
             for key in [k for k, ids in index.items() if cid in ids]:
                 index[key].discard(cid)
                 if not index[key]:
@@ -195,6 +205,8 @@ class CaseRegistry:
             self._by_pay[rec.fields.phone_hmac].add(cid)
         for t in self._name_tokens(rec):
             self._by_name[t].add(cid)
+        if key := _text_key(rec.text):
+            self._by_text[key].add(cid)
         for h in rec.doc_hashes:
             self._hash_ids.append(cid)
             self._hash_bits.append(_hash_bits(h))
