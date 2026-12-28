@@ -1,6 +1,6 @@
 # ML Deliverables for the Team
 
-> **Start here: [ML_INTEGRATION_GUIDE.md](ML_INTEGRATION_GUIDE.md).** It is written for ML service 0.5.0.
+> **Start here: [ML_INTEGRATION_GUIDE.md](ML_INTEGRATION_GUIDE.md).** It is written for ML service 0.6.0.
 
 **Decision (2026-12-09):** the ML runs as a **separate service**. The website and the mobile app never load model files directly.
 

@@ -22,6 +22,9 @@ REQUESTS = Counter("aastha_requests_total", "Requests", ["path", "status"])
 SECONDS = Histogram("aastha_request_seconds", "Time for an answer", ["path"], buckets=(.05, .1, .25, .5, 1, 2.5, 5, 10, 30, 60, 120))
 ANALYSES = Counter("aastha_analyses_total", "Analyzed campaigns and posts", ["risk_level"])
 CASES = Gauge("aastha_cases", "Known campaigns")
+JOBS = Gauge("aastha_jobs", "Campaigns that wait for their analysis or are being analyzed")
+JOB_WAIT = Gauge("aastha_job_wait_seconds", "Waiting time of the oldest campaign in the queue")
+ALARM = Gauge("aastha_alarm", "1 if a person should look at it, see GET /v1/quality", ["code"])
 
 log = logging.getLogger("aastha.requests")
 if not log.handlers:

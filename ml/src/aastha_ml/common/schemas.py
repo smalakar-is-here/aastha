@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -145,6 +145,26 @@ class AnalysisResult(BaseModel):
     disclaimer: str = "AI-assisted signals only. Final decision is made by an authorized human reviewer."
 
 
+# ---------- v0.6.0 jobs and decisions ----------
+class Job(BaseModel):
+    job_id: str
+    campaign_id: str
+    state: Literal["queued", "running", "done", "failed", "replaced"] = Field(..., description="replaced: a newer version of the campaign was sent")
+    attempts: int
+    created: str
+    changed: str
+    result: AnalysisResult | None = Field(None, description="Only when state is done")
+    error: str | None = None
+
+
+class DecisionIn(BaseModel):
+    """What the verifier found out. No names and no free text: keep the note of the verifier in the backend."""
+    model_config = ConfigDict(extra="forbid")
+
+    outcome: Literal["genuine", "faulty", "unsure"] = Field(..., description="The appeal itself. A rejected campaign is not always faulty")
+    wrong_signals: list[Annotated[str, Field(pattern=r"^[A-Z_]{1,60}$")]] = Field([], max_length=30, description="Codes of signals that were not true")
+
+
 # ---------- v0.2.0 SOTA engine schemas ----------
 class AttestationPayload(BaseModel):
     """Cryptographic/moderator HMAC-SHA256 attestation for verified benign links."""
@@ -244,7 +264,7 @@ class SnrGateResponse(BaseModel):
 
 class SotaHealthResponse(BaseModel):
     status: str = "ok"
-    service_version: str = "0.5.0"
+    service_version: str = "0.6.0"
     engines: dict[str, str]
     active_defenses: list[str]
     benchmarks: dict[str, dict[str, Any]]

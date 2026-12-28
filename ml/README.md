@@ -1,6 +1,6 @@
 # Aastha ML: Evidence Intelligence, Case Linking, Risk Scoring
 
-The ML service of AASTHA, version 0.5.0. Status and decisions: [STATE.md](STATE.md). Connecting the website: [the guide](../integration/ML_INTEGRATION_GUIDE.md).
+The ML service of AASTHA, version 0.6.0. Status and decisions: [STATE.md](STATE.md). Connecting the website: [the guide](../integration/ML_INTEGRATION_GUIDE.md).
 
 | Part | Folder | What runs in the service |
 |---|---|---|

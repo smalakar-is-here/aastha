@@ -1,6 +1,6 @@
 # AASTHA ML model cards
 
-One card per model in the AASTHA ML service (version 0.5.0). Each card says what the model does, what it was trained and tested on, how well it did, and where it fails. Every number links to the results file it came from.
+One card per model in the AASTHA ML service (version 0.6.0). Each card says what the model does, what it was trained and tested on, how well it did, and where it fails. Every number links to the results file it came from.
 
 **Read this first.** All outputs are review signals for human verifiers. No model output may reject a campaign or block a payout on its own.
 

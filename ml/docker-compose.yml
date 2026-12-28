@@ -5,7 +5,7 @@
 services:
   aastha-ml:
     build: .
-    image: ghcr.io/smalakar-is-here/aastha-ml:0.5.0
+    image: ghcr.io/smalakar-is-here/aastha-ml:0.6.0
     ports: ["127.0.0.1:8000:8000"]   # plain HTTP, reachable from this computer only
     environment:
       AASTHA_ENV: production

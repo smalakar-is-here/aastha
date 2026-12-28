@@ -66,7 +66,7 @@ jobs:
       - run: $COMPOSE --profile https up -d --build || { sudo ss -tlnp; exit 1; }   # port 443 is sometimes taken on GitHub's machines, so 8443
       - name: Known vulnerabilities in the image that can be fixed
         run: |
-          trivy() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy:/root/.cache aquasec/trivy:0.77.0 image -q --ignore-unfixed "$@" ghcr.io/smalakar-is-here/aastha-ml:0.5.0; }
+          trivy() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy:/root/.cache aquasec/trivy:0.77.0 image -q --ignore-unfixed "$@" ghcr.io/smalakar-is-here/aastha-ml:0.6.0; }
           trivy --severity HIGH,CRITICAL
           trivy --severity CRITICAL --exit-code 1
       - name: Check it like the backend does
@@ -109,7 +109,7 @@ jobs:
           test "$code" = 200
       - name: Production mode does not start without secrets
         run: |
-          if docker run --rm -e AASTHA_ENV=production ghcr.io/smalakar-is-here/aastha-ml:0.5.0 > log.txt 2>&1; then exit 1; fi
+          if docker run --rm -e AASTHA_ENV=production ghcr.io/smalakar-is-here/aastha-ml:0.6.0 > log.txt 2>&1; then exit 1; fi
           grep "AASTHA_ENV=production needs" log.txt
       - if: always()
         run: $COMPOSE logs aastha-ml | tail -60

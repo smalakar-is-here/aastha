@@ -6,6 +6,7 @@ aastha_ml_cases  one JSON record for each campaign: the names, hospital, amount 
                  with masked contacts, payment numbers only as keyed HMAC. Files are not stored, only their fingerprints.
                  An erased campaign leaves its ID with an empty record, so that the other instances forget it, too.
 aastha_ml_audit  who analyzed or erased which campaign, when, and with which result
+aastha_ml_desk_* jobs, results and decisions of the verifiers: see desk.py
 """
 from __future__ import annotations
 
@@ -21,9 +22,11 @@ from datetime import UTC, datetime
 
 from ..common.ids import hmac_id
 from ..common.schemas import CaseMatch, ExtractedFields
+from .desk import DESK_TABLES, Desk
 from .registry import CaseRecord
 
 log = logging.getLogger(__name__)
+MEMORY = "sqlite:///:memory:"
 _LOCK = 7_205_001  # any fixed number: the PostgreSQL lock that all instances share
 _TABLES = (
     "CREATE TABLE IF NOT EXISTS aastha_ml_cases (campaign_id TEXT PRIMARY KEY, record TEXT NOT NULL, rev BIGINT NOT NULL DEFAULT 0)",
@@ -50,7 +53,7 @@ def _load(text: str) -> tuple[CaseRecord, list[CaseMatch]]:
     return CaseRecord(**c), [CaseMatch(**m) for m in d["matches"]]
 
 
-class CaseStore:
+class CaseStore(Desk):
     """Use every method except ok() inside `with store.exclusive():`, one transaction that only one instance can have at a time."""
 
     def __init__(self, url: str, wait_seconds: float = 30) -> None:
@@ -95,6 +98,13 @@ class CaseStore:
             except self._errors():
                 pass
 
+    def _undo(self) -> None:
+        """Undo the transaction. The connection is closed, too, unless the data lives in it."""
+        if self._url != MEMORY:
+            self._close()
+        elif self._conn is not None and self._conn.in_transaction:
+            self._conn.execute("ROLLBACK")
+
     def _begin(self) -> None:
         if self._conn is None:
             self._conn = self._connect()
@@ -110,16 +120,16 @@ class CaseStore:
                 try:
                     self._begin()
                 except errors:  # the connection was lost since the last request: open it again, once
-                    self._close()
+                    self._undo()
                     self._begin()
                 yield
                 self._conn.execute("COMMIT")
             except errors as e:
-                self._close()  # also undoes the transaction
+                self._undo()
                 # the message of the driver can contain the address and the user of the database
                 raise StorageError(f"the {self.kind} database cannot be used ({type(e).__name__})") from e
             except BaseException:
-                self._close()
+                self._undo()
                 raise
 
     def _run(self, sql: str, args: tuple = ()) -> list[tuple]:
@@ -132,7 +142,7 @@ class CaseStore:
             self._run("ALTER TABLE aastha_ml_cases ADD COLUMN IF NOT EXISTS rev BIGINT NOT NULL DEFAULT 0")
         elif "rev" not in [c[1] for c in self._run("PRAGMA table_info(aastha_ml_cases)")]:
             self._run("ALTER TABLE aastha_ml_cases ADD COLUMN rev BIGINT NOT NULL DEFAULT 0")
-        for sql in _TABLES[1:]:
+        for sql in _TABLES[1:] + DESK_TABLES:
             self._run(sql)
 
     def _check_key(self) -> None:
