@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a reproducible defect in Project AASTHA v0.2.0 (ML, Blockchain Escrow, API Contracts, or CI/CD)
+about: Report a reproducible defect in Project AASTHA (ML, Blockchain Escrow, API Contracts, or CI/CD)
 title: "[BUG] "
 labels: bug, triage
 assignees: ""
@@ -43,10 +43,10 @@ assignees: ""
 
 ## Environment
 
-- **Release / Commit:** `v0.2.0` (or commit SHA)
+- **Release / Commit:** (e.g., 0.5.0, see `/health`, or commit SHA)
 - **OS:** (e.g., Ubuntu 22.04, macOS, Windows WSL2)
 - **Python Version:** (e.g., 3.11.x)
-- **Node.js / Hardhat Version:** (e.g., Node 20.x)
+- **Node.js / Hardhat Version:** (e.g., Node 22.x)
 
 ## Logs or Sanitized Payload
 

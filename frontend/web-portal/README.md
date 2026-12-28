@@ -1,5 +1,7 @@
 # Project AASTHA v0.2.0 — Web Verification Portal
 
+> **Prototype of 0.2.0, do not build on it.** It calls `/api/v2/*`, which the team's backend does not have. The website is in [`frontend/src/`](../src/); see [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
+
 **UIU CSE Software Engineering Lab · Group 7 (Team Anirban)**  
 Next.js 15 (App Router) + TypeScript + Tailwind CSS transparency & verification portal for Project AASTHA v0.2.0.
 

@@ -1,5 +1,7 @@
 # AASTHA Mobile Flutter SDK (`v0.2.0`)
 
+> **Prototype of 0.2.0, do not build on it.** It calls `/api/v2/*`, which the team's backend does not have; see [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
+
 Flutter/Dart client SDK and verification UI widgets for **Project AASTHA** (UIU CSE Software Engineering Lab — Group 7 / Team Anirban), built for mobile donors and medical/disaster campaigners in Bangladesh.
 
 ## Included Components

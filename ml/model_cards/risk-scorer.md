@@ -1,5 +1,7 @@
 # Model card: campaign risk scorer (`MoNCE-Tri v3`, `v0.2.0`)
 
+> **Since version 0.3.0 `/v1/analyze/*` uses another scorer**, `xgb_monotone_paper_v8`: one XGBoost model with 14 inputs and monotone constraints (`risk/evaluated.py`). In the clean evaluation it finds `66.8%` of the faulty campaigns at 5% false alarms. Version 0.5.0 adds fixed rules: no documents, nothing found in them, an edited file or a copied appeal is never `low_concern` ([test](../results/copied_appeal_rule/README.md)). The rest of this card describes the older formula, which only `/v2/*` and `AASTHA_ENGINE=standard` still use.
+
 _Upgraded from `noisy-or-v0` (`v0.1.0`) on 2026-12-14._
 
 ## What it does
@@ -36,8 +38,6 @@ Generated campaigns only: 10 test blocks, 10,000 campaigns, 4,069 with a fault. 
 
 ### Sybil & Graph Robustness
 - **HMAC Sybil Guard:** Defends against fake-benign-link injection attacks attempting to suppress risk via fabricated repeat-case edges, while preserving legitimate repeat-case linking.
-
-A scorer trained in the clean evaluation (`xgb_mono`) finds `66.8%` of faulty campaigns at 5% false alarms. It is not part of the service.
 
 ## Limits & Operational Policy
 - **Synthetic fraud benchmark:** Training and 1,000-round verification rely on synthetic campaign fault graphs combined with real component models (OCR, NER, handwriting). Recalibrate conformal thresholds on real human verifier decisions once production labels accumulate.
