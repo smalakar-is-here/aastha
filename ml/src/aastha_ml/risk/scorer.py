@@ -103,6 +103,18 @@ def linking_signals(matches: list[CaseMatch]) -> list[Signal]:
     return sig
 
 
+def copied_appeal(copies: list[str], matches: list[CaseMatch]) -> tuple[Signal, list[CaseMatch]]:
+    """A fixed rule beside the models: same words, another payment number. Gives the signal and the links not reported yet."""
+    known = {m.campaign_id for m in matches}
+    new = [CaseMatch(campaign_id=c, score=1.0, relation="similar_text", shared=["appeal_text"],
+                     reasons=["same words, another payment number"]) for c in copies if c not in known]
+    more = len(copies) - 1
+    return Signal(code="COPIED_APPEAL", severity=0.6,
+                  message_en=f"The appeal has the same words as campaign {copies[0]}{f' and {more} more' if more else ''}, but another payment number.",
+                  message_bn=f"আবেদনের লেখা ক্যাম্পেইন {copies[0]}{f' ও আরও {more}টির' if more else '-এর'} সাথে হুবহু মিলে যায়, কিন্তু পেমেন্ট নম্বর ভিন্ন।",
+                  evidence={"campaign_ids": copies}), new
+
+
 def _score_noisy_or(signals: list[Signal]) -> tuple[float, RiskLevel]:
     """Legacy v0.1.0 Noisy-OR combination."""
     p_clean = 1.0

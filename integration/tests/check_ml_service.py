@@ -45,7 +45,7 @@ def estimate(name, total, hospital=HOSPITAL, illness="Chronic Kidney Disease"):
 
 
 def campaign(cid, name, amount, pay, doc, **kw):
-    return {"campaign_id": cid, "category": "medical", "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।", "patient_name": name,
+    return {"campaign_id": cid, "category": "medical", "text": f"আমার বাবা {name} খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।", "patient_name": name,
             "hospital": HOSPITAL, "amount_bdt": amount, "payment_number": pay, "documents": [doc]} | kw
 
 

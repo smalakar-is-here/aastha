@@ -77,12 +77,54 @@ def test_after_a_restart_the_answers_are_the_same(url):
         sorted(map(str, second.registry.graph.edges(data=True)))
 
 
-@pytest.mark.xfail(strict=True, reason="known limit: the link model is only 79% sure, it reports from 90%")
-def test_copied_appeal_without_an_illness():
+# ---------- same words, another payment number ----------
+def copy_of(old, **kw):
     a = Analyzer()
-    a.analyze(campaign("old", diagnosis=None))
-    r = a.analyze(campaign("new", pay="01911000003", source="facebook", diagnosis=None))
-    assert "payment_redirect" in {m.relation for m in r.case_matches}
+    a.analyze(old)
+    return a.analyze(campaign("new", pay="01911000003", **{"text": old.text, "diagnosis": None} | kw))
+
+
+def codes(r):
+    return {s.code for s in r.signals}
+
+
+def test_a_copied_appeal_always_goes_to_a_person():
+    old = campaign("old", diagnosis=None)
+    r = copy_of(old)  # the link model alone is only 79% sure and says low_concern
+    assert r.risk_level.value == "review_required" and r.risk_score < 0.1
+    assert "COPIED_APPEAL" in codes(r)
+    assert [(m.campaign_id, m.relation) for m in r.case_matches] == [("old", "similar_text")]
+    # other name, hospital, number in the text and punctuation: no field of the two campaigns is the same
+    other = copy_of(old, name="Kamal Hossain", hospital="Square Hospital",
+                    text="সাহায্য প্রয়োজন!! বিকাশ: 01911-000003")
+    assert "COPIED_APPEAL" in codes(other) and other.risk_level.value != "low_concern"
+
+
+def test_a_copy_that_the_model_reports_keeps_its_level_and_link():
+    r = copy_of(campaign("old"), diagnosis="Chronic Kidney Disease")
+    assert r.risk_level.value == "high_concern"
+    assert [m.relation for m in r.case_matches] == ["payment_redirect"]
+
+
+def test_what_is_not_a_copied_appeal():
+    old = campaign("old", diagnosis=None)
+    a = Analyzer()
+    a.analyze(old)
+    same_number = a.analyze(campaign("b", diagnosis=None), register=False)
+    sent_again = a.analyze(campaign("old", pay="01911000003", diagnosis=None), register=False)
+    no_number = a.analyze(campaign("c", pay="", text=old.text.replace("01711000001", ""), diagnosis=None),
+                          register=False)
+    other_words = a.analyze(campaign("d", pay="01911000003", text="সাহায্য দরকার", diagnosis=None),
+                            register=False)
+    for r in (same_number, sent_again, no_number, other_words):
+        assert "COPIED_APPEAL" not in codes(r)
+
+
+def test_many_copies_give_one_signal():
+    a = Analyzer()
+    for i in range(4):
+        r = a.analyze(campaign(f"c{i}", pay=f"0171100000{i}", diagnosis=None))
+    assert [s.evidence["campaign_ids"] for s in r.signals if s.code == "COPIED_APPEAL"] == [["c0", "c1", "c2"]]
 
 
 def test_the_database_has_no_payment_number(url):
@@ -103,7 +145,7 @@ def test_erased_and_corrected_campaigns_leave_nothing_behind(url):
     a.erase("y")
     for now in (a, Analyzer(store=CaseStore(url))):
         assert not now.registry.cases and not now.registry.graph and not now.registry._hash_ids
-        assert not now.registry._by_name and not now.registry._by_pay
+        assert not now.registry._by_name and not now.registry._by_pay and not now.registry._by_text
 
 
 def test_an_erased_campaign_does_not_come_back_through_a_link(url):

@@ -8,14 +8,14 @@ from . import __version__
 from .case_linking.matcher import load_default as load_matcher
 from .case_linking.registry import CaseRecord, CaseRegistry, pair_features
 from .case_linking.store import CaseStore
-from .common.schemas import AnalysisResult, CampaignIn, DocumentIn, DocumentResult, Signal
+from .common.schemas import AnalysisResult, CampaignIn, DocumentIn, DocumentResult, RiskLevel, Signal
 from .common.text import mask_contacts
 from .document_ai import handwriting as _hw
 from .document_ai import ocr
 from .document_ai.extract import extract_fields, match_diagnosis, match_hospital
 from .document_ai.pages import FileContent, read_file
 from .nlp import ner as _ner
-from .risk.scorer import consistency_signals, linking_signals, score
+from .risk.scorer import consistency_signals, copied_appeal, linking_signals, score
 from .vision.reuse import UnreadableImage, decode_image, phash
 
 _MATCHER = load_matcher()
@@ -130,6 +130,11 @@ class Analyzer:
             matches = self.registry.find_matches(rec)
             signals += linking_signals(matches)
             risk, level = score(signals)
+        if copies := self.registry.copies(rec):  # after the models: the score stays, but a person must look at it
+            signal, new = copied_appeal(copies, matches)
+            signals.append(signal)
+            matches = sorted(matches + new, key=lambda m: -m.score)
+            level = RiskLevel.review if level == RiskLevel.low else level
         if register:
             if self.store:  # first the database: if it fails, the caller gets an error and can send the campaign again
                 self.store.save(rec, matches)
