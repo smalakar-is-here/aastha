@@ -9,7 +9,8 @@ The ML service of AASTHA, version 0.6.0. Status and decisions: [STATE.md](STATE.
 | Reused pictures and documents | `src/aastha_ml/vision/` | Perceptual hash, 256 bits |
 | Links between campaigns | `src/aastha_ml/case_linking/` | XGBoost classifier; campaigns saved in PostgreSQL or SQLite |
 | Risk level and reasons | `src/aastha_ml/risk/` | XGBoost with monotone constraints (stronger evidence never lowers the score), beside fixed rules |
-| Web service | `src/aastha_ml/api/` | FastAPI with API keys, limits, audit log and metrics |
+| Web service | `src/aastha_ml/api/` | FastAPI with API keys, limits, background jobs, audit log and metrics |
+| Quality on real campaigns | `src/aastha_ml/quality.py`, `pilot/`, `monitoring/` | Decisions of the verifiers, alarms, [test on real appeals](pilot/README.md) |
 
 ## Run the service (for the backend team)
 
@@ -45,6 +46,8 @@ ml/
     processed/    model-ready tables and splits
   notebooks/      exploration (numbered: 01_xxx.ipynb)
   experiments/kaggle/  Kaggle kernel scripts (heavy training runs on Kaggle, not locally)
+  pilot/          test on real appeals with two reviewers
+  monitoring/     alarms for Prometheus
   models/         models of the service that are too large for the image (Git LFS)
   results/        metrics, plots and run outputs pulled back from Kaggle
   scripts/        CLI helpers (data prep, eval)

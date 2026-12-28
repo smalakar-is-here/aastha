@@ -25,11 +25,12 @@ Mobile app ────────┘                                       ├
 | File | For whom | What |
 |---|---|---|
 | [ML_INTEGRATION_GUIDE.md](ML_INTEGRATION_GUIDE.md) | Backend, frontend | Start the service, connect it, rules, meaning of every signal |
-| [Java client](../backend/src/main/java/com/aastha/backend/ml/) | Backend | Copy it into the Spring Boot project |
-| [frontend/mlAnalysis.ts](frontend/mlAnalysis.ts) | Frontend | TypeScript types of the answer |
+| [Java module](../backend/src/main/java/com/aastha/backend/ml/) | Backend | Queue, storage, access rules and endpoints. Copy it into the Spring Boot project and write `CampaignEvidence` |
+| [Panel](../frontend/src/components/verifier/MlAnalysisPanel.tsx), [requests](../frontend/src/lib/mlApi.ts), [types](../frontend/src/types/mlAnalysis.ts) | Frontend | The automatic check on the verifier page |
 | [examples/](examples/) | Both | Real requests and answers |
 | [api-contracts/openapi-live.json](api-contracts/openapi-live.json) | Both | Exact description of all endpoints, written by the running service |
 | [tests/check_ml_service.py](tests/check_ml_service.py) | Whoever runs the service | Checks a running service |
+| [tests/check_panel.py](tests/check_panel.py) | Frontend | Checks the panel in a browser |
 | [tests/load_test.py](tests/load_test.py) | Whoever runs the service | Measures how much it can handle |
 | [Model cards](../ml/model_cards/) | Report | What each model does, results, limits |
 
