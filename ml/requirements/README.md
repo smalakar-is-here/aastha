@@ -5,7 +5,7 @@ Write them again after a change of a `.in` file, or for newer versions (add `--u
 
 ```bash
 uv pip compile base.in -o base.txt --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_28
-uv pip compile ocr.in -o ocr.txt --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_28 --torch-backend cpu --emit-index-url
+uv pip compile ocr.in -o ocr.txt --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_28 --torch-backend cpu
 ```
 
 The offline image of the university server uses `../requirements-serve.lock.txt` instead.

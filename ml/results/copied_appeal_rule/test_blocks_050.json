@@ -1,0 +1,55 @@
+{
+ "campaigns": 10000,
+ "faulty": 4069,
+ "honest": 5931,
+ "faulty_levels_models_only": {
+  "high": 2600,
+  "low": 232,
+  "review": 1237
+ },
+ "faulty_levels_with_rule": {
+  "high": 2600,
+  "low": 227,
+  "review": 1242
+ },
+ "faulty_with_signal": {
+  "COPIED_APPEAL": {
+   "duplicate_appeal": 323,
+   "None": 13,
+   "doc_reuse": 4,
+   "payment_shared": 3
+  },
+  "NOTHING_FOUND_IN_DOCS": {},
+  "NO_EVIDENCE": {},
+  "DOC_EDITED": {}
+ },
+ "faulty_low_to_review": {
+  "duplicate_appeal": 2,
+  "doc_reuse": 1,
+  "None": 2
+ },
+ "honest_levels_models_only": {
+  "low": 4874,
+  "high": 255,
+  "review": 802
+ },
+ "honest_levels_with_rule": {
+  "low": 4860,
+  "high": 255,
+  "review": 816
+ },
+ "honest_with_signal": {
+  "COPIED_APPEAL": {
+   "repeat_campaign": 83,
+   "None": 13
+  },
+  "NOTHING_FOUND_IN_DOCS": {},
+  "NO_EVIDENCE": {},
+  "DOC_EDITED": {}
+ },
+ "honest_low_to_review": {
+  "None": 12,
+  "repeat_campaign": 2
+ },
+ "recall_at_5_percent_false_alarms_from_scores": 0.6679773900221184
+}
