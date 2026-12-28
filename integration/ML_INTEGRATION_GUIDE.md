@@ -136,7 +136,7 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 
 ## 4. Examples
 
-[`examples/`](examples/) has real requests and answers of the service: an honest campaign, false claims, a copied appeal with another payment number, a shared payment number, and a damaged PDF. The exact description of all endpoints is [`api-contracts/openapi-live.json`](api-contracts/openapi-live.json), written by the running service.
+[`examples/`](examples/) has real requests and answers of the service: an honest campaign, false claims, a copied appeal with another payment number, a shared payment number, a damaged PDF, and a campaign without documents. The exact description of all endpoints is [`api-contracts/openapi-live.json`](api-contracts/openapi-live.json), written by the running service.
 
 | Endpoint | Use |
 |---|---|
