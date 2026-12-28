@@ -46,3 +46,12 @@ Aastha-main work from the team Side.zip
 H200_*/
 /*.zip
 *.gdoc
+
+# Scripts with server addresses (kept in the Drive workspace)
+/ml/scripts/build_image_uiu.sh
+/ml/scripts/push_to_vm.sh
+/ml/scripts/relay_to_vm.sh
+/ml/scripts/sync_data_from_vm.sh
+/ml/scripts/sync_from_vm.sh
+/ml/scripts/uiu.sh
+/ml/scripts/uiu_tunnel.sh
