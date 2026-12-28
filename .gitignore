@@ -12,6 +12,9 @@ ml/data/processed/*
 ml/data/external/*
 !**/.gitkeep
 
+# Real appeals of the pilot test
+ml/pilot/work/
+
 # Secrets
 .env
 kaggle.json

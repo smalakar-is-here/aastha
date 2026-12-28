@@ -3,7 +3,7 @@
 
     python integration/tests/check_ml_service.py [http://localhost:8000] [--key API-KEY] [--save folder] [--keep]
 
-It sends four invented campaigns and erases them at the end. --save writes the requests and answers.
+It sends some invented campaigns and erases them at the end. --save writes the requests and answers.
 To see that a restart forgets nothing: run it with --keep, restart the service, run it with --after-restart.
 """
 import base64
@@ -70,6 +70,7 @@ else:
     sys.exit(f"no service at {BASE}")
 print(f"service {health['version']}: OCR {health['ocr_available']}, names {health['ner_available']}, handwriting {health['handwriting']}")
 LOW_IF_OLD = ["review_required", "high_concern"] + (["low_concern"] if health["version"] < "0.5" else [])
+JOBS = health["version"] >= "0.6"  # background analysis and decisions
 NEW = "storage" in health  # 0.4.0 or later: reads PDF files, erases campaigns
 print(f"storage {health.get('storage', 'memory')}, API key {'required' if health.get('api_key_required') else 'not required'}")
 if health.get("api_key_required"):
@@ -79,8 +80,9 @@ COPIED = campaign("3-other-payment-number", "Rafiqul Islam", 250000, "0191100000
 
 
 def erase():
-    done = [call(f"/v1/cases/{cid}", method="DELETE")[0] for cid in ("1-honest", "2-false-claims", "4-shared-payment-number", "5-pdf")]
-    check("erases the campaigns of this check", done == [204] * 4, str(done))
+    ids = ["1-honest", "2-false-claims", "4-shared-payment-number", "5-pdf"] + ["7-job"] * JOBS
+    done = [call(f"/v1/cases/{cid}", method="DELETE")[0] for cid in ids]
+    check("erases the campaigns of this check", done == [204] * len(ids), str(done))
 
 
 if "--after-restart" in args:
@@ -101,6 +103,25 @@ pdf = base64.b64encode(b"%PDF-1.4\n").decode()
 analyze("a damaged PDF is reported, not a crash", campaign("5-pdf", "Jamal Uddin", 100000, "01611000005", {"doc_id": "doc-1", "doc_type": "invoice", "image_b64": pdf}),
         ["low_concern", "review_required", "high_concern"], ["DOC_UNREADABLE"])
 analyze("no document at all is never low concern", campaign("6-no-document", "Tareq Barua", 100000, "01511000006", None, documents=[]), LOW_IF_OLD, ["NO_EVIDENCE"], path="/v1/analyze/external-post")
+if JOBS:
+    body = campaign("7-job", "Farida Parvin", 180000, "01311000007", estimate("Farida Parvin", "1,80,000"))
+    status, first = call("/v1/jobs", body)
+    job = first
+    for _ in range(120):
+        if status not in (200, 202) or job["state"] in ("done", "failed"):
+            break
+        time.sleep(0.5)
+        status, (job,) = call(f"/v1/jobs?id={first['job_id']}")
+    check("analyzes a campaign in the background", bool(job.get("result")) and job["result"]["campaign_id"] == "7-job", f"HTTP {status} {job.get('state')}")
+    decision = {"outcome": "faulty", "wrong_signals": ["PATIENT_NAME_MISMATCH"]}
+    status, _ = call("/v1/cases/2-false-claims/decision", decision)
+    quality = call("/v1/quality")[1]
+    check("takes the decision of a verifier", status == 204 and quality["faulty_not_low"]["count"] >= 1, f"HTTP {status} {quality.get('outcomes')}")
+    check("no alarm", quality["alarms"] == [], str(quality["alarms"]))
+    if save:
+        for name, content in {"7-job": {"request": "POST /v1/jobs", "body": body, "answer": first, "later": f"GET /v1/jobs?id={first['job_id']}", "answer_later": [job]},
+                              "8-decision": {"request": "POST /v1/cases/2-false-claims/decision", "body": decision, "answer": None, "later": "GET /v1/quality", "answer_later": quality}}.items():
+            (save / f"{name}.json").write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 status, a = call("/v2/triage/monce-tri", campaign("6", "Rafiqul Islam", 250000, "01711000001", estimate("Rafiqul Islam", "2,50,000")))
 check("/v2/triage/monce-tri refuses a whole campaign", status == 422, f"HTTP {status}")
 if health["ocr_available"] and BILL.is_file():

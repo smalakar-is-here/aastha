@@ -4,6 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
 import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
@@ -71,7 +75,24 @@ public final class MlModels {
         };
     }
 
+    /** What the verifier found out. No names and no notes: they stay in this backend. */
+    public record Decision(
+            @JsonProperty("outcome") @NotNull @Pattern(regexp = "genuine|faulty|unsure", message = "must be genuine, faulty or unsure") String outcome,
+            @JsonProperty("wrong_signals") @Size(max = 30) List<@NotNull @Pattern(regexp = "[A-Z_]{1,60}") String> wrongSignals
+    ) {
+    }
+
     // ---------- answer ----------
+
+    /** state: queued, running, done, failed or replaced. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Job(
+            @JsonProperty("job_id") String jobId,
+            @JsonProperty("campaign_id") String campaignId,
+            @JsonProperty("state") String state,
+            @JsonProperty("result") AnalysisResult result
+    ) {
+    }
 
     /** riskLevel: low_concern, review_required or high_concern. Advice for the verifier, never a decision. */
     @JsonIgnoreProperties(ignoreUnknown = true)

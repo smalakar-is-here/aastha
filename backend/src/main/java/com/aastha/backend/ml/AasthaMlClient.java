@@ -2,9 +2,12 @@ package com.aastha.backend.ml;
 
 import com.aastha.backend.ml.MlModels.AnalysisResult;
 import com.aastha.backend.ml.MlModels.CampaignInput;
+import com.aastha.backend.ml.MlModels.Decision;
+import com.aastha.backend.ml.MlModels.Job;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
@@ -14,6 +17,7 @@ import org.springframework.web.client.RestClientException;
 
 import java.net.http.HttpClient;
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 
 /** Calls the Aastha ML service. See integration/ML_INTEGRATION_GUIDE.md. */
@@ -50,6 +54,70 @@ public class AasthaMlClient {
     /** The same analysis for a post from elsewhere (e.g. Facebook). It is compared, but not remembered. */
     public Optional<AnalysisResult> analyzeExternalPost(CampaignInput post) {
         return post("/v1/analyze/external-post", post);
+    }
+
+    // ---------- background, used by MlAnalysisService ----------
+
+    /** The service will never accept this campaign, so sending it again is useless. */
+    public static class RefusedException extends RuntimeException {
+        RefusedException(String message) {
+            super(message);
+        }
+    }
+
+    /** Puts a campaign into the queue of the service. Empty: not reachable or full, try again later. */
+    public Optional<Job> submitJob(CampaignInput campaign) {
+        try {
+            return Optional.ofNullable(rest.post().uri("/v1/jobs")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(campaign)
+                    .retrieve()
+                    .body(Job.class));
+        } catch (HttpClientErrorException e) {
+            log.warn("ML service answered {} for campaign {}", e.getStatusCode(), campaign.campaignId());
+            switch (e.getStatusCode().value()) {
+                case 413 -> throw new RefusedException("The files of this campaign are too large for the ML service.");
+                case 400, 422 -> throw new RefusedException("The ML service does not understand the data of this campaign.");
+                default -> {
+                    return Optional.empty(); // wrong key, too many requests: can be repaired without changing the campaign
+                }
+            }
+        } catch (RestClientException e) {
+            log.warn("Campaign {} could not be sent to the ML service: {}", campaign.campaignId(), e.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    /** State and result of up to 50 jobs. A job that is missing is not known any more. Empty: the service cannot be reached. */
+    public Optional<List<Job>> getJobs(List<String> jobIds) {
+        try {
+            return Optional.ofNullable(rest.get()
+                    .uri(b -> b.path("/v1/jobs").queryParam("id", jobIds.toArray()).build())
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<Job>>() {
+                    }));
+        } catch (RestClientException e) {
+            log.warn("The ML service could not be asked for results: {}", e.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    /** Tells the service what the verifier found out. False: try again later. */
+    public boolean sendDecision(String campaignId, Decision decision) {
+        try {
+            rest.post().uri("/v1/cases/{id}/decision", campaignId)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(decision)
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (HttpClientErrorException.NotFound e) {
+            log.warn("The ML service does not know campaign {} any more, so its decision is missing in the quality report", campaignId);
+            return true;
+        } catch (RestClientException e) {
+            log.warn("The decision about campaign {} could not be sent: {}", campaignId, e.getMessage());
+            return false;
+        }
     }
 
     /** Makes the service forget a campaign, for example when its owner asks for erasure. False: not done, try again later. */

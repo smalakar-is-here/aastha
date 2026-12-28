@@ -23,18 +23,18 @@ LEASE_SECONDS = 180   # a job whose worker gave no sign of life for so long is g
 MAX_ATTEMPTS = 3
 _RESULT = "at, risk_level, risk_score, script, codes, inputs, versions"
 DESK_TABLES = (
-    "CREATE TABLE IF NOT EXISTS aastha_ml_desk_jobs (job_id TEXT PRIMARY KEY, campaign_id TEXT NOT NULL, state TEXT NOT NULL, caller TEXT NOT NULL, "
-    "size BIGINT NOT NULL, worker TEXT NOT NULL DEFAULT '', attempts INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, changed TEXT NOT NULL, "
-    "campaign TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT '')",
+    ("CREATE TABLE IF NOT EXISTS aastha_ml_desk_jobs (job_id TEXT PRIMARY KEY, campaign_id TEXT NOT NULL, state TEXT NOT NULL, caller TEXT NOT NULL, "
+     "size BIGINT NOT NULL, worker TEXT NOT NULL DEFAULT '', attempts INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, changed TEXT NOT NULL, "
+     "campaign TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT '')"),
     "CREATE INDEX IF NOT EXISTS aastha_ml_desk_jobs_state ON aastha_ml_desk_jobs (state, created)",
     "CREATE INDEX IF NOT EXISTS aastha_ml_desk_jobs_campaign ON aastha_ml_desk_jobs (campaign_id)",
-    "CREATE TABLE IF NOT EXISTS aastha_ml_desk_results (campaign_id TEXT PRIMARY KEY, at TEXT NOT NULL, risk_level TEXT NOT NULL, "
-    "risk_score DOUBLE PRECISION NOT NULL, script TEXT NOT NULL, codes TEXT NOT NULL, inputs TEXT NOT NULL, versions TEXT NOT NULL)",
+    ("CREATE TABLE IF NOT EXISTS aastha_ml_desk_results (campaign_id TEXT PRIMARY KEY, at TEXT NOT NULL, risk_level TEXT NOT NULL, "
+     "risk_score DOUBLE PRECISION NOT NULL, script TEXT NOT NULL, codes TEXT NOT NULL, inputs TEXT NOT NULL, versions TEXT NOT NULL)"),
     "CREATE TABLE IF NOT EXISTS aastha_ml_desk_events (at TEXT NOT NULL, risk_level TEXT NOT NULL, script TEXT NOT NULL, codes TEXT NOT NULL)",
     "CREATE INDEX IF NOT EXISTS aastha_ml_desk_events_at ON aastha_ml_desk_events (at)",
-    "CREATE TABLE IF NOT EXISTS aastha_ml_desk_decisions (campaign_id TEXT PRIMARY KEY, decided TEXT NOT NULL, caller TEXT NOT NULL, outcome TEXT NOT NULL, "
-    "wrong_codes TEXT NOT NULL, at TEXT NOT NULL, risk_level TEXT NOT NULL, risk_score DOUBLE PRECISION NOT NULL, script TEXT NOT NULL, codes TEXT NOT NULL, "
-    "inputs TEXT NOT NULL, versions TEXT NOT NULL)",
+    ("CREATE TABLE IF NOT EXISTS aastha_ml_desk_decisions (campaign_id TEXT PRIMARY KEY, decided TEXT NOT NULL, caller TEXT NOT NULL, outcome TEXT NOT NULL, "
+     "wrong_codes TEXT NOT NULL, at TEXT NOT NULL, risk_level TEXT NOT NULL, risk_score DOUBLE PRECISION NOT NULL, script TEXT NOT NULL, codes TEXT NOT NULL, "
+     "inputs TEXT NOT NULL, versions TEXT NOT NULL)"),
 )
 
 

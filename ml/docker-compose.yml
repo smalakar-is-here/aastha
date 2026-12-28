@@ -62,7 +62,22 @@ services:
       - certificates:/data
     restart: unless-stopped
 
+  # Alarms at http://localhost:9090/alerts:  docker compose --profile monitoring up -d
+  # For e-mails, add an Alertmanager with your mail server: https://prometheus.io/docs/alerting/latest/configuration/
+  monitoring:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    environment:
+      KEYS: ${AASTHA_API_KEYS:?copy .env.example to .env and fill it in}
+    entrypoint: ["sh", "-c", "printf %s \"$${KEYS%%,*}\" > /tmp/api-key && exec prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=30d"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring:/etc/prometheus:ro
+      - numbers:/prometheus
+    restart: unless-stopped
+
 volumes:
+  numbers:
   cases:
   backups:
   certificates:

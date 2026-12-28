@@ -26,6 +26,7 @@ import SecureDocumentModal from "@/components/common/SecureDocumentModal";
 import DashboardShell, {
   type SidebarNavItem,
 } from "@/components/dashboard/DashboardShell";
+import MlAnalysisPanel from "@/components/verifier/MlAnalysisPanel";
 import { useAuth } from "@/context/AuthContext";
 import { ApiClientError, checkVerifierAccess } from "@/lib/api";
 import {
@@ -479,6 +480,14 @@ export default function VerifierDashboardPage() {
                         </div>
                       )}
                     </div>
+
+                    {token && (
+                      <MlAnalysisPanel
+                        campaignId={campaign.id}
+                        token={token}
+                        titleOf={(id) => allList.find((c) => c.id === id)?.title}
+                      />
+                    )}
 
                     <div className="mt-5 border-t border-slate-100 pt-5">
                       <label className="block text-xs font-bold text-[#0E172A]">

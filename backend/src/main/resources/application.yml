@@ -31,3 +31,8 @@ aastha:
     expiration-ms: 86400000
   storage:
     upload-dir: uploads/evidence
+  ml:
+    base-url: ${ML_SERVICE_URL:http://localhost:8000}
+    api-key: ${ML_SERVICE_API_KEY:}
+    read-timeout-seconds: 120
+    poll-seconds: 5

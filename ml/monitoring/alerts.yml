@@ -1,0 +1,19 @@
+groups:
+  - name: aastha-ml
+    rules:
+      - alert: ServiceDown
+        expr: up{job="aastha-ml"} == 0
+        for: 5m
+        annotations: {summary: "The ML service has not answered for 5 minutes. Campaigns wait until it is back."}
+      - alert: ServerErrors
+        expr: sum(increase(aastha_requests_total{status=~"5.."}[15m])) > 5
+        annotations: {summary: "More than 5 requests failed in 15 minutes. See: docker compose logs aastha-ml"}
+      - alert: SlowQueue
+        expr: aastha_job_wait_seconds > 900
+        for: 5m
+        annotations: {summary: "A campaign has been waiting for more than 15 minutes. Start another instance, or raise AASTHA_WORKERS."}
+      # HIGH_SHARE_CHANGED, MORE_UNREADABLE, FAULTS_MISSED, JOBS_WAITING, JOBS_FAILED: explained in GET /v1/quality
+      - alert: LookAtQuality
+        expr: aastha_alarm == 1
+        for: 5m
+        annotations: {summary: "{{ $labels.code }}: open GET /v1/quality of the ML service."}
