@@ -39,7 +39,7 @@ def _clean_span(span: str) -> str | None:
 
 
 _NAME_PATTERNS = [
-    re.compile(r"(?:patient(?:'s)? name|name of patient|patient)\s*[:\-]\s*(?:mr\.?|mrs\.?|ms\.?|md\.?\s)?\s*([A-Za-z][A-Za-z .]{2,40}?)(?=\s*(?:,|\n|age|বয়স|$|\|))", re.I),
+    re.compile(r"(?:patient(?:'s)? name|name of patient|patient)\s*[:\-]\s*(?:mr\.?|mrs\.?|ms\.?|md\.?\s)?\s*([A-Za-z][A-Za-z .]{2,40}?)(?=\s*(?:,|\n|age|বয়স|$|\|))", re.IGNORECASE),
     re.compile(r"(?:রোগীর নাম|রোগী)\s*[:\-]\s*([ঀ-৿ ]{2,40}?)(?=\s*(?:,|\n|বয়স|$|\|))"),
     # a title ("Md.", "মো.") and initials ("M. A.") may stand before the name
     re.compile(r"(?:(?i:my|amar|amr)\s+(?i:brother|sister|father|mother|son|daughter|husband|wife|friend|vai|bhai|bon|baba|ma|chele|meye))\s+"

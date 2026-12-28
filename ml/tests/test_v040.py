@@ -56,7 +56,7 @@ def url(request, tmp_path):
 
     def clean():
         with psycopg.connect(POSTGRES, autocommit=True) as c:
-            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta")
+            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta, aastha_ml_audit")
 
     clean()
     yield POSTGRES
@@ -130,7 +130,8 @@ def test_many_copies_give_one_signal():
 def test_the_database_has_no_payment_number(url):
     store = CaseStore(url)
     Analyzer(store=store).analyze(campaign("old"))
-    text = store._run("SELECT record FROM aastha_ml_cases", fetch=True)[0][0]
+    with store.exclusive():
+        text = store._run("SELECT record FROM aastha_ml_cases")[0][0]
     assert "pay_" in text and "01711000001" not in text
 
 
@@ -178,14 +179,14 @@ def test_campaigns_sent_at_the_same_time_are_all_saved(url):
     threads = [threading.Thread(target=send, args=(k,)) for k in range(6)]
     [t.start() for t in threads]
     [t.join() for t in threads]
-    assert not errors and len(CaseStore(url).load()) == len(a.registry.cases) == 30
+    assert not errors and len(Analyzer(store=CaseStore(url)).registry.cases) == len(a.registry.cases) == 30
 
 
 def test_a_lost_connection_is_opened_again(url):
     store = CaseStore(url)
     store._conn.close()
     Analyzer(store=store).analyze(campaign("x"))
-    assert len(store.load()) == 1 and store.ok()
+    assert len(Analyzer(store=store).registry.cases) == 1 and store.ok()
 
 
 def test_a_failed_save_is_an_error_and_not_half_done(tmp_path, monkeypatch):
@@ -198,7 +199,7 @@ def test_a_failed_save_is_an_error_and_not_half_done(tmp_path, monkeypatch):
 
     monkeypatch.setattr(a.store, "save", broken)
     r = client.post("/v1/analyze/campaign", json=campaign("x").model_dump(mode="json"))
-    assert r.status_code == 503 and "not saved" in r.json()["detail"] and not a.registry.cases
+    assert r.status_code == 503 and "nothing was saved" in r.json()["detail"] and not a.registry.cases
 
 
 def test_erase_endpoint_and_health(tmp_path, monkeypatch):

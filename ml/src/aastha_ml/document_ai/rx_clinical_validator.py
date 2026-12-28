@@ -13,8 +13,8 @@ Upgrades CW-ALG v3 with:
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Iterable, Mapping, Sequence
 
 from .cw_alg import BD_ESSENTIAL_MEDICINES, ConfusionWeightedLexiconGate
 
@@ -589,12 +589,12 @@ class ClinicalPlausibilityGuard:
 
 
 __all__ = [
+    "DOSAGE_BOUNDS_MG",
+    "MEDICINE_TO_CLASS",
+    "THERAPEUTIC_CLASSES",
     "ClinicalAnomaly",
     "ClinicalPlausibilityGuard",
     "ClinicalPlausibilityReport",
-    "DOSAGE_BOUNDS_MG",
-    "MEDICINE_TO_CLASS",
     "ParsedPrescriptionLine",
     "RxDosageParser",
-    "THERAPEUTIC_CLASSES",
 ]

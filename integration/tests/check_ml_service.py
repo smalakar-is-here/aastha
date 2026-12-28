@@ -69,6 +69,7 @@ for _ in range(300):  # loading the models takes 1 to 3 minutes
 else:
     sys.exit(f"no service at {BASE}")
 print(f"service {health['version']}: OCR {health['ocr_available']}, names {health['ner_available']}, handwriting {health['handwriting']}")
+LOW_IF_OLD = ["review_required", "high_concern"] + (["low_concern"] if health["version"] < "0.5" else [])
 NEW = "storage" in health  # 0.4.0 or later: reads PDF files, erases campaigns
 print(f"storage {health.get('storage', 'memory')}, API key {'required' if health.get('api_key_required') else 'not required'}")
 if health.get("api_key_required"):
@@ -99,6 +100,7 @@ analyze("one payment number for two patients", campaign("4-shared-payment-number
 pdf = base64.b64encode(b"%PDF-1.4\n").decode()
 analyze("a damaged PDF is reported, not a crash", campaign("5-pdf", "Jamal Uddin", 100000, "01611000005", {"doc_id": "doc-1", "doc_type": "invoice", "image_b64": pdf}),
         ["low_concern", "review_required", "high_concern"], ["DOC_UNREADABLE"])
+analyze("no document at all is never low concern", campaign("6-no-document", "Tareq Barua", 100000, "01511000006", None, documents=[]), LOW_IF_OLD, ["NO_EVIDENCE"], path="/v1/analyze/external-post")
 status, a = call("/v2/triage/monce-tri", campaign("6", "Rafiqul Islam", 250000, "01711000001", estimate("Rafiqul Islam", "2,50,000")))
 check("/v2/triage/monce-tri refuses a whole campaign", status == 422, f"HTTP {status}")
 if health["ocr_available"] and BILL.is_file():
