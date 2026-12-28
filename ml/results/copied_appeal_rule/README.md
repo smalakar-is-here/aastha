@@ -1,0 +1,17 @@
+# The rule "same words, another payment number" (signal COPIED_APPEAL)
+
+**Choice of the rule** (`dev_text_rule.py`, 6,000 new development campaigns, seeds 31001 to 31006, 3,538 of them honest):
+
+| Same text means | Honest campaigns matched | Faulty copies matched, of 346 |
+|---|---|---|
+| identical words | 42, all the same patient again | 179 |
+| 97% similar | 67, 8 of them unrelated | 207 |
+| 92% similar | 1,212, most of them unrelated | 257 |
+
+Identical words was chosen. Numbers and punctuation do not count.
+
+**Effect** (`test_blocks.py`, the 10 test blocks of paper version 8, through the service, run once after the choice; `test_blocks.json`):
+the scores do not change (66.8% found at 5% false alarms). 271 faulty and 62 honest repeated campaigns get the signal. One of the 10,000 campaigns,
+an honest repeated one, moves from `low_concern` to `review_required`. The models already reported the others.
+
+These generated appeals always name an illness. The rule matters where none can be read: `test_a_copied_appeal_always_goes_to_a_person`.

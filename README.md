@@ -38,7 +38,7 @@ UIU CSE, Software Engineering Lab, Group 7 (Team Anirban)
 **Connecting the website? Follow [integration/ML_INTEGRATION_GUIDE.md](integration/ML_INTEGRATION_GUIDE.md)** (Java client, TypeScript types, real examples).
 
 ```bash
-docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.3.0
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.4.0
 ```
 
 The models for Bangla names and handwriting are extra files in Git LFS (about 800 MB): clone with `git lfs install` done and add `-v "$PWD/ml/models:/models:ro"`.
@@ -48,5 +48,5 @@ The models for Bangla names and handwriting are extra files in Git LFS (about 80
 - Run the automated test suite locally or on the VM: `cd ml && pytest -q`.
 - Test files with expected results: the demo's **Test files** tab, or [ml/src/aastha_ml/demo/samples/](ml/src/aastha_ml/demo/samples/README.md).
 - Older `/v2` contracts (not for the website, see the guide): [integration/README.md](integration/README.md), [integration/api-contracts/openapi-v0.2.0.yaml](integration/api-contracts/openapi-v0.2.0.yaml), and [integration/schemas/](integration/schemas/).
-- To build the image yourself, with PostgreSQL and API key: `cd ml && cp .env.example .env`, fill in the secrets, `docker compose up -d --build` (requires internet for pip; use `Dockerfile.offline` for air-gapped/firewalled hosts).
+- With PostgreSQL and API key: `cd ml && cp .env.example .env`, fill in the secrets, `docker compose pull && docker compose up -d`; add `--build` to build the image yourself (requires internet for pip; use `Dockerfile.offline` for air-gapped/firewalled hosts).
 - **Human-in-the-Loop Policy:** Model outputs and Mondrian 3-Way HITL triage labels are review signals for human verifiers; they never auto-reject a campaign on their own.
