@@ -18,7 +18,7 @@
   },
   "answer": {
     "campaign_id": "5-pdf",
-    "risk_level": "low_concern",
+    "risk_level": "review_required",
     "risk_score": 0.058,
     "claim_fields": {
       "patient_name": "Jamal Uddin",
@@ -26,7 +26,7 @@
       "amount_bdt": 100000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_afb0cbb6c5e14a7cea15b3ad"
+      "phone_hmac": "pay_28d7344015e3a33223f93ce8"
     },
     "documents": [
       {
@@ -48,6 +48,13 @@
     ],
     "signals": [
       {
+        "code": "NOTHING_FOUND_IN_DOCS",
+        "severity": 0.5,
+        "message_en": "No name, hospital, amount or illness was found in the documents, so the claim was not checked.",
+        "message_bn": "নথিতে নাম, হাসপাতাল, টাকার পরিমাণ বা রোগ পাওয়া যায়নি, তাই দাবি যাচাই করা হয়নি।",
+        "evidence": {}
+      },
+      {
         "code": "NO_COST_DOCUMENT",
         "severity": 0.25,
         "message_en": "No cost estimate or invoice supports the requested amount.",
@@ -64,7 +71,7 @@
     ],
     "case_matches": [],
     "model_versions": {
-      "pipeline": "0.4.0",
+      "pipeline": "0.5.0",
       "extractor": "rules+gazetteer-v1",
       "ocr": "easyocr",
       "reuse": "phash256-v1",
