@@ -3,7 +3,7 @@
  "info": {
   "title": "Aastha ML Service",
   "description": "AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). Outputs are review signals; humans make final decisions.",
-  "version": "0.3.0"
+  "version": "0.4.0"
  },
  "paths": {
   "/health": {
@@ -23,7 +23,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/models": {
@@ -43,7 +48,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/analyze/campaign": {
@@ -82,7 +92,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/analyze/external-post": {
@@ -121,13 +136,18 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/documents/extract": {
    "post": {
     "summary": "Extract Document",
-    "description": "Fields from one document. Send `text`, or `image_b64` to run OCR (Bangla + English).",
+    "description": "Fields from one document. Send `text`, or a picture or PDF in `image_b64` to run OCR (Bangla + English).",
     "operationId": "extract_document_v1_documents_extract_post",
     "requestBody": {
      "content": {
@@ -160,7 +180,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/documents/handwriting": {
@@ -199,13 +224,23 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v1/cases/{campaign_id}/graph": {
    "get": {
     "summary": "Case Graph",
     "operationId": "case_graph_v1_cases__campaign_id__graph_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
     "parameters": [
      {
       "name": "campaign_id",
@@ -239,6 +274,44 @@
         }
        }
       }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/cases/{campaign_id}": {
+   "delete": {
+    "summary": "Erase Case",
+    "description": "Forget a campaign, for example when its owner asks for the erasure of their data.",
+    "operationId": "erase_case_v1_cases__campaign_id__delete",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "campaign_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Campaign Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
      },
      "422": {
       "description": "Validation Error",
@@ -289,7 +362,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v2/handwriting/cw-alg": {
@@ -328,7 +406,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v2/case-linking/snr-gate": {
@@ -367,7 +450,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   },
   "/v2/health/sota": {
@@ -386,7 +474,12 @@
        }
       }
      }
-    }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
    }
   }
  },
@@ -507,6 +600,8 @@
     "properties": {
      "campaign_id": {
       "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
       "title": "Campaign Id"
      },
      "category": {
@@ -515,12 +610,14 @@
      },
      "source": {
       "type": "string",
+      "maxLength": 100,
       "title": "Source",
       "description": "aastha | facebook | other platform name",
       "default": "aastha"
      },
      "text": {
       "type": "string",
+      "maxLength": 20000,
       "title": "Text",
       "description": "Appeal text (Bangla / English / Banglish)"
      },
@@ -541,6 +638,7 @@
        "$ref": "#/components/schemas/DocumentIn"
       },
       "type": "array",
+      "maxItems": 20,
       "title": "Documents",
       "default": []
      },
@@ -549,6 +647,7 @@
        "type": "string"
       },
       "type": "array",
+      "maxItems": 20,
       "title": "Images",
       "description": "Base64 photos attached to the appeal",
       "default": []
@@ -556,7 +655,8 @@
      "patient_name": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 200
        },
        {
         "type": "null"
@@ -568,7 +668,8 @@
      "hospital": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 300
        },
        {
         "type": "null"
@@ -593,7 +694,8 @@
      "diagnosis": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 300
        },
        {
         "type": "null"
@@ -835,6 +937,7 @@
     "properties": {
      "doc_id": {
       "type": "string",
+      "maxLength": 200,
       "title": "Doc Id"
      },
      "doc_type": {
@@ -844,7 +947,8 @@
      "text": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 100000
        },
        {
         "type": "null"
@@ -863,7 +967,7 @@
        }
       ],
       "title": "Image B64",
-      "description": "Base64 image of the document (png/jpg)"
+      "description": "Base64 file of the document: PNG, JPG, WebP or PDF"
      }
     },
     "type": "object",
@@ -905,6 +1009,30 @@
        }
       ],
       "title": "Ocr Confidence"
+     },
+     "pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pages",
+      "description": "Pages in the file"
+     },
+     "pages_read": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pages Read",
+      "description": "Pages that were checked; less than `pages` for a long PDF"
      }
     },
     "type": "object",
@@ -1589,7 +1717,7 @@
      "service_version": {
       "type": "string",
       "title": "Service Version",
-      "default": "0.3.0"
+      "default": "0.4.0"
      },
      "engines": {
       "additionalProperties": {
@@ -1670,6 +1798,13 @@
      "type"
     ],
     "title": "ValidationError"
+   }
+  },
+  "securitySchemes": {
+   "APIKeyHeader": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
    }
   }
  }
