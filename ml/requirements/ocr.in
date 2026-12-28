@@ -1,0 +1,8 @@
+# The full image: OCR, names and handwriting. The same versions as in base.txt.
+-c base.txt
+-r base.in
+torch
+torchvision
+easyocr
+transformers>=4.45
+sentencepiece

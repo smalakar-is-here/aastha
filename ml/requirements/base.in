@@ -1,0 +1,17 @@
+# The image without OCR. base.txt and ocr.txt are written from these files: see README.md in this folder.
+pydantic>=2
+fastapi
+uvicorn
+python-multipart
+pillow
+imagehash
+numpy
+rapidfuzz
+networkx
+gradio>=5
+xgboost-cpu>=3
+scikit-learn
+pandas
+pypdfium2>=4.30
+psycopg[binary]>=3.2
+prometheus-client>=0.20
