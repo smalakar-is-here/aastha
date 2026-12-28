@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image, ImageStat
 
-from ..vision.reuse import UnreadableImage, decode_bytes, is_pdf, open_image, phash
+from ..vision.reuse import FORMATS, UnreadableImage, decode_bytes, is_pdf, open_image, phash
 from . import ocr
 from .extract import extract_fields
 
@@ -43,7 +43,7 @@ def _editor(*values: object) -> str | None:
 
 def _image_editor(raw: bytes) -> str | None:
     try:
-        with Image.open(io.BytesIO(raw)) as img:
+        with Image.open(io.BytesIO(raw), formats=FORMATS) as img:
             return _editor(img.getexif().get(305), img.info.get("Software"))  # 305: the EXIF field Software
     except Exception:  # noqa: BLE001 - damaged extra data must not stop the reading of a good picture
         return None
