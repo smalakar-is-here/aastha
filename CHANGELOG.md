@@ -4,7 +4,7 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.5.0] - not released (branch `release/0.5.0`)
+## [0.5.0] - 2026-12-28
 
 ### Added
 - Several instances can use one PostgreSQL database. Each sees the campaigns of the others at once, and none is missed when two arrive at the same moment.

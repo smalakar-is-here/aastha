@@ -1,8 +1,8 @@
 # Connecting the website to the ML service
 
-For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.4.0.
+For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.5.0.
 
-**Already connected to 0.3.0?** Requests and answers are the same. Set `aastha.ml.api-key`, copy the Java files again, and drop your own PDF conversion and the resending of campaigns after a restart.
+**Already connected to 0.3.0?** Requests and answers are the same. Set `aastha.ml.api-key`, copy the Java files again, and drop your own PDF conversion and the resending of campaigns after a restart. **From 0.4.0:** only the version changes; more campaigns are `review_required` now, for example every one without documents.
 
 ```
 Next.js  ->  Spring Boot (:8080)  ->  ML service (:8000)
@@ -15,7 +15,7 @@ The browser never calls the ML service. Spring Boot sends the campaign, stores t
 You need Docker. No clone and no login:
 
 ```bash
-docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.4.0
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.5.0
 ```
 
 Starting takes 1 to 3 minutes. Then open http://localhost:8000/docs (try every request there) or http://localhost:8000/demo.
@@ -25,7 +25,7 @@ This includes risk score, links between campaigns and reading of printed Bangla 
 ```bash
 git lfs install
 git clone https://github.com/smalakar-is-here/aastha.git && cd aastha
-docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.4.0
+docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.5.0
 ```
 
 `GET /health` shows what is active. Keep the same `AASTHA_HMAC_KEY` on every start.
