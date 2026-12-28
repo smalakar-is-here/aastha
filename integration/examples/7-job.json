@@ -1,0 +1,85 @@
+{
+  "request": "POST /v1/jobs",
+  "body": {
+    "campaign_id": "7-job",
+    "category": "medical",
+    "text": "আমার বাবা Farida Parvin খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Farida Parvin",
+    "hospital": "Dhaka Medical College Hospital",
+    "amount_bdt": 180000,
+    "payment_number": "01311000007",
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "text": "Dhaka Medical College Hospital\nCOST ESTIMATE\nPatient Name: Farida Parvin\nDiagnosis: Chronic Kidney Disease\nTotal: Tk 1,80,000"
+      }
+    ]
+  },
+  "answer": {
+    "job_id": "cefb2d86bacd487b8e69708b3eec914c",
+    "campaign_id": "7-job",
+    "state": "queued",
+    "attempts": 0,
+    "created": "2026-12-28T16:08:02.411079+00:00",
+    "changed": "2026-12-28T16:08:02.411089+00:00",
+    "result": null,
+    "error": null
+  },
+  "later": "GET /v1/jobs?id=cefb2d86bacd487b8e69708b3eec914c",
+  "answer_later": [
+    {
+      "job_id": "cefb2d86bacd487b8e69708b3eec914c",
+      "campaign_id": "7-job",
+      "state": "done",
+      "attempts": 1,
+      "created": "2026-12-28T16:08:02.411079+00:00",
+      "changed": "2026-12-28T16:08:02.435841+00:00",
+      "result": {
+        "campaign_id": "7-job",
+        "risk_level": "low_concern",
+        "risk_score": 0.034,
+        "claim_fields": {
+          "patient_name": "Farida Parvin",
+          "hospital": "Dhaka Medical College Hospital",
+          "amount_bdt": 180000.0,
+          "diagnosis": "chronic kidney disease",
+          "date": null,
+          "phone_hmac": "pay_c36a4cbc80f0bd796847f9c9"
+        },
+        "documents": [
+          {
+            "doc_id": "doc-1",
+            "doc_type": "cost_estimate",
+            "fields": {
+              "patient_name": "Farida Parvin",
+              "hospital": "Dhaka Medical College Hospital",
+              "amount_bdt": 180000.0,
+              "diagnosis": "chronic kidney disease",
+              "date": null,
+              "phone_hmac": null
+            },
+            "phash": null,
+            "ocr_confidence": null,
+            "pages": null,
+            "pages_read": null
+          }
+        ],
+        "signals": [],
+        "case_matches": [],
+        "model_versions": {
+          "pipeline": "0.6.0",
+          "extractor": "rules+gazetteer-v1",
+          "ocr": "easyocr",
+          "reuse": "phash256-v1",
+          "matcher": "xgb_links_paper_v8",
+          "risk": "xgb_monotone_paper_v8",
+          "ner": "off",
+          "handwriting": "cw_alg_v3"
+        },
+        "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+      },
+      "error": null
+    }
+  ]
+}

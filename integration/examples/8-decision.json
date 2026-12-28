@@ -1,0 +1,145 @@
+{
+  "request": "POST /v1/cases/2-false-claims/decision",
+  "body": {
+    "outcome": "faulty",
+    "wrong_signals": [
+      "PATIENT_NAME_MISMATCH"
+    ]
+  },
+  "answer": null,
+  "later": "GET /v1/quality",
+  "answer_later": {
+    "days": 90,
+    "decided": 1,
+    "outcomes": {
+      "genuine": 0,
+      "faulty": 1,
+      "unsure": 0
+    },
+    "enough_decisions": false,
+    "faulty_not_low": {
+      "count": 1,
+      "of": 1,
+      "share": 1.0,
+      "low": 0.2065,
+      "high": 1.0
+    },
+    "faulty_missed_as_low": {
+      "count": 0,
+      "of": 1,
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.7935
+    },
+    "genuine_flagged_high": {
+      "count": 0,
+      "of": 0,
+      "share": null,
+      "low": null,
+      "high": null
+    },
+    "genuine_low": {
+      "count": 0,
+      "of": 0,
+      "share": null,
+      "low": null,
+      "high": null
+    },
+    "by_script": {
+      "bangla": {
+        "faulty_not_low": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "low": 0.2065,
+          "high": 1.0
+        },
+        "faulty_missed_as_low": {
+          "count": 0,
+          "of": 1,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.7935
+        },
+        "genuine_flagged_high": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "genuine_low": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "latin": {
+        "faulty_not_low": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "faulty_missed_as_low": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "genuine_flagged_high": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        },
+        "genuine_low": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "low": null,
+          "high": null
+        }
+      }
+    },
+    "signals": [
+      {
+        "code": "AMOUNT_EXCEEDS_EVIDENCE",
+        "marked_wrong": {
+          "count": 0,
+          "of": 1,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.7935
+        }
+      },
+      {
+        "code": "HOSPITAL_MISMATCH",
+        "marked_wrong": {
+          "count": 0,
+          "of": 1,
+          "share": 0.0,
+          "low": 0.0,
+          "high": 0.7935
+        }
+      },
+      {
+        "code": "PATIENT_NAME_MISMATCH",
+        "marked_wrong": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "low": 0.2065,
+          "high": 1.0
+        }
+      }
+    ],
+    "alarms": [],
+    "note": "The verifiers saw the result before they decided, so agreement is probably higher than with an independent check. Campaigns without a decision are not counted."
+  }
+}
