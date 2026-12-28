@@ -43,7 +43,7 @@ assignees: ""
 
 ## Environment
 
-- **Release / Commit:** (e.g., 0.5.0, see `/health`, or commit SHA)
+- **Release / Commit:** (e.g., 0.6.0, see `/health`, or commit SHA)
 - **OS:** (e.g., Ubuntu 22.04, macOS, Windows WSL2)
 - **Python Version:** (e.g., 3.11.x)
 - **Node.js / Hardhat Version:** (e.g., Node 22.x)

@@ -25,6 +25,11 @@ def _key() -> bytes:
     return (key or _DEV_KEY).encode()
 
 
+def secret() -> bytes:
+    """For other keys that are derived from the same secret (case_linking/desk.py)."""
+    return _key()
+
+
 def hmac_id(value: str, kind: str = "pay") -> str:
     norm = "".join(ch for ch in value if ch.isdigit())[-11:] if kind == "pay" else value.strip().lower()
     digest = hmac.new(_key(), f"{kind}:{norm}".encode(), hashlib.sha256).hexdigest()

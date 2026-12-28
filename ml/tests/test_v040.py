@@ -56,7 +56,8 @@ def url(request, tmp_path):
 
     def clean():
         with psycopg.connect(POSTGRES, autocommit=True) as c:
-            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta, aastha_ml_audit")
+            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta, aastha_ml_audit, aastha_ml_desk_jobs, aastha_ml_desk_results, "
+                      "aastha_ml_desk_events, aastha_ml_desk_decisions")
 
     clean()
     yield POSTGRES

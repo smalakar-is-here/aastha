@@ -4,12 +4,16 @@ Interactive docs at /docs (OpenAPI) - this is what the backend team integrates a
 from __future__ import annotations
 
 import os
+import time
+from contextlib import asynccontextmanager
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Request, Security
 from fastapi.responses import JSONResponse, Response
 from fastapi.security import APIKeyHeader
 
-from .. import __version__
+from .. import __version__, quality
+from ..case_linking.desk import now
 from ..case_linking.matcher import PAYMENT_REDIRECT_MIN_PROB, evaluate_snr_gate
 from ..case_linking.store import StorageError, open_store
 from ..common.schemas import (
@@ -17,10 +21,12 @@ from ..common.schemas import (
     CampaignIn,
     CwAlgRequest,
     CwAlgResponse,
+    DecisionIn,
     DocumentIn,
     DocumentResult,
     HandwritingIn,
     HandwritingResult,
+    Job,
     MonceTriRequest,
     MonceTriResponse,
     SnrGateRequest,
@@ -40,10 +46,24 @@ from ..risk.monce_tri import (
 )
 from ..vision.reuse import UnreadableImage, decode_image
 from .guard import Guard, load_settings
-from .observe import ANALYSES, CALLER, CASES, metrics
+from .observe import ALARM, ANALYSES, CALLER, CASES, JOB_WAIT, JOBS, metrics
+from .worker import Workers
 
 settings = load_settings()
+MAX_JOBS = int(os.environ.get("AASTHA_MAX_JOBS", "500"))  # that wait at the same time
+MAX_JOBS_MB = float(os.environ.get("AASTHA_MAX_JOBS_MB", "2000"))  # and their size in the database
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.workers = Workers(analyzer, int(os.environ.get("AASTHA_WORKERS", "1")))
+    app.state.workers.start()
+    yield
+    app.state.workers.stop()
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Aastha ML Service",
     version=__version__,
     description="AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). "
@@ -110,8 +130,75 @@ def _analyze(c: CampaignIn, register: bool) -> AnalysisResult:
     return result
 
 
+# ---------- v0.6.0: background jobs, decisions, quality ----------
+@app.post("/v1/jobs", response_model=Job, status_code=202)
+def submit_job(c: CampaignIn, request: Request) -> Job:
+    """Like /v1/analyze/campaign, but answers at once. Ask for the result with GET /v1/jobs?id=... every few seconds.
+
+    Survives a restart if the service has a database. Sent again while it waits, a campaign replaces its earlier version."""
+    desk = analyzer.desk
+    with desk.exclusive():
+        number, _, size = desk.waiting()
+        if number >= MAX_JOBS or size >= MAX_JOBS_MB:
+            raise HTTPException(503, "Too many campaigns are waiting, send it again later.", headers={"Retry-After": "60"})
+        job = desk.submit(c.campaign_id, c.model_dump_json(), CALLER.get())
+    if workers := getattr(request.app.state, "workers", None):
+        workers.wake()
+    return Job(**job)
+
+
+@app.get("/v1/jobs", response_model=list[Job])
+def get_jobs(id: Annotated[list[str], Query(min_length=1, max_length=50)]) -> list[Job]:
+    """State and result of up to 50 jobs. A job that is missing in the answer is not known (any more): send the campaign again."""
+    with analyzer.desk.exclusive():
+        return [Job(**j) for j in analyzer.desk.jobs(id)]
+
+
+@app.post("/v1/cases/{campaign_id}/decision", status_code=204, response_class=Response)
+def decide(campaign_id: str, d: DecisionIn) -> None:
+    """What the verifier found out about this campaign. Sent again, it replaces the earlier decision."""
+    with analyzer.desk.exclusive():
+        if not analyzer.desk.decide(campaign_id, d.outcome, d.wrong_signals, CALLER.get()):
+            raise HTTPException(404, "unknown campaign")
+        if analyzer.store:
+            analyzer.store.note(CALLER.get(), "decide", campaign_id, d.outcome)
+
+
+@app.get("/v1/quality")
+def get_quality(days: int = Query(90, ge=1, le=3650)) -> dict:
+    """How often the verifiers agreed with the service, and what looks wrong at the moment."""
+    with analyzer.desk.exclusive():
+        return quality.report(analyzer.desk, days)
+
+
+@app.get("/v1/decisions")
+def get_decisions(days: int = Query(3650, ge=1, le=3650)) -> list[dict]:
+    """All decisions with the inputs of the scorer, without campaign IDs or names: the data to train and test on later."""
+    with analyzer.desk.exclusive():
+        return analyzer.desk.decisions(now(days=days))
+
+
+_alarms_at = -1e9
+
+
+def _refresh_gauges() -> None:
+    global _alarms_at
+    with analyzer.desk.exclusive():
+        for gauge, value in zip((JOBS, JOB_WAIT), analyzer.desk.waiting()):
+            gauge.set(value)
+        if time.monotonic() - _alarms_at > 60:  # reads the last five weeks
+            found = {a["code"] for a in quality.alarms(analyzer.desk)}
+            for code in quality.ALARM_CODES:
+                ALARM.labels(code).set(code in found)
+            _alarms_at = time.monotonic()
+
+
 @app.get("/metrics", include_in_schema=False)
 def prometheus() -> Response:
+    try:
+        _refresh_gauges()
+    except StorageError:  # the numbers of this process are still useful, and /health reports the database
+        pass
     body, kind = metrics()
     return Response(body, media_type=kind)
 

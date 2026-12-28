@@ -14,7 +14,7 @@ AASTHA helps a human verifier check medical, disaster and emergency appeals in B
 ## Start the ML service
 
 ```bash
-docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.5.0
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.6.0
 ```
 
 After 1 to 3 minutes open http://localhost:8000/docs (all requests) or http://localhost:8000/demo (try it with [sample files](ml/src/aastha_ml/demo/samples/README.md)).
@@ -27,7 +27,7 @@ After 1 to 3 minutes open http://localhost:8000/docs (all requests) or http://lo
 
 | Part | Status |
 |---|---|
-| [ml/](ml/) | **ML service 0.5.0, published and tested.** What changed: [CHANGELOG.md](CHANGELOG.md) |
+| [ml/](ml/) | **ML service 0.6.0, published and tested.** What changed: [CHANGELOG.md](CHANGELOG.md) |
 | [integration/](integration/) | Guide, examples, TypeScript types and checks for connecting the service |
 | [backend/src/](backend/src/), [frontend/src/](frontend/src/) | Copy of the team's website (Spring Boot, Next.js) from [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha), plus the Java client for the ML service. The website does not call the service yet |
 | [blockchain/](blockchain/) | Solidity contract for payments in milestones, with tests. Not deployed on a public network by this repository |

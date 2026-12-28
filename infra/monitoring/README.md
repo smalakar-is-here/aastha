@@ -1,6 +1,6 @@
 # Project AASTHA `v0.2.0` — Observability & Telemetry Stack
 
-> **Prototype of 0.2.0, do not use it.** The service does not have the numbers listed here, so these dashboards and alarms stay empty. Version 0.5.0 gives `aastha_requests_total`, `aastha_request_seconds`, `aastha_analyses_total` and `aastha_cases` at `/metrics`; see [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
+> **Prototype of 0.2.0, do not use it.** The service does not have the numbers listed here, so these dashboards and alarms stay empty. Version 0.6.0 gives `aastha_requests_total`, `aastha_request_seconds`, `aastha_analyses_total` and `aastha_cases` at `/metrics`; see [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
 
 **Maintainer:** UIU CSE Software Engineering Lab — Group 7 (Team Anirban)
 **Release:** `v0.2.0` (2026-12-14)

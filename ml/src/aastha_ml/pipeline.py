@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from . import __version__
 from .case_linking.matcher import load_default as load_matcher
 from .case_linking.registry import CaseRecord, CaseRegistry, pair_features
-from .case_linking.store import CaseStore
+from .case_linking.store import MEMORY, CaseStore
 from .common.schemas import (
     AnalysisResult,
     CampaignIn,
@@ -24,6 +24,7 @@ from .document_ai import ocr
 from .document_ai.extract import extract_fields, match_diagnosis, match_hospital
 from .document_ai.pages import FileContent, read_file
 from .nlp import ner as _ner
+from .risk.evaluated import INPUTS, script_of
 from .risk.scorer import (
     consistency_signals,
     copied_appeal,
@@ -56,7 +57,8 @@ def document_result(d: DocumentIn, file: FileContent | None) -> DocumentResult:
 class Analyzer:
     """engine: "evaluated" (default), the models tested in paper version 8 (risk/evaluated.py), or "standard", those of release 0.2.
     Without an argument the environment variable AASTHA_ENGINE decides. use_matcher=False (rules only) means "standard".
-    store: the database of the known campaigns. Without it they are only kept in memory."""
+    store: the database of the known campaigns. Without it they are only kept in memory.
+    desk: jobs, results and decisions, in the same database or also in memory."""
 
     def __init__(self, registry: CaseRegistry | None = None, use_matcher: bool = True, engine: str | None = None,
                  store: CaseStore | None = None) -> None:
@@ -72,6 +74,7 @@ class Analyzer:
         self.versions = MODEL_VERSIONS | (self.engine.versions if self.engine else {})
         # the lock protects the registry: requests run in several threads. rev: the last change of the database that it contains
         self.store, self.lock, self.rev = store, threading.RLock(), -1
+        self.desk = store or CaseStore(MEMORY)
         with self._database():
             pass
 
@@ -125,7 +128,8 @@ class Analyzer:
         """The registry with all changes of the other instances. No other instance can change anything until the block ends."""
         with self.lock:
             if not self.store:
-                yield
+                with self.desk.exclusive():
+                    yield
                 return
             with self.store.exclusive():
                 changes = self.store.changes(self.rev)
@@ -139,11 +143,16 @@ class Analyzer:
                         self.registry.link(cid, case[1])
                 yield
 
-    def analyze(self, c: CampaignIn, register: bool = True, caller: str = "") -> AnalysisResult:
+    def analyze(self, c: CampaignIn, register: bool = True, caller: str = "", job: tuple[str, str] | None = None) -> AnalysisResult:
+        """job: (job, worker) if it waited in the queue. It is done in the same moment as the result is saved."""
         rec, docs, signals = self.build_record(c)  # slow (OCR), so outside the lock
         with self.lock:
             with self._database():
-                result = self._judge(c, rec, docs, signals)
+                result, inputs = self._judge(c, rec, docs, signals)
+                self.desk.remember(rec.campaign_id if register else None, result.risk_level.value, result.risk_score, script_of(c.text),
+                                   [s.code for s in result.signals], inputs, self.versions)
+                if job:
+                    self.desk.finish(*job, result.model_dump_json())
                 if register and self.store:
                     rev = self.store.save(rec, result.case_matches)
                     self.store.note(caller, "analyze", rec.campaign_id, f"{result.risk_level.value} {result.risk_score}")
@@ -156,7 +165,8 @@ class Analyzer:
         """Forget one campaign, in the database and in memory."""
         with self.lock:
             with self._database():
-                if campaign_id not in self.registry.cases:
+                known, waiting = campaign_id in self.registry.cases, self.desk.forget(campaign_id)
+                if not known and not waiting:  # waiting: it was still in the queue
                     return False
                 if self.store:
                     rev = self.store.erase(campaign_id)
@@ -169,8 +179,9 @@ class Analyzer:
         with self._database():
             return self.registry.subgraph(campaign_id, radius) if campaign_id in self.registry.cases else None
 
-    def _judge(self, c: CampaignIn, rec: CaseRecord, docs: list[DocumentResult], signals: list[Signal]) -> AnalysisResult:
-        claim = rec.fields
+    def _judge(self, c: CampaignIn, rec: CaseRecord, docs: list[DocumentResult], signals: list[Signal]) -> tuple[AnalysisResult, dict]:
+        """The answer, and the inputs of the scorer (empty for the standard engine): numbers to learn from later."""
+        claim, inputs = rec.fields, {}
         if self.engine:
             from .risk.evaluated import evidence
 
@@ -178,7 +189,7 @@ class Analyzer:
             matches, probs = self.engine.match(ids, [pair_features(rec, self.registry.cases[i]) for i in ids])
             x = self.engine.inputs(signals, *evidence(claim, docs), probs, matches)
             signals += linking_signals(matches)
-            risk = self.engine.score(x)
+            inputs, risk = {k: round(float(v), 4) for k, v in zip(INPUTS, x)}, self.engine.score(x)
             level, risk = self.engine.route(risk, c.text), round(risk, 3)
         else:
             matches = self.registry.find_matches(rec)
@@ -201,4 +212,4 @@ class Analyzer:
         return AnalysisResult(campaign_id=c.campaign_id, risk_level=level, risk_score=risk,
                               claim_fields=claim, documents=docs,
                               signals=sorted(signals, key=lambda s: -s.severity),
-                              case_matches=matches, model_versions=self.versions)
+                              case_matches=matches, model_versions=self.versions), inputs
