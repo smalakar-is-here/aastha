@@ -1,5 +1,7 @@
 # Model card: cross-campaign case matcher (`Matcher-XGBoost SNR Gate`, `v0.2.0`)
 
+> **Since version 0.3.0 `/v1/analyze/*` uses the classifier of the clean evaluation**, `xgb_links_paper_v8` (macro F1 `0.902`, hand-written rules `0.821`; `risk/evaluated.py`). The rest of this card describes the older matcher, which `AASTHA_ENGINE=standard` still uses.
+
 _Upgraded from `xgb-v1` (`v0.1.0`) on 2026-12-14._
 
 ## What it does

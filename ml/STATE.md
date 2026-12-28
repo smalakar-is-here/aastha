@@ -31,12 +31,11 @@ This is a production-oriented software engineering system for Bangla/Bangladesh 
 - **VM network:** Hugging Face, GitHub, and Google Cloud Storage remain blocked, and outbound HTTPS continues to fail behind firewall interception (no direct PyPI or Kaggle API from the VM).
   - Workaround: local PC relays artifacts (`relay_to_vm.sh`, or curl + pscp for model weights and wheelhouse updates). TLS verification is never disabled.
 - **Kaggle:** Pushes run from the **local PC** (`ml/scripts/kaggle_push.sh <slug> <probe|full> <token_line>`, token read from OneDrive, never printed). Portable GPU/VM runner scripts live in `ml/experiments/gpu_vm_pack_v2/`.
-  - Earlier 3 queued probe kernels (`princedas44/aastha-hw-cls-dhp`, `princedas44/aastha-hw-trocr-rxhand`, `debiraniroy/aastha-hw-trocr-rxhand`) remain harmless and can be ignored.
-- **CPU VM `uiu`** (`mdsu@10.100.110.16`, jump via H200; 8 CPU, 31 GB RAM, no GPU): **builds and hosts the Docker image**. Runs `docker.io` and `debootstrap` under `~/AASTHA/{build,models,dist,logs}` with offline base `aastha-base:noble` and pinned wheelhouse (`tmp/wheelhouse2`). Same Fortinet DNS block as H200 (PyPI, Docker Hub, GitHub, HF, Kaggle blocked; apt over HTTP works).
+- **CPU VM `uiu`** (8 CPU, 31 GB RAM, no GPU): **builds and hosts the Docker image**. Runs `docker.io` and `debootstrap` under `~/AASTHA/{build,models,dist,logs}` with offline base `aastha-base:noble` and pinned wheelhouse (`tmp/wheelhouse2`). Same Fortinet DNS block as H200 (PyPI, Docker Hub, GitHub, HF, Kaggle blocked; apt over HTTP works).
 - **Local PC:** No compute, **no local Docker, no project files on C: or E:**. Only the Drive workspace and the two VMs are used.
 
 ## Repository
-- Private GitHub repo: https://github.com/smalakar-is-here/aastha (`main`). Serving models/weights via Git LFS; Docker images attached to GitHub Releases (`v0.1.0`, `v0.2.0`). `.claude/`, raw third-party datasets, training checkpoints, `ml/dist/`, and `tmp/` remain excluded from git.
+- Public GitHub repo: https://github.com/smalakar-is-here/aastha (`main`). Serving models/weights via Git LFS; Docker images at `ghcr.io/smalakar-is-here/aastha-ml`. `.claude/`, raw third-party datasets, training checkpoints, `ml/dist/`, and `tmp/` remain excluded from git.
 - New `v0.2.0` directories and contracts:
   - `blockchain/` — Solidity Milestone Escrow contract and deployment metadata
   - `integration/api-contracts/openapi-v0.2.0.yaml` & `integration/schemas/` — OpenAPI 3.1 spec + strict JSON Schemas for `/v2/*`

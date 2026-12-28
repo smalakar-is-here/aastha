@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- Describe what this pull request changes and why it is needed for Project AASTHA v0.2.0. -->
+<!-- Describe what this pull request changes and why it is needed. -->
 
 ## Related Issue
 
@@ -14,7 +14,7 @@
 - [ ] CI/CD or repository governance update
 - [ ] Documentation update
 
-## Project AASTHA v0.2.0 Verification Checklist
+## Verification Checklist
 
 ### 1. Monotonicity (MoNCE-Tri v3)
 - [ ] Verified monotonic non-decreasing risk score constraints hold across all modified features and thresholds.
@@ -28,7 +28,7 @@
 
 ### 3. Sybil Attestation & Escrow Safety (`AasthaMilestoneEscrow.sol`)
 - [ ] Verified Sybil-resistance checks, role-based access control, attestation hash integrity, and replay/nonce protection on milestone disbursement paths.
-- [ ] `npm run compile` and `npm test` pass in `blockchain/` on Node 20 without unexpected gas regressions.
+- [ ] `npm run compile` and `npm test` pass in `blockchain/` on Node 22 without unexpected gas regressions.
 - [ ] Confirmed `integration/schemas/blockchain_attestation.schema.json` stays in sync with on-chain event and struct payloads.
 
 ### 4. Contracts, Linting & Repository Hygiene
