@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 
 from aastha_ml.api import app as service
 from aastha_ml.api.guard import Guard, RateLimit, Settings, load_settings
+from aastha_ml.case_linking.registry import pair_features
 from aastha_ml.case_linking.store import CaseStore, StorageError, open_store
 from aastha_ml.common.schemas import CampaignIn
 from aastha_ml.document_ai import pages
@@ -27,6 +28,7 @@ def campaign(cid, name="Rafiqul Islam", pay="01711000001", **kw):
     doc = {"doc_id": "d", "doc_type": "cost_estimate", "text": BILL.replace("Rafiqul Islam", name)}
     return CampaignIn(**{"campaign_id": cid, "text": f"সাহায্য প্রয়োজন। বিকাশ {pay}", "patient_name": name,
                          "hospital": HOSPITAL, "amount_bdt": 250000, "payment_number": pay,
+                         "diagnosis": "Chronic Kidney Disease",
                          "documents": [doc]} | kw)
 
 
@@ -74,6 +76,16 @@ def test_after_a_restart_the_answers_are_the_same(url):
     assert a.model_dump() == b.model_dump()
     assert sorted(map(str, first.registry.graph.edges(data=True))) == \
         sorted(map(str, second.registry.graph.edges(data=True)))
+
+
+@pytest.mark.parametrize("illness", ["Chronic Kidney Disease", None])
+def test_copied_appeal_with_and_without_the_illness(illness):
+    a = Analyzer()
+    a.analyze(campaign("old", diagnosis=illness))
+    r = a.analyze(campaign("new", pay="01911000003", source="facebook", diagnosis=illness))
+    x = a.engine.probabilities([pair_features(a.registry.cases["new"], a.registry.cases["old"])])[0]
+    print("ILLNESS", illness, r.risk_level.value, r.risk_score, [m.relation for m in r.case_matches],
+          dict(zip(a.engine.classes, x.round(3).tolist())))
 
 
 def test_the_database_has_no_payment_number(url):
@@ -251,7 +263,9 @@ def test_all_pages_of_a_pdf_are_read(ocr):
 
 def test_only_pages_about_a_patient_get_a_fingerprint(ocr):
     ocr(BILL, "Visiting hours 4 to 6", "", BILL)
-    f = pages.read_file(pdf(drawing("a", "b"), drawing("hours"), drawing(), drawing("c", "d", "e")))
+    f = pages.read_file(pdf(
+        drawing(*["Hospital bill of the patient"] * 5), drawing(*["Visiting hours"] * 5), drawing(),
+        drawing(*["Second bill, another department"] * 8)))
     assert f.pages_read == 4 and len(f.hashes) == 2
 
 
