@@ -3,7 +3,7 @@
  "info": {
   "title": "Aastha ML Service",
   "description": "AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). Outputs are review signals; humans make final decisions.",
-  "version": "0.5.0"
+  "version": "0.6.0"
  },
  "paths": {
   "/health": {
@@ -142,6 +142,253 @@
       "APIKeyHeader": []
      }
     ]
+   }
+  },
+  "/v1/jobs": {
+   "post": {
+    "summary": "Submit Job",
+    "description": "Like /v1/analyze/campaign, but answers at once. Ask for the result with GET /v1/jobs?id=... every few seconds.\n\nSurvives a restart if the service has a database. Sent again while it waits, a campaign replaces its earlier version.",
+    "operationId": "submit_job_v1_jobs_post",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CampaignIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Job"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Get Jobs",
+    "description": "State and result of up to 50 jobs. A job that is missing in the answer is not known (any more): send the campaign again.",
+    "operationId": "get_jobs_v1_jobs_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1,
+       "maxItems": 50,
+       "title": "Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Job"
+         },
+         "title": "Response Get Jobs V1 Jobs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/cases/{campaign_id}/decision": {
+   "post": {
+    "summary": "Decide",
+    "description": "What the verifier found out about this campaign. Sent again, it replaces the earlier decision.",
+    "operationId": "decide_v1_cases__campaign_id__decision_post",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "campaign_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Campaign Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/quality": {
+   "get": {
+    "summary": "Get Quality",
+    "description": "How often the verifiers agreed with the service, and what looks wrong at the moment.",
+    "operationId": "get_quality_v1_quality_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 3650,
+       "minimum": 1,
+       "default": 90,
+       "title": "Days"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Quality V1 Quality Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/decisions": {
+   "get": {
+    "summary": "Get Decisions",
+    "description": "All decisions with the inputs of the scorer, without campaign IDs or names: the data to train and test on later.",
+    "operationId": "get_decisions_v1_decisions_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 3650,
+       "minimum": 1,
+       "default": 3650,
+       "title": "Days"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Get Decisions V1 Decisions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
    }
   },
   "/v1/audit": {
@@ -992,6 +1239,38 @@
     ],
     "title": "CwAlgResponse"
    },
+   "DecisionIn": {
+    "properties": {
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "genuine",
+       "faulty",
+       "unsure"
+      ],
+      "title": "Outcome",
+      "description": "The appeal itself. A rejected campaign is not always faulty"
+     },
+     "wrong_signals": {
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z_]{1,60}$"
+      },
+      "type": "array",
+      "maxItems": 30,
+      "title": "Wrong Signals",
+      "description": "Codes of signals that were not true",
+      "default": []
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "outcome"
+    ],
+    "title": "DecisionIn",
+    "description": "What the verifier found out. No names and no free text: keep the note of the verifier in the backend."
+   },
    "DocType": {
     "type": "string",
     "enum": [
@@ -1365,6 +1644,74 @@
      "text"
     ],
     "title": "HandwrittenWord"
+   },
+   "Job": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "done",
+       "failed",
+       "replaced"
+      ],
+      "title": "State",
+      "description": "replaced: a newer version of the campaign was sent"
+     },
+     "attempts": {
+      "type": "integer",
+      "title": "Attempts"
+     },
+     "created": {
+      "type": "string",
+      "title": "Created"
+     },
+     "changed": {
+      "type": "string",
+      "title": "Changed"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AnalysisResult"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Only when state is done"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "campaign_id",
+     "state",
+     "attempts",
+     "created",
+     "changed"
+    ],
+    "title": "Job"
    },
    "MedicineCandidate": {
     "properties": {
@@ -1788,7 +2135,7 @@
      "service_version": {
       "type": "string",
       "title": "Service Version",
-      "default": "0.5.0"
+      "default": "0.6.0"
      },
      "engines": {
       "additionalProperties": {

@@ -20,7 +20,7 @@
       "amount_bdt": 100000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_be7e5a7e396d36e8abe2dbbb"
+      "phone_hmac": "pay_c786d3f788dd7dda6c46722a"
     },
     "documents": [],
     "signals": [
@@ -34,7 +34,7 @@
     ],
     "case_matches": [],
     "model_versions": {
-      "pipeline": "0.5.0",
+      "pipeline": "0.6.0",
       "extractor": "rules+gazetteer-v1",
       "ocr": "easyocr",
       "reuse": "phash256-v1",

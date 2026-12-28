@@ -26,7 +26,7 @@
       "amount_bdt": 900000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_7b23c0019e454f74b4ab7eec"
+      "phone_hmac": "pay_af4b51d8839e6841653c7f63"
     },
     "documents": [
       {
@@ -61,8 +61,8 @@
       {
         "code": "HOSPITAL_MISMATCH",
         "severity": 0.7,
-        "message_en": "Appeal names 'Square Hospital' but documents are from ['Dhaka Medical College Hospital'].",
-        "message_bn": "আবেদনে 'Square Hospital' উল্লেখ আছে, কিন্তু নথিগুলো ['Dhaka Medical College Hospital'] থেকে।",
+        "message_en": "Appeal names 'Square Hospital' but documents are from 'Dhaka Medical College Hospital'.",
+        "message_bn": "আবেদনে 'Square Hospital' উল্লেখ আছে, কিন্তু নথিগুলো 'Dhaka Medical College Hospital' থেকে।",
         "evidence": {
           "claim": "Square Hospital",
           "documents": [
@@ -73,8 +73,8 @@
       {
         "code": "PATIENT_NAME_MISMATCH",
         "severity": 0.6,
-        "message_en": "Patient 'Salma Khatun' does not match names on documents ['Kamal Hossain'].",
-        "message_bn": "রোগীর নাম 'Salma Khatun' নথির নামের ['Kamal Hossain'] সাথে মেলে না।",
+        "message_en": "Patient 'Salma Khatun' does not match names on documents 'Kamal Hossain'.",
+        "message_bn": "রোগীর নাম 'Salma Khatun' নথির নামের 'Kamal Hossain' সাথে মেলে না।",
         "evidence": {
           "claim": "Salma Khatun",
           "documents": [
@@ -86,7 +86,7 @@
     ],
     "case_matches": [],
     "model_versions": {
-      "pipeline": "0.5.0",
+      "pipeline": "0.6.0",
       "extractor": "rules+gazetteer-v1",
       "ocr": "easyocr",
       "reuse": "phash256-v1",
