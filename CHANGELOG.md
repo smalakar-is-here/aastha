@@ -4,7 +4,7 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.0] - not released (branch `release/0.4.0`)
+## [0.4.0] - 2026-12-28
 
 ### Added
 - Campaigns can be saved in PostgreSQL or SQLite (`AASTHA_DATABASE_URL`) and are known again after a restart. `DELETE /v1/cases/{id}` erases one.
