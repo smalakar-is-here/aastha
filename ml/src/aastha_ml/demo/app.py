@@ -27,7 +27,7 @@ from pathlib import Path
 # no usage analytics/telemetry: privacy, and the call hangs behind the university firewall
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
-import gradio as gr  # noqa: E402
+import gradio as gr
 from PIL import Image
 
 from ..common.schemas import CampaignIn, DocumentIn
@@ -51,7 +51,7 @@ RX_TRIAGE_STYLE = {
     "PHARMACIST_REVIEW": ("#b45309", "OOV ABSTAIN / PHARMACIST_REVIEW", "ফার্মাসিস্ট পর্যালোচনা"),
     "REJECT_UNREADABLE": ("#b91c1c", "REJECT_UNREADABLE (Low-SNR Crop)", "অপাঠ্য — পুনরায় আপলোড"),
 }
-N_HISTORY = int(os.environ.get("AASTHA_DEMO_HISTORY", 40))
+N_HISTORY = int(os.environ.get("AASTHA_DEMO_HISTORY", "40"))
 
 # Demo-only HMAC secret for illustrating signed moderator attestation vs. unattested Sybil links.
 _DEMO_MOD_HMAC_KEY = b"aastha-v020-demo-moderator-attestation-key"
@@ -212,7 +212,7 @@ def read_handwriting(img, mode):
 # ---------------------------------------------------------------------------
 
 def _sign_moderator_attestation(campaign_tag: str, moderator_id: str) -> str:
-    msg = f"{campaign_tag}|{moderator_id}|BENIGN_LINK_VERIFIED".encode("utf-8")
+    msg = f"{campaign_tag}|{moderator_id}|BENIGN_LINK_VERIFIED".encode()
     return hmac.new(_DEMO_MOD_HMAC_KEY, msg, hashlib.sha256).hexdigest()
 
 
@@ -424,7 +424,7 @@ def simulate_cwalg_gate(raw_token: str, ocr_snr: float, cohort: str):
         platt_conf = 1.0 / (1.0 + math.exp(-platt_z))
         scored.append((brand, generic, round(cw_sim, 4), round(dist, 2), round(platt_conf, 4)))
     scored.sort(key=lambda x: x[4], reverse=True)
-    top_brand, top_generic, top_sim, top_dist, top_platt = scored[0]
+    top_brand, top_generic, top_sim, _top_dist, top_platt = scored[0]
 
     if top_platt >= 0.72 and top_sim >= 0.62:
         decision = "AUTO_ACCEPT"
@@ -662,4 +662,4 @@ def build() -> gr.Blocks:
 demo = build()
 
 if __name__ == "__main__":
-    demo.launch(server_name=os.environ.get("AASTHA_HOST", "0.0.0.0"), server_port=int(os.environ.get("PORT", 7860)))
+    demo.launch(server_name=os.environ.get("AASTHA_HOST", "0.0.0.0"), server_port=int(os.environ.get("PORT", "7860")))

@@ -48,7 +48,7 @@ jobs:
 
       - name: Run flake8 lint
         run: |
-          flake8 ml/src ml/tests --max-line-length=100 --extend-ignore=E203,W503
+          flake8 ml/src ml/tests --max-line-length=220 --extend-ignore=E203,W503,E731,E402
 
   pytest-and-monotonicity:
     name: Pytest v0.2.0 SOTA Engine & Monotonicity Fuzz

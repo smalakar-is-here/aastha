@@ -22,13 +22,15 @@ from dataclasses import dataclass, field
 
 import networkx as nx
 import numpy as np
-from rapidfuzz import fuzz
+from rapidfuzz import fuzz, process
 
 from ..common.names import name_similarity, skeleton
 from ..common.schemas import CaseMatch, ExtractedFields
 from ..common.text import normalize
 from ..vision.reuse import HAMMING_REUSE, HASH_SIZE
 
+COPY, COPY_LENGTH = 97, 80  # a copied appeal: 97% the same words; shorter texts must be identical
+SAME_NAME = 0.75  # two names at least this similar count as the same (as in risk/scorer.py)
 TEXT_DUP = 0.92  # appeals are templated; only near-verbatim copies count as re-posts
 HASH_BITS = HASH_SIZE * HASH_SIZE
 RELATIONS = ["none", "same_case_consistent", "document_reuse", "payment_shared", "payment_redirect", "similar_text"]
@@ -125,6 +127,7 @@ class CaseRegistry:
         self._by_pay: dict[str, set[str]] = defaultdict(set)
         self._by_name: dict[str, set[str]] = defaultdict(set)
         self._by_text: dict[str, set[str]] = defaultdict(set)
+        self._texts: dict[str, str] = {}
         self._hash_ids: list[str] = []
         self._hash_bits: list[np.ndarray] = []
 
@@ -151,13 +154,24 @@ class CaseRegistry:
         return c
 
     def copies(self, rec: CaseRecord) -> list[str]:
-        """Campaigns with the same words (numbers and punctuation do not count) but another payment number.
+        """Campaigns with (nearly) the same words but another payment number, or for another patient if a number is missing.
 
-        Only identical words: at 92% similarity, a third of the honest generated campaigns had such a "copy".
+        Numbers and punctuation do not count. At 92% instead of 97% a third of the honest generated campaigns had such a "copy".
         """
-        pay = rec.fields.phone_hmac
-        same = self._by_text.get(_text_key(rec.text), ()) if pay else ()
-        return sorted(i for i in same if i != rec.campaign_id and self.cases[i].fields.phone_hmac not in (None, pay))
+        key = _text_key(rec.text)
+        if not key:
+            return []
+        same = set(self._by_text.get(key, ()))
+        if len(key) >= COPY_LENGTH:
+            same |= {cid for _, _, cid in process.extract(key, self._texts, scorer=fuzz.ratio, score_cutoff=COPY, limit=None)}
+        return sorted(i for i in same if i != rec.campaign_id and self._is_copy(rec, self.cases[i]))
+
+    @staticmethod
+    def _is_copy(a: CaseRecord, b: CaseRecord) -> bool:
+        if a.fields.phone_hmac and b.fields.phone_hmac:
+            return a.fields.phone_hmac != b.fields.phone_hmac
+        # without both numbers nobody can say that the number was changed: the same patient again is no warning
+        return name_similarity(a.fields.patient_name, b.fields.patient_name) < SAME_NAME
 
     def classify(self, f: dict[str, float]) -> tuple[str, float, list[str]] | None:
         return self.matcher.classify(f) if self.matcher else classify_pair(f)
@@ -182,6 +196,7 @@ class CaseRegistry:
                 index[key].discard(cid)
                 if not index[key]:
                     del index[key]
+        self._texts.pop(cid, None)
         kept = [(i, b) for i, b in zip(self._hash_ids, self._hash_bits) if i != cid]
         self._hash_ids, self._hash_bits = [i for i, _ in kept], [b for _, b in kept]
         around = [n for n in self.graph.neighbors(cid) if n not in self.cases]
@@ -207,6 +222,7 @@ class CaseRegistry:
             self._by_name[t].add(cid)
         if key := _text_key(rec.text):
             self._by_text[key].add(cid)
+            self._texts[cid] = key
         for h in rec.doc_hashes:
             self._hash_ids.append(cid)
             self._hash_bits.append(_hash_bits(h))

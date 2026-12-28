@@ -5,19 +5,29 @@ file: that text can differ from what a person sees.
 """
 from __future__ import annotations
 
+import io
 import os
+import re
 import threading
 from dataclasses import dataclass, field
 
 import numpy as np
 from PIL import Image, ImageStat
 
-from ..vision.reuse import UnreadableImage, decode_bytes, is_pdf, open_image, phash
+from ..vision.reuse import (
+    FORMATS,
+    UnreadableImage,
+    decode_bytes,
+    is_pdf,
+    open_image,
+    phash,
+)
 from . import ocr
 from .extract import extract_fields
 
 MAX_PAGES = int(os.environ.get("AASTHA_MAX_PDF_PAGES", "5"))
 DPI, MAX_SIDE = 200, 2200  # an A4 page becomes about 1550 x 2200 pixels
+_EDITORS = re.compile(r"photoshop|photopea|illustrator|gimp|canva|coreldraw|inkscape|pixlr|picsart|snapseed|paint\.net", re.IGNORECASE)
 _PDFIUM = threading.Lock()  # PDFium may only be used by one thread at a time
 _OCR = threading.Lock()  # one page at a time: OCR already uses several cores, and loads its models once
 
@@ -30,9 +40,23 @@ class FileContent:
     pages: int = 1
     pages_read: int = 1
     ocr_error: str | None = None
+    editor: str | None = None  # the program for editing pictures that saved the file, if the file says so
 
 
-def _pdf_pages(raw: bytes) -> tuple[list[Image.Image], int]:
+def _editor(*values: object) -> str | None:
+    m = _EDITORS.search(" ".join(str(v) for v in values if v))
+    return m.group(0) if m else None
+
+
+def _image_editor(raw: bytes) -> str | None:
+    try:
+        with Image.open(io.BytesIO(raw), formats=FORMATS) as img:
+            return _editor(img.getexif().get(305), img.info.get("Software"))  # 305: the EXIF field Software
+    except Exception:  # noqa: BLE001 - damaged extra data must not stop the reading of a good picture
+        return None
+
+
+def _pdf_pages(raw: bytes) -> tuple[list[Image.Image], int, str | None]:
     import pypdfium2 as pdfium
 
     with _PDFIUM:
@@ -49,7 +73,8 @@ def _pdf_pages(raw: bytes) -> tuple[list[Image.Image], int]:
                 pages.append(page.render(scale=scale).to_pil().convert("RGB"))
             if not pages:
                 raise UnreadableImage("The PDF has no pages.")
-            return pages, len(pdf)
+            info = pdf.get_metadata_dict()
+            return pages, len(pdf), _editor(info.get("Creator"), info.get("Producer"))
         except (pdfium.PdfiumError, ZeroDivisionError) as e:
             raise UnreadableImage("A page of the PDF could not be drawn.") from e
         finally:
@@ -72,8 +97,8 @@ def read_file(b64: str, text: str | None = None) -> FileContent:
     empty pages and printed information pages are the same for many honest patients.
     """
     raw = decode_bytes(b64)
-    pages, total = _pdf_pages(raw) if is_pdf(raw) else ([open_image(raw)], 1)
-    out = FileContent(text, pages=total, pages_read=len(pages))
+    pages, total, editor = _pdf_pages(raw) if is_pdf(raw) else ([open_image(raw)], 1, _image_editor(raw))
+    out = FileContent(text, pages=total, pages_read=len(pages), editor=editor)
     if len(pages) == 1 or not _empty(pages[0]):
         out.hashes.append(phash(pages[0]))
     if text:

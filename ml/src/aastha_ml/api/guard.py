@@ -1,18 +1,24 @@
-"""Protects the service: API key, size of a request, number of requests.
+"""Protects the service: API key, size of a request, number of requests. Writes one log line for each request.
 
-AASTHA_API_KEYS          keys, separated by commas (two at once allow a change without a break). Sent in the header X-API-Key
+AASTHA_API_KEYS          keys, separated by commas (two at once allow a change without a break). Sent in the header X-API-Key,
+                         or as "Authorization: Bearer ..." (Prometheus)
 AASTHA_MAX_BODY_MB       largest request, default 40
 AASTHA_RATE_PER_MINUTE   requests a minute for each key, or for each address without a valid key; default 120, 0 = no limit
 AASTHA_ENV=production    the service does not start without an API key and an HMAC key of at least 24 characters
 """
 from __future__ import annotations
 
+import hashlib
 import hmac
 import json
 import logging
 import os
+import re
 import time
+import uuid
 from dataclasses import dataclass
+
+from .observe import CALLER, record
 
 log = logging.getLogger(__name__)
 OPEN_PATHS = {"/health", "/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"}  # no campaign data in any of them
@@ -64,10 +70,31 @@ class Guard:
         # /demo exists only without keys and loads many small files
         if scope["type"] != "http" or scope["path"] in OPEN_PATHS or scope["path"].startswith("/demo"):
             return await self.app(scope, receive, send)
-        headers = dict(scope["headers"])
-        sent = headers.get(b"x-api-key", b"")
-        valid = [i for i, k in enumerate(self.s.keys) if hmac.compare_digest(k.encode(), sent)]
-        who = f"key {valid[0]}" if valid else f"address {(scope.get('client') or ('unknown',))[0]}"
+        headers, start, status = dict(scope["headers"]), time.monotonic(), 500
+        sent = headers.get(b"x-api-key") or headers.get(b"authorization", b"").removeprefix(b"Bearer ")
+        # part of the hash of the key: tells the callers apart without showing the key
+        valid = [hashlib.sha256(k.encode()).hexdigest()[:8] for k in self.s.keys if hmac.compare_digest(k.encode(), sent)]
+        caller = f"key-{valid[0]}" if valid else "no-key"
+        given = headers.get(b"x-request-id", b"").decode("latin-1")
+        request_id = given if re.fullmatch(r"[\w.-]{1,64}", given, re.ASCII) else uuid.uuid4().hex
+
+        async def answer(m):
+            nonlocal status
+            if m["type"] == "http.response.start":
+                status = m["status"]
+                m = m | {"headers": [*m.get("headers", []), (b"x-request-id", request_id.encode())]}
+            await send(m)
+
+        token = CALLER.set(caller)
+        try:
+            who = caller if valid else f"address {(scope.get('client') or ('unknown',))[0]}"
+            await self._handle(scope, receive, answer, headers, who, bool(valid))
+        finally:
+            CALLER.reset(token)
+            path = getattr(scope.get("route"), "path", "other")  # with {campaign_id}, not the ID itself
+            record(request_id, caller, scope["method"], path, status, time.monotonic() - start)
+
+    async def _handle(self, scope, receive, send, headers: dict, who: str, valid: bool) -> None:
         wait = self.limit.wait(who)
         if wait:
             return await _refuse(send, 429, "Too many requests.", [(b"retry-after", str(int(wait) + 1).encode())])
