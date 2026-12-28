@@ -56,7 +56,7 @@ def url(request, tmp_path):
 
     def clean():
         with psycopg.connect(POSTGRES, autocommit=True) as c:
-            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta")
+            c.execute("DROP TABLE IF EXISTS aastha_ml_cases, aastha_ml_meta, aastha_ml_audit")
 
     clean()
     yield POSTGRES
@@ -199,7 +199,7 @@ def test_a_failed_save_is_an_error_and_not_half_done(tmp_path, monkeypatch):
 
     monkeypatch.setattr(a.store, "save", broken)
     r = client.post("/v1/analyze/campaign", json=campaign("x").model_dump(mode="json"))
-    assert r.status_code == 503 and "not saved" in r.json()["detail"] and not a.registry.cases
+    assert r.status_code == 503 and "nothing was saved" in r.json()["detail"] and not a.registry.cases
 
 
 def test_erase_endpoint_and_health(tmp_path, monkeypatch):

@@ -158,7 +158,7 @@ class CaseRegistry:
 
         Numbers and punctuation do not count. At 92% instead of 97% a third of the honest generated campaigns had such a "copy".
         """
-        key, pay = _text_key(rec.text), rec.fields.phone_hmac
+        key = _text_key(rec.text)
         if not key:
             return []
         same = set(self._by_text.get(key, ()))

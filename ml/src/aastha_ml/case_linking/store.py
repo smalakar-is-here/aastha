@@ -28,8 +28,7 @@ _LOCK = 7_205_001  # any fixed number: the PostgreSQL lock that all instances sh
 _TABLES = (
     "CREATE TABLE IF NOT EXISTS aastha_ml_cases (campaign_id TEXT PRIMARY KEY, record TEXT NOT NULL, rev BIGINT NOT NULL DEFAULT 0)",
     "CREATE TABLE IF NOT EXISTS aastha_ml_meta (name TEXT PRIMARY KEY, value TEXT NOT NULL)",
-    ("CREATE TABLE IF NOT EXISTS aastha_ml_audit (at TEXT NOT NULL, caller TEXT NOT NULL, action TEXT NOT NULL, "
-    "campaign_id TEXT NOT NULL, result TEXT NOT NULL)"),
+    "CREATE TABLE IF NOT EXISTS aastha_ml_audit (at TEXT NOT NULL, caller TEXT NOT NULL, action TEXT NOT NULL, campaign_id TEXT NOT NULL, result TEXT NOT NULL)",
     "CREATE INDEX IF NOT EXISTS aastha_ml_cases_rev ON aastha_ml_cases (rev)",
     "CREATE INDEX IF NOT EXISTS aastha_ml_audit_id ON aastha_ml_audit (campaign_id)",
 )
