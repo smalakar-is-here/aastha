@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.6.0] - not released yet
+## [0.6.0] - 2026-12-28
 
 ### Added
 - **Background analysis:** `POST /v1/jobs` answers at once, `GET /v1/jobs` gives the result. The queue survives a restart, is shared by all instances, and holds the campaigns encrypted. A newer version of a campaign replaces the waiting one.
