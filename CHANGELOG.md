@@ -24,6 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 The models, rules and scores are those of 0.5.0.
 
 ### Fixed
+- Reasons show names as text and not in brackets.
 - The backup container did not start when the repository was cloned on Windows, because Git changed the line endings of `ml/scripts/backup.sh`. For 0.5.0 use the package on the release page, or clone `main` again.
 - The tests of the smart contract run again (Node 22).
 

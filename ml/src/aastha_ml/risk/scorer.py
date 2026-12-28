@@ -23,6 +23,10 @@ _COST_DOCS = {DocType.cost_estimate, DocType.invoice}
 _DEFAULT_MONCE_TRI = MonceTriScorer()
 
 
+def _names(values: set[str]) -> str:
+    return ", ".join(f"'{v}'" for v in sorted(values))
+
+
 def _fmt(v: float) -> str:
     return f"BDT {v:,.0f}"
 
@@ -37,13 +41,13 @@ def consistency_signals(claim: ExtractedFields, docs: list[DocumentResult]) -> l
     doc_hosp = {d.fields.hospital for d in docs if d.fields.hospital}
     if claim.hospital and doc_hosp and claim.hospital not in doc_hosp:
         sig.append(Signal(code="HOSPITAL_MISMATCH", severity=0.7,
-                          message_en=f"Appeal names '{claim.hospital}' but documents are from {sorted(doc_hosp)}.",
-                          message_bn=f"আবেদনে '{claim.hospital}' উল্লেখ আছে, কিন্তু নথিগুলো {sorted(doc_hosp)} থেকে।",
+                          message_en=f"Appeal names '{claim.hospital}' but documents are from {_names(doc_hosp)}.",
+                          message_bn=f"আবেদনে '{claim.hospital}' উল্লেখ আছে, কিন্তু নথিগুলো {_names(doc_hosp)} থেকে।",
                           evidence={"claim": claim.hospital, "documents": sorted(doc_hosp)}))
     if len(doc_hosp) > 1:
         sig.append(Signal(code="DOCS_DIFFERENT_HOSPITALS", severity=0.3,
-                          message_en=f"Documents come from different hospitals: {sorted(doc_hosp)}.",
-                          message_bn=f"নথিগুলো ভিন্ন ভিন্ন হাসপাতালের: {sorted(doc_hosp)}।",
+                          message_en=f"Documents come from different hospitals: {_names(doc_hosp)}.",
+                          message_bn=f"নথিগুলো ভিন্ন ভিন্ন হাসপাতালের: {_names(doc_hosp)}।",
                           evidence={"documents": sorted(doc_hosp)}))
 
     cost = [d.fields.amount_bdt for d in docs if d.doc_type in _COST_DOCS and d.fields.amount_bdt]
@@ -66,15 +70,15 @@ def consistency_signals(claim: ExtractedFields, docs: list[DocumentResult]) -> l
         best = round(100 * max(name_similarity(claim.patient_name, n) for n in doc_names))
         if best < 75:
             sig.append(Signal(code="PATIENT_NAME_MISMATCH", severity=0.6,
-                              message_en=f"Patient '{claim.patient_name}' does not match names on documents {sorted(doc_names)}.",
-                              message_bn=f"রোগীর নাম '{claim.patient_name}' নথির নামের {sorted(doc_names)} সাথে মেলে না।",
+                              message_en=f"Patient '{claim.patient_name}' does not match names on documents {_names(doc_names)}.",
+                              message_bn=f"রোগীর নাম '{claim.patient_name}' নথির নামের {_names(doc_names)} সাথে মেলে না।",
                               evidence={"claim": claim.patient_name, "documents": sorted(doc_names), "similarity": best}))
 
     doc_diag = {d.fields.diagnosis for d in docs if d.fields.diagnosis}
     if claim.diagnosis and doc_diag and claim.diagnosis not in doc_diag:
         sig.append(Signal(code="DIAGNOSIS_MISMATCH", severity=0.5,
-                          message_en=f"Appeal mentions '{claim.diagnosis}' but documents indicate {sorted(doc_diag)}.",
-                          message_bn=f"আবেদনে '{claim.diagnosis}' বলা হয়েছে, কিন্তু নথিতে {sorted(doc_diag)}।",
+                          message_en=f"Appeal mentions '{claim.diagnosis}' but documents indicate {_names(doc_diag)}.",
+                          message_bn=f"আবেদনে '{claim.diagnosis}' বলা হয়েছে, কিন্তু নথিতে {_names(doc_diag)}।",
                           evidence={"claim": claim.diagnosis, "documents": sorted(doc_diag)}))
     return sig
 

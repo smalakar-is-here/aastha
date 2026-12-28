@@ -323,3 +323,9 @@ def test_requests_and_workers_at_the_same_time(analyzer):
     assert len(analyzer.registry.cases) == 20
     assert run(analyzer, "SELECT DISTINCT state FROM aastha_ml_desk_jobs") == [("done",)]
     assert "NO_EVIDENCE" not in codes(analyzer.analyze(campaign("last")))
+
+
+def test_reasons_are_written_for_people():
+    r = Analyzer().analyze(campaign("a", hospital="Square Hospital", patient_name="Salma Khatun"))
+    text = " ".join(s.message_en + s.message_bn for s in r.signals)
+    assert "documents are from 'Dhaka Medical College Hospital'." in text and "[" not in text
