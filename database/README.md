@@ -1,5 +1,7 @@
 # Project AASTHA `v0.2.0` — PostgreSQL Schema, Flyway Migrations & Seed Data
 
+> **Prototype of 0.2.0.** The team's backend creates its own tables, and the ML service has its own database ([the guide](../integration/ML_INTEGRATION_GUIDE.md)). Neither uses these files.
+
 **Team:** UIU CSE Software Engineering Lab — Group 7 (Team Anirban)  
 **Target Engine:** PostgreSQL 15+ (with `pgcrypto`)  
 **Migration Tool:** Flyway CLI 10+  

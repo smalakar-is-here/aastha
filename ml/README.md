@@ -1,25 +1,23 @@
 # Aastha ML: Evidence Intelligence, Case Linking, Risk Scoring
 
-This is the ML portion of Aastha. The scope comes from deck slides 11–13; see [../docs/project-brief.md](../docs/project-brief.md) §3.
+The ML service of AASTHA, version 0.5.0. Status and decisions: [STATE.md](STATE.md). Connecting the website: [the guide](../integration/ML_INTEGRATION_GUIDE.md).
 
-## Components → code location
-
-| Component | Folder | Planned approach |
+| Part | Folder | What runs in the service |
 |---|---|---|
-| Document parsing (OCR/HTR, VLM) | `src/aastha_ml/document_ai/` | OCR/HTR for printed and handwritten text, a VLM for layout and fields |
-| Bangla/Banglish claim and entity extraction | `src/aastha_ml/nlp/` | Fine-tuned BanglaBERT (NER and claim extraction) |
-| Image/document reuse detection | `src/aastha_ml/vision/` | Perceptual hash (pHash/dHash) plus visual embeddings |
-| Cross-source case linking | `src/aastha_ml/case_linking/` | Evidence graph, XGBoost/CatBoost pairwise entity matching, graph anomalies |
-| Hybrid risk and explanations | `src/aastha_ml/risk/` | Rules, ML signals and graph signals → Low / Review / High, with SHAP reasons |
-| Serving | `src/aastha_ml/api/` | FastAPI microservice called by Spring Boot |
-| Shared (schemas, HMAC IDs, config) | `src/aastha_ml/common/` | |
+| Reading documents | `src/aastha_ml/document_ai/` | EasyOCR for printed Bangla and English, PDF pages, rules and a list of 14,146 health facilities. Handwriting: TrOCR-small and ConvNeXt-tiny (extra files) |
+| Reading the appeal | `src/aastha_ml/nlp/` | Rules; BanglaBERT for names, hospitals and places (extra file) |
+| Reused pictures and documents | `src/aastha_ml/vision/` | Perceptual hash, 256 bits |
+| Links between campaigns | `src/aastha_ml/case_linking/` | XGBoost classifier; campaigns saved in PostgreSQL or SQLite |
+| Risk level and reasons | `src/aastha_ml/risk/` | XGBoost with monotone constraints (stronger evidence never lowers the score), beside fixed rules |
+| Web service | `src/aastha_ml/api/` | FastAPI with API keys, limits, audit log and metrics |
 
 ## Run the service (for the backend team)
 
 ```bash
 cd ml
 cp .env.example .env               # fill in the secrets
-docker compose up -d --build       # full image with PostgreSQL and API key: FastAPI + Bangla/English OCR (CPU)
+docker compose pull                # the published image; or build it yourself: docker compose build
+docker compose up -d               # service with Bangla/English OCR (CPU), PostgreSQL, API key and daily backup
 # or a small text-only image (clients send document text, no OCR):
 docker build -t aastha-ml:slim --build-arg OCR=none . && docker run -p 8000:8000 aastha-ml:slim
 ```
@@ -29,7 +27,7 @@ docker build -t aastha-ml:slim --build-arg OCR=none . && docker run -p 8000:8000
 - Set `AASTHA_HMAC_KEY` to a real secret outside development; payment numbers are stored only as keyed HMACs.
 - `/v1/analyze/*` uses the link classifier and the monotone XGBoost scorer that were tested in the paper (version 8), the default since
   28 December 2026. `AASTHA_ENGINE=standard` gives the engine of release 0.2. The format is the same; `/v1/models` shows which engine runs.
-  `/v2/triage/monce-tri`, which the Spring Boot gateway calls, is separate and still uses the fixed-weight formula.
+  `/v2/*` is separate, still uses the fixed-weight formula of 0.2, and is not for the website.
   Both evaluated models learned from synthetic campaigns only, and their cut-offs differ for Bangla and Latin appeals.
 - Without Docker: `pip install -e ".[ocr,demo,serve]"` then `AASTHA_DEMO=1 uvicorn aastha_ml.api.app:app --port 8000`,
   or the demo alone: `python -m aastha_ml.demo.app` (port 7860).
@@ -47,7 +45,7 @@ ml/
     processed/    model-ready tables and splits
   notebooks/      exploration (numbered: 01_xxx.ipynb)
   experiments/kaggle/  Kaggle kernel scripts (heavy training runs on Kaggle, not locally)
-  models/         saved checkpoints (gitignored)
+  models/         models of the service that are too large for the image (Git LFS)
   results/        metrics, plots and run outputs pulled back from Kaggle
   scripts/        CLI helpers (data prep, eval)
   src/aastha_ml/  library code

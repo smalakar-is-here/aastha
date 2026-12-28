@@ -1,5 +1,7 @@
 # Project AASTHA v0.2.0 — Docker & Staging Orchestration (`infra/docker/`)
 
+> **Prototype of 0.2.0, do not use it.** It starts the old gateway, which does not fit the ML service. To run ML service 0.5.0 with database, backup and HTTPS use [`ml/docker-compose.yml`](../../ml/docker-compose.yml); see [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
+
 Container orchestration stack for **Project AASTHA v0.2.0** (UIU CSE Software Engineering Lab, Group 7 / Team Anirban). Spins up the full local and staging environment on a single shared bridge network (`aastha-v020-net`) with healthchecks, offline/CPU/MIG-safe ML serving, and built-in Prometheus + Grafana observability.
 
 ## Services & Ports

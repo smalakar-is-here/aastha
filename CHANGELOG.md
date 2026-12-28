@@ -4,6 +4,15 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `AASTHA_HTTP_PORT` and `AASTHA_HTTPS_PORT` for the compose file, if ports 80 and 443 are taken.
+
+### Fixed
+- The backup container did not start when the repository was cloned on Windows, because Git changed the line endings of `ml/scripts/backup.sh`. For 0.5.0 use the package on the release page, or clone `main` again.
+- The tests of the smart contract run again (Node 22).
+
 ## [0.5.0] - 2026-12-28
 
 ### Added
