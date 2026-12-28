@@ -39,9 +39,14 @@ public final class MlModels {
             @JsonProperty("text") String text,
             @JsonProperty("image_b64") String imageB64
     ) {
-        /** documentType is the value of the upload form, e.g. HOSPITAL_ESTIMATE. */
+        /** The uploaded PNG, JPG, WebP or PDF. documentType is the value of the upload form, e.g. HOSPITAL_ESTIMATE. */
+        public static DocumentInput ofFile(String id, String documentType, byte[] file) {
+            return new DocumentInput(id, MlModels.docType(documentType), null, Base64.getEncoder().encodeToString(file));
+        }
+
+        /** The name of ofFile in version 0.3.0. */
         public static DocumentInput ofImage(String id, String documentType, byte[] pngOrJpg) {
-            return new DocumentInput(id, MlModels.docType(documentType), null, Base64.getEncoder().encodeToString(pngOrJpg));
+            return ofFile(id, documentType, pngOrJpg);
         }
     }
 

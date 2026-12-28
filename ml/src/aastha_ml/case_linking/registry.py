@@ -12,7 +12,7 @@ name-sound token, or a near-identical document image) and each candidate pair is
   similar_text         : near-duplicate appeal text -> duplicate posting, review
 
 Pair classifier: the trained XGBoost matcher (matcher.py) when its model file exists, else the
-hand-written rules in classify_pair(). Production store: PostgreSQL + pgvector (same interface).
+hand-written rules in classify_pair(). The registry lives in memory; store.py keeps it in a database.
 """
 from __future__ import annotations
 
@@ -163,8 +163,31 @@ class CaseRegistry:
                                      shared=shared_facts(f), reasons=reasons))
         return sorted(out, key=lambda m: -m.score)
 
+    def remove(self, cid: str) -> bool:
+        """Forget a campaign, with the hospital, payment and document nodes that only it had."""
+        if self.cases.pop(cid, None) is None:
+            return False
+        for index in (self._by_hosp, self._by_pay, self._by_name):
+            for key in [k for k, ids in index.items() if cid in ids]:
+                index[key].discard(cid)
+                if not index[key]:
+                    del index[key]
+        kept = [(i, b) for i, b in zip(self._hash_ids, self._hash_bits) if i != cid]
+        self._hash_ids, self._hash_bits = [i for i, _ in kept], [b for _, b in kept]
+        around = [n for n in self.graph.neighbors(cid) if n not in self.cases]
+        self.graph.remove_node(cid)
+        self.graph.remove_nodes_from([n for n in around if self.graph.degree(n) == 0])
+        return True
+
+    def link(self, cid: str, matches: list[CaseMatch]) -> None:
+        """Edges to the matching campaigns. Skips erased ones and pairs that are already linked."""
+        for m in matches:
+            if m.campaign_id in self.cases and not self.graph.has_edge(cid, m.campaign_id):
+                self.graph.add_edge(cid, m.campaign_id, rel=m.relation, score=m.score)
+
     def add(self, rec: CaseRecord, matches: list[CaseMatch]) -> None:
         cid = rec.campaign_id
+        self.remove(cid)  # sent again: the new version replaces the old one
         self.cases[cid] = rec
         if rec.fields.hospital:
             self._by_hosp[rec.fields.hospital].add(cid)
@@ -187,8 +210,7 @@ class CaseRegistry:
         for h in rec.doc_hashes:
             g.add_node(f"doc:{h}", kind="document")
             g.add_edge(cid, f"doc:{h}", rel="has_document")
-        for m in matches:
-            g.add_edge(cid, m.campaign_id, rel=m.relation, score=m.score)
+        self.link(cid, matches)
 
     def subgraph(self, campaign_id: str, radius: int = 2) -> dict:
         if campaign_id not in self.graph:

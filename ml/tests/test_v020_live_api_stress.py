@@ -153,7 +153,7 @@ def test_500_live_api_requests_and_invariants() -> None:
         resp = client.get("/v2/health/sota")
         latencies["health_sota"].append((time.perf_counter() - t0) * 1000.0)
         assert resp.status_code == 200
-        assert resp.json()["service_version"] == "0.3.0"
+        assert resp.json()["service_version"] == "0.4.0"
 
     # 5) Malformed payload 422 validation check
     bad = client.post("/v2/triage/monce-tri", json={"campaign_id": "BAD", "document_reuse_score": 2.5})
