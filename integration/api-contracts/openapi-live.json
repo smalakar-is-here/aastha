@@ -3,7 +3,7 @@
  "info": {
   "title": "Aastha ML Service",
   "description": "AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). Outputs are review signals; humans make final decisions.",
-  "version": "0.4.0"
+  "version": "0.5.0"
  },
  "paths": {
   "/health": {
@@ -144,6 +144,75 @@
     ]
    }
   },
+  "/v1/audit": {
+   "get": {
+    "summary": "Audit",
+    "description": "Who analyzed or erased which campaign, newest first. Needs a database.",
+    "operationId": "audit_v1_audit_get",
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "campaign_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Campaign Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Audit V1 Audit Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/v1/documents/extract": {
    "post": {
     "summary": "Extract Document",
@@ -257,6 +326,8 @@
       "required": false,
       "schema": {
        "type": "integer",
+       "maximum": 4,
+       "minimum": 1,
        "default": 2,
        "title": "Radius"
       }
@@ -1717,7 +1788,7 @@
      "service_version": {
       "type": "string",
       "title": "Service Version",
-      "default": "0.4.0"
+      "default": "0.5.0"
      },
      "engines": {
       "additionalProperties": {

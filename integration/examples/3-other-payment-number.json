@@ -27,7 +27,7 @@
       "amount_bdt": 250000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_80b301f19722459fc5792e4c"
+      "phone_hmac": "pay_e0a62fc1cb1eb0b1b9e38dc3"
     },
     "documents": [
       {
@@ -74,7 +74,7 @@
         "code": "COPIED_APPEAL",
         "severity": 0.6,
         "message_en": "The appeal has the same words as campaign 1-honest, but another payment number.",
-        "message_bn": "আবেদনের লেখা ক্যাম্পেইন 1-honest-এর সাথে হুবহু মিলে যায়, কিন্তু পেমেন্ট নম্বর ভিন্ন।",
+        "message_bn": "আবেদনের লেখা ক্যাম্পেইন 1-honest-এর সাথে মিলে যায়, কিন্তু পেমেন্ট নম্বর ভিন্ন।",
         "evidence": {
           "campaign_ids": [
             "1-honest"
@@ -101,7 +101,7 @@
       }
     ],
     "model_versions": {
-      "pipeline": "0.4.0",
+      "pipeline": "0.5.0",
       "extractor": "rules+gazetteer-v1",
       "ocr": "easyocr",
       "reuse": "phash256-v1",
