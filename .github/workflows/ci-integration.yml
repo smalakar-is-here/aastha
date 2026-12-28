@@ -3,7 +3,7 @@ name: CI — ML service with the backend's Java client
 on:
   push:
     branches: [main, "release/**"]
-    paths: ["ml/**", "backend/src/**", "backend/pom.xml", "integration/**", ".github/workflows/ci-integration.yml"]
+    paths: ["ml/**", "backend/src/**", "backend/pom.xml", "frontend/**", "integration/**", ".github/workflows/ci-integration.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -15,6 +15,13 @@ jobs:
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -31,6 +38,7 @@ jobs:
         env:
           AASTHA_OCR_BACKEND: none
           AASTHA_HMAC_KEY: ci-only
+          AASTHA_RATE_PER_MINUTE: "0"
         run: |
           nohup uvicorn aastha_ml.api.app:app --port 8000 > service.log 2>&1 &
           python integration/tests/check_ml_service.py http://localhost:8000
@@ -39,9 +47,58 @@ jobs:
         env:
           AASTHA_ML_BASE_URL: http://localhost:8000
         run: sh ./mvnw -B -q test -Dtest=AasthaMlClientTest
+      - name: The whole backend with PostgreSQL, from a submitted campaign to the decision of the verifier
+        working-directory: backend
+        env:
+          AASTHA_ML_E2E: "true"
+          ML_SERVICE_URL: http://localhost:8000
+          DATABASE_URL: jdbc:postgresql://localhost:5432/postgres
+          DATABASE_USERNAME: postgres
+          DATABASE_PASSWORD: ci-only
+          JWT_SECRET: ci-only-ci-only-ci-only-ci-only-ci-only
+        run: |
+          sh ./mvnw -B test -Dtest='MlAnalysisServiceTest,BackendApplicationTests' > maven.log 2>&1 || { grep -E "ERROR|Caused by|expected" maven.log | head -60; tail -40 maven.log; exit 1; }
+          grep "Tests run" maven.log | tail -1
+          grep "Tests run: [1-9].*Skipped: 0" maven.log   # a skipped test proves nothing
       - name: Service log
         if: failure()
         run: cat service.log
+
+  panel:
+    name: Panel of the verifier page in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: Types and lint
+        working-directory: frontend
+        run: |
+          mkdir -p src/app/panel-test && cp ../integration/tests/panel_page.tsx src/app/panel-test/page.tsx
+          # some parts of the website are only in the team's repository, so only these files must be without errors
+          npx tsc --noEmit > types.log || true
+          grep -E "^src/(app/panel-test|components/verifier|lib/mlApi|lib/campaignApi|types/mlAnalysis)" types.log && exit 1
+          grep "^src/app/dashboard/verifier" types.log | grep -v "Cannot find module '@/components/\(auth\|common\|dashboard\)/" && exit 1
+          npx eslint src/app/panel-test src/components/verifier src/lib/mlApi.ts src/types/mlAnalysis.ts
+      - name: In a browser
+        run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          (cd frontend && nohup npx next dev -p 3000 > next.log 2>&1 &)
+          python integration/tests/check_panel.py http://localhost:3000/panel-test pictures || { tail -50 frontend/next.log; exit 1; }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: panel-pictures
+          path: pictures
 
   image:
     name: Docker image with PostgreSQL, two instances, HTTPS, backup, restart
@@ -80,6 +137,24 @@ jobs:
           curl -sf -H "X-API-Key: $KEY" "$URL/v1/audit?limit=3"; echo
           curl -sf -H "Authorization: Bearer $KEY" $URL/metrics | grep aastha_analyses_total
           test "$(curl -s -o /dev/null -w '%{http_code}' $URL/v1/audit)$(curl -s -o /dev/null -w '%{http_code}' $URL/metrics)" = 401401
+      - name: A restart during an analysis loses nothing
+        run: |
+          python3 -c "import base64, json; print(json.dumps({'campaign_id': 'restart', 'text': 'help', 'documents': [{'doc_id': 'd', 'doc_type': 'invoice', 'image_b64': base64.b64encode(open('integration/tests/bill.pdf', 'rb').read()).decode()}]}))" > job.json
+          JOB=$(curl -sf -H "X-API-Key: $KEY" -H 'Content-Type: application/json' -d @job.json $URL/v1/jobs | jq -r .job_id)
+          sleep 2
+          test "$(curl -sf -H "X-API-Key: $KEY" "$URL/v1/jobs?id=$JOB" | jq -r '.[0].state')" = running
+          $COMPOSE restart aastha-ml
+          curl -sf --retry 90 --retry-delay 2 --retry-all-errors $URL/health > /dev/null
+          for i in $(seq 60); do curl -sf -H "X-API-Key: $KEY" "$URL/v1/jobs?id=$JOB" > job.log; test "$(jq -r '.[0].state' job.log)" = done && break; sleep 2; done
+          jq -c '.[0] | [.state, .attempts, .result.documents[0].fields.amount_bdt]' job.log
+          test "$(jq -c '.[0] | [.state, .result.documents[0].fields.amount_bdt]' job.log)" = '["done",510000.0]' || test "$(jq -c '.[0] | [.state, .result.documents[0].fields.amount_bdt]' job.log)" = '["done",510000]'
+          curl -sf -X DELETE -H "X-API-Key: $KEY" $URL/v1/cases/restart
+      - name: Monitoring
+        run: |
+          $COMPOSE --profile monitoring up -d monitoring
+          for i in $(seq 30); do curl -s localhost:9090/api/v1/targets | jq -e '.data.activeTargets[0].health == "up"' && break; sleep 2; done
+          curl -sf localhost:9090/api/v1/targets | jq -e '.data.activeTargets[0].health == "up"' || { $COMPOSE logs monitoring | tail -20; exit 1; }
+          curl -sf localhost:9090/api/v1/rules | jq -e '[.data.groups[].rules[].name] | length == 4'
       - name: Load on two instances with the same database
         run: |
           $COMPOSE run -d --name second -p 127.0.0.1:8001:8000 -e AASTHA_RATE_PER_MINUTE=0 aastha-ml

@@ -10,6 +10,7 @@ from collections import Counter
 from collections.abc import Callable
 
 from .case_linking.desk import Desk, now
+from .common.stats import accuracy, share
 
 ENOUGH = 50          # genuine and faulty campaigns that are needed before the numbers mean much
 UNREAD = {"DOC_UNREADABLE", "NOTHING_FOUND_IN_DOCS"}
@@ -18,21 +19,8 @@ NOTE = ("The verifiers saw the result before they decided, so agreement is proba
         "Campaigns without a decision are not counted.")
 
 
-def share(k: int, n: int) -> dict:
-    """k of n with the 95% interval of Wilson, which also works for few cases."""
-    if not n:
-        return {"count": 0, "of": 0, "share": None, "low": None, "high": None}
-    z, p = 1.96, k / n
-    mid, half, base = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)), 1 + z * z / n
-    return {"count": k, "of": n, "share": round(p, 4), "low": round(max(0.0, (mid - half) / base), 4), "high": round(min(1.0, (mid + half) / base), 4)}
-
-
-def _measures(rows: list[dict]) -> dict:
-    faulty, genuine = ([r["risk_level"] for r in rows if r["outcome"] == o] for o in ("faulty", "genuine"))
-    return {"faulty_not_low": share(sum(x != "low_concern" for x in faulty), len(faulty)),
-            "faulty_missed_as_low": share(faulty.count("low_concern"), len(faulty)),
-            "genuine_flagged_high": share(genuine.count("high_concern"), len(genuine)),
-            "genuine_low": share(genuine.count("low_concern"), len(genuine))}
+def _accuracy(rows: list[dict]) -> dict:
+    return accuracy([(r["outcome"], r["risk_level"]) for r in rows])
 
 
 def report(desk: Desk, days: int) -> dict:
@@ -42,8 +30,8 @@ def report(desk: Desk, days: int) -> dict:
     wrong = Counter(c for r in rows for c in r["wrong_codes"] if c in r["codes"])
     return {"days": days, "decided": len(rows), "outcomes": {o: outcomes[o] for o in ("genuine", "faulty", "unsure")},
             "enough_decisions": min(outcomes["genuine"], outcomes["faulty"]) >= ENOUGH,
-            **_measures(rows),
-            "by_script": {s: _measures([r for r in rows if r["script"] == s]) for s in ("bangla", "latin")},
+            **_accuracy(rows),
+            "by_script": {s: _accuracy([r for r in rows if r["script"] == s]) for s in ("bangla", "latin")},
             "signals": [{"code": c, "marked_wrong": share(wrong[c], n)} for c, n in shown.most_common()],
             "alarms": alarms(desk), "note": NOTE}
 
