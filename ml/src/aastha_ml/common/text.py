@@ -18,10 +18,10 @@ _MULT_RE = "|".join(sorted(map(re.escape, _MULT), key=len, reverse=True))
 
 _AMOUNT_PATTERNS = [
     # "BDT 4,00,000" / "৳ 250000" / "tk 2.5 lakh"
-    re.compile(rf"{_CURRENCY}\s*[:\-]?\s*({_NUM})\s*({_MULT_RE})?(?![a-z])", re.I),
+    re.compile(rf"{_CURRENCY}\s*[:\-]?\s*({_NUM})\s*({_MULT_RE})?(?![a-z])", re.IGNORECASE),
     # "4,00,000 taka" / "২.৫ লাখ টাকা" / "3 lakh"
-    re.compile(rf"({_NUM})\s*({_MULT_RE})?\s*{_CURRENCY}", re.I),
-    re.compile(rf"({_NUM})\s*({_MULT_RE})(?![a-z])", re.I),
+    re.compile(rf"({_NUM})\s*({_MULT_RE})?\s*{_CURRENCY}", re.IGNORECASE),
+    re.compile(rf"({_NUM})\s*({_MULT_RE})(?![a-z])", re.IGNORECASE),
 ]
 
 
@@ -69,9 +69,9 @@ def parse_amounts(text: str) -> list[float]:
 # a space between digit groups = a comma lost by OCR on blurry images ("৩ ৩৮ ০০০" for "৩,৩৮,০০০")
 _TOK = re.compile(r"[0-9০-৯](?:[0-9০-৯oO,\[\]|]| (?=[0-9০-৯]))*[0-9০-৯oO]|[0-9০-৯]")
 _GROUPED = re.compile(r"\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+")
-_MONEY_LINE = re.compile(r"টাকা|\btk\b|taka|bdt|৳", re.I)
+_MONEY_LINE = re.compile(r"টাকা|\btk\b|taka|bdt|৳", re.IGNORECASE)
 PHONE_RE = re.compile(r"(?:\+?88)?0?1[3-9]\d{8}")
-_TOTAL_LINE = re.compile(r"total|grand total|net payable|সর্বমোট|মোট", re.I)
+_TOTAL_LINE = re.compile(r"total|grand total|net payable|সর্বমোট|মোট", re.IGNORECASE)
 
 
 def amount_variants(tok: str) -> list[int]:
@@ -141,7 +141,7 @@ def main_amount(text: str) -> float | None:
     if total:
         return total
     t = normalize(text)
-    m = re.search(r"(?:total|grand total|net payable|সর্বমোট|মোট)[^\n\d৳]{0,20}(.{0,40})", t, re.I)
+    m = re.search(r"(?:total|grand total|net payable|সর্বমোট|মোট)[^\n\d৳]{0,20}(.{0,40})", t, re.IGNORECASE)
     if m:
         amts = parse_amounts(m.group(1))
         if amts:
@@ -163,7 +163,7 @@ _CONTACTS = re.compile("|".join([
     rf"(?<!{_D})\+?{_D}{{9,}}(?!{_D})",                                                              # bank account, NID, number without its zero
     rf"(?<!{_D}){_D}{{3,}}(?:-{_D}{{2,}}){{1,5}}(?!{_D})",                                             # groups joined by hyphens
     rf"(?:a/?c|acc(?:ount)?|nid|passport|হিসাব|একাউন্ট|অ্যাকাউন্ট|এনআইডি)[^\n\d০-৯]{{0,20}}{_D}(?:[\s\-]?{_D}){{5,}}",  # numbers named as such
-]), re.I)
+]), re.IGNORECASE)
 
 
 def mask_contacts(text: str) -> str:

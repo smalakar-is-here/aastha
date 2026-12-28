@@ -16,8 +16,8 @@ ML_SRC = PACK_ROOT / "ml" / "src"
 if str(ML_SRC) not in sys.path:
     sys.path.insert(0, str(ML_SRC))
 
-from aastha_ml.api.app import app  # noqa: E402
-from aastha_ml.risk.monce_tri import AttestationGuard  # noqa: E402
+from aastha_ml.api.app import app
+from aastha_ml.risk.monce_tri import AttestationGuard
 
 client = TestClient(app)
 REPORT_PATH = PACK_ROOT / "ml" / "results" / "v020_api_stress_report.json"
@@ -27,7 +27,7 @@ def _percentile(values: list[float], p: float) -> float:
     if not values:
         return 0.0
     s = sorted(values)
-    idx = min(len(s) - 1, max(0, int(round((p / 100.0) * (len(s) - 1)))))
+    idx = min(len(s) - 1, max(0, round((p / 100.0) * (len(s) - 1))))
     return round(s[idx], 4)
 
 
@@ -153,7 +153,7 @@ def test_500_live_api_requests_and_invariants() -> None:
         resp = client.get("/v2/health/sota")
         latencies["health_sota"].append((time.perf_counter() - t0) * 1000.0)
         assert resp.status_code == 200
-        assert resp.json()["service_version"] == "0.4.0"
+        assert resp.json()["service_version"] == "0.5.0"
 
     # 5) Malformed payload 422 validation check
     bad = client.post("/v2/triage/monce-tri", json={"campaign_id": "BAD", "document_reuse_score": 2.5})

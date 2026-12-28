@@ -1,10 +1,12 @@
-# ML service with its database. Copy .env.example to .env, fill in the three secrets, then:
+# ML service with its database and a daily backup. Copy .env.example to .env, fill in the three secrets, then:
 #   docker compose pull && docker compose up -d      (or build the image here: docker compose up -d --build)
+# With HTTPS, when the backend runs on another computer (set AASTHA_DOMAIN in .env):
+#   docker compose --profile https up -d
 services:
   aastha-ml:
     build: .
-    image: ghcr.io/smalakar-is-here/aastha-ml:0.4.0
-    ports: ["127.0.0.1:8000:8000"]   # reachable from this computer only; the backend on another host needs HTTPS in front
+    image: ghcr.io/smalakar-is-here/aastha-ml:0.5.0
+    ports: ["127.0.0.1:8000:8000"]   # plain HTTP, reachable from this computer only
     environment:
       AASTHA_ENV: production
       AASTHA_API_KEYS: ${AASTHA_API_KEYS:?copy .env.example to .env and fill it in}
@@ -14,6 +16,10 @@ services:
       - ./models:/models:ro   # fine-tuned NER + handwriting models (scripts/stage_models.py)
     depends_on:
       db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp, /home/aastha]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
 
   db:
@@ -30,5 +36,33 @@ services:
       retries: 20
     restart: unless-stopped
 
+  # Every day one file in the volume "backups", the last 14 are kept. Copy them to another computer as well.
+  # Restore: docker compose stop aastha-ml && docker compose exec backup sh /backup.sh restore /backups/<file> && docker compose start aastha-ml
+  backup:
+    image: postgres:17
+    environment:
+      PGHOST: db
+      PGUSER: aastha_ml
+      PGDATABASE: aastha_ml
+      PGPASSWORD: ${AASTHA_DB_PASSWORD:?copy .env.example to .env and fill it in}
+    volumes:
+      - backups:/backups
+      - ./scripts/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh", "daily"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+
+  https:
+    image: caddy:2
+    profiles: [https]
+    command: caddy reverse-proxy --from ${AASTHA_DOMAIN:-localhost} --to aastha-ml:8000   # gets and renews the certificate itself
+    ports: ["80:80", "443:443"]
+    volumes:
+      - certificates:/data
+    restart: unless-stopped
+
 volumes:
   cases:
+  backups:
+  certificates:

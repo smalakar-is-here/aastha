@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /ml
+    schedule: {interval: weekly}
+  - package-ecosystem: pip
+    directory: /ml/requirements
+    schedule: {interval: weekly}
+    groups:
+      all: {patterns: ["*"]}
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      all: {patterns: ["*"]}

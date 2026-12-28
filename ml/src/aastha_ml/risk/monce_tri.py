@@ -15,7 +15,7 @@ import hashlib
 import hmac
 import math
 import os
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import numpy as np
 
@@ -139,7 +139,7 @@ class AttestationGuard:
         if isinstance(payload, Mapping):
             try:
                 payload = AttestationPayload(**payload)
-            except Exception:
+            except (TypeError, ValueError):  # unknown, missing or wrong fields
                 return False
 
         if not (payload.campaign_id and payload.linked_campaign_id and payload.moderator_id and payload.issued_at):
@@ -317,11 +317,11 @@ class MondrianConformalTriage:
             qh = self.thresholds[stratum][1]
             if len(pos) > 0:
                 # Upper bound on false-negative rate <= alpha: q_low = alpha-quantile of fraud scores
-                k_low = max(0, min(len(pos) - 1, int(math.floor(a * (len(pos) + 1))) - 1))
+                k_low = max(0, min(len(pos) - 1, math.floor(a * (len(pos) + 1)) - 1))
                 ql = float(np.sort(pos)[k_low])
             if len(neg) > 0:
                 # Upper bound on false-positive rate <= alpha: q_high = (1-alpha)-quantile of benign scores
-                k_high = max(0, min(len(neg) - 1, int(math.ceil((1.0 - a) * (len(neg) + 1))) - 1))
+                k_high = max(0, min(len(neg) - 1, math.ceil((1.0 - a) * (len(neg) + 1)) - 1))
                 qh = float(np.sort(neg)[k_high])
             if ql > qh:
                 mid = 0.5 * (ql + qh)
@@ -348,8 +348,8 @@ class MondrianConformalTriage:
 
 
 __all__ = [
+    "POSITIVE_FEATURES",
     "AttestationGuard",
     "MonceTriScorer",
     "MondrianConformalTriage",
-    "POSITIVE_FEATURES",
 ]

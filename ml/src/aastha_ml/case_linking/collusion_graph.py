@@ -20,8 +20,8 @@ import math
 import re
 import secrets
 from collections import defaultdict, deque
-from dataclasses import dataclass, field
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
 
 from .matcher import PAYMENT_REDIRECT_MIN_PROB, apply_snr_gate
 
@@ -41,7 +41,7 @@ def hash_payment_account(raw_account: str, salt: str) -> str:
     if not salt:
         raise ValueError("salt must be a non-empty string")
     normalized = re.sub(r"[\s\-()]+", "", raw_account.strip()).lower()
-    payload = f"{salt}:{normalized}".encode("utf-8")
+    payload = f"{salt}:{normalized}".encode()
     return hashlib.sha256(payload).hexdigest()
 
 

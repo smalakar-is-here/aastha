@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, Literal, Optional
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -44,8 +44,8 @@ class ClinicalOcrTriage(str, Enum):
 class DocumentIn(BaseModel):
     doc_id: str = Field(..., max_length=200)
     doc_type: DocType = DocType.other
-    text: Optional[str] = Field(None, max_length=100_000, description="Pre-extracted text; if absent, OCR runs on image_b64")
-    image_b64: Optional[str] = Field(None, description="Base64 file of the document: PNG, JPG, WebP or PDF")
+    text: str | None = Field(None, max_length=100_000, description="Pre-extracted text; if absent, OCR runs on image_b64")
+    image_b64: str | None = Field(None, description="Base64 file of the document: PNG, JPG, WebP or PDF")
 
 
 class CampaignIn(BaseModel):
@@ -53,14 +53,14 @@ class CampaignIn(BaseModel):
     category: Category = Category.medical
     source: str = Field("aastha", max_length=100, description="aastha | facebook | other platform name")
     text: str = Field(..., max_length=20_000, description="Appeal text (Bangla / English / Banglish)")
-    payment_number: Optional[str] = Field(None, description="bKash/Nagad number; HMAC-ed, never stored raw")
+    payment_number: str | None = Field(None, description="bKash/Nagad number; HMAC-ed, never stored raw")
     documents: list[DocumentIn] = Field([], max_length=20)
     images: list[str] = Field([], max_length=20, description="Base64 photos attached to the appeal")
     # What the fundraiser typed into the form. A value given here is used instead of the one read from `text`.
-    patient_name: Optional[str] = Field(None, max_length=200, description="Beneficiary name from the campaign form")
-    hospital: Optional[str] = Field(None, max_length=300, description="Hospital or institution from the campaign form")
-    amount_bdt: Optional[float] = Field(None, gt=0, description="Requested amount (BDT) from the campaign form")
-    diagnosis: Optional[str] = Field(None, max_length=300, description="Illness from the campaign form, if it has such a field")
+    patient_name: str | None = Field(None, max_length=200, description="Beneficiary name from the campaign form")
+    hospital: str | None = Field(None, max_length=300, description="Hospital or institution from the campaign form")
+    amount_bdt: float | None = Field(None, gt=0, description="Requested amount (BDT) from the campaign form")
+    diagnosis: str | None = Field(None, max_length=300, description="Illness from the campaign form, if it has such a field")
 
 
 class HandwritingIn(BaseModel):
@@ -71,45 +71,45 @@ class HandwritingIn(BaseModel):
 
 # ---------- v0.1.0 extracted fields ----------
 class ExtractedFields(BaseModel):
-    patient_name: Optional[str] = None
-    hospital: Optional[str] = None
-    amount_bdt: Optional[float] = None
-    diagnosis: Optional[str] = None
-    date: Optional[str] = None
-    phone_hmac: Optional[str] = None
+    patient_name: str | None = None
+    hospital: str | None = None
+    amount_bdt: float | None = None
+    diagnosis: str | None = None
+    date: str | None = None
+    phone_hmac: str | None = None
 
 
 class DocumentResult(BaseModel):
     doc_id: str
     doc_type: DocType
     fields: ExtractedFields
-    phash: Optional[str] = None
-    ocr_confidence: Optional[float] = None
-    pages: Optional[int] = Field(None, description="Pages in the file")
-    pages_read: Optional[int] = Field(None, description="Pages that were checked; less than `pages` for a long PDF")
+    phash: str | None = None
+    ocr_confidence: float | None = None
+    pages: int | None = Field(None, description="Pages in the file")
+    pages_read: int | None = Field(None, description="Pages that were checked; less than `pages` for a long PDF")
 
 
 class MedicineCandidate(BaseModel):
     name: str
-    generic: Optional[str] = None
+    generic: str | None = None
     prob: float
-    box: Optional[list[int]] = Field(None, description="x0, y0, x1, y1 on the page (page mode)")
+    box: list[int] | None = Field(None, description="x0, y0, x1, y1 on the page (page mode)")
 
 
 class HandwrittenWord(BaseModel):
     text: str
-    confidence: Optional[float] = None
-    lexicon_match: Optional[str] = Field(None, description="Close match in the medicine/word lexicon, if any")
-    box: Optional[list[int]] = None
-    medicine: Optional[MedicineCandidate] = None
+    confidence: float | None = None
+    lexicon_match: str | None = Field(None, description="Close match in the medicine/word lexicon, if any")
+    box: list[int] | None = None
+    medicine: MedicineCandidate | None = None
 
 
 class HandwritingResult(BaseModel):
     doc_id: str
     mode: str
-    text: Optional[str] = None
-    confidence: Optional[float] = None
-    lexicon_match: Optional[str] = None
+    text: str | None = None
+    confidence: float | None = None
+    lexicon_match: str | None = None
     words: list[HandwrittenWord] = []
     medicines: list[MedicineCandidate] = Field([], description="Page mode: brand names the classifier is sure of")
     medicine_candidates: list[MedicineCandidate] = Field([], description="Word/medicine mode: top-5 brands")
@@ -152,7 +152,7 @@ class AttestationPayload(BaseModel):
     linked_campaign_id: str
     moderator_id: str
     issued_at: str
-    nonce: Optional[str] = None
+    nonce: str | None = None
     signature_hex: str = Field(..., description="HMAC-SHA256 hex digest authenticating this benign link")
 
 
@@ -177,7 +177,7 @@ class MonceTriRequest(BaseModel):
     duplicate_appeal_score: float = Field(0.0, ge=0.0, le=1.0)
     no_evidence_score: float = Field(0.0, ge=0.0, le=1.0)
     benign_link_strength: float = Field(0.0, ge=0.0, le=1.0)
-    attestation: Optional[AttestationPayload] = None
+    attestation: AttestationPayload | None = None
     signals: list[Signal] = Field(default_factory=list, description="Optional v0.1.0 Signal objects to fuse")
 
 
@@ -199,7 +199,7 @@ class MonceTriResponse(BaseModel):
 
 class CwAlgCandidate(BaseModel):
     term: str
-    generic: Optional[str] = None
+    generic: str | None = None
     weighted_distance: float
     similarity: float
 
@@ -213,12 +213,12 @@ class CwAlgRequest(BaseModel):
 
 class CwAlgResponse(BaseModel):
     raw_text: str
-    resolved_text: Optional[str] = None
-    generic_name: Optional[str] = None
+    resolved_text: str | None = None
+    generic_name: str | None = None
     calibrated_confidence: float = Field(..., ge=0.0, le=1.0)
     oov_abstained: bool
     triage_decision: ClinicalOcrTriage
-    weighted_edit_distance: Optional[float] = None
+    weighted_edit_distance: float | None = None
     candidates: list[CwAlgCandidate] = Field(default_factory=list)
     engine: str = "cw_alg_v3"
     disclaimer: str = "Handwriting OCR triage is assistive; a pharmacist or reviewer must confirm prescriptions."
@@ -226,25 +226,25 @@ class CwAlgResponse(BaseModel):
 
 class SnrGateRequest(BaseModel):
     pair_features: dict[str, float] = Field(default_factory=dict)
-    predicted_relation: Optional[str] = Field(None, description="Optional pre-computed relation to gate")
-    predicted_prob: Optional[float] = Field(None, ge=0.0, le=1.0, description="Optional pre-computed probability")
+    predicted_relation: str | None = Field(None, description="Optional pre-computed relation to gate")
+    predicted_prob: float | None = Field(None, ge=0.0, le=1.0, description="Optional pre-computed probability")
     payment_redirect_min_prob: float = Field(0.994, ge=0.0, le=1.0)
-    fast_mode: Optional[str] = Field("single_t20", description="Inference mode: None or 'single_t20'")
+    fast_mode: str | None = Field("single_t20", description="Inference mode: None or 'single_t20'")
 
 
 class SnrGateResponse(BaseModel):
     accepted: bool
-    relation: Optional[str] = None
+    relation: str | None = None
     probability: float = Field(0.0, ge=0.0, le=1.0)
-    pruned_reason: Optional[str] = None
+    pruned_reason: str | None = None
     payment_redirect_min_prob: float
-    fast_mode: Optional[str] = None
+    fast_mode: str | None = None
     reasons: list[str] = Field(default_factory=list)
 
 
 class SotaHealthResponse(BaseModel):
     status: str = "ok"
-    service_version: str = "0.4.0"
+    service_version: str = "0.5.0"
     engines: dict[str, str]
     active_defenses: list[str]
     benchmarks: dict[str, dict[str, Any]]

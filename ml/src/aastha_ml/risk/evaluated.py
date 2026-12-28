@@ -20,7 +20,14 @@ from ..case_linking.matcher import FEATURE_TEXT
 from ..case_linking.registry import FEATURES as PAIR_FEATURES
 from ..case_linking.registry import shared_facts
 from ..common.names import name_similarity
-from ..common.schemas import CaseMatch, DocType, DocumentResult, ExtractedFields, RiskLevel, Signal
+from ..common.schemas import (
+    CaseMatch,
+    DocType,
+    DocumentResult,
+    ExtractedFields,
+    RiskLevel,
+    Signal,
+)
 
 MODEL_DIR = Path(__file__).parent / "models"
 SAME_NAME = 0.75  # two names at least this similar raise no warning (scorer.py)

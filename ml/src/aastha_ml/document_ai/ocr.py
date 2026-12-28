@@ -83,7 +83,7 @@ def _ocr_tesseract(img: Image.Image) -> tuple[str, float]:
         # OMP_THREAD_LIMIT=1: on the oversubscribed VM, multi-threaded tesseract spins/hangs
         # (measured: 1 thread 1.2 s/page, 4 threads > 400 s)
         env = {**os.environ, "OMP_THREAD_LIMIT": "1"}
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env)
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=env, check=False)  # looked at below
     if out.returncode:
         raise RuntimeError(out.stderr[-300:])
     return _post(out.stdout.strip()), -1.0  # CLI text mode has no confidence

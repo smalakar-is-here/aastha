@@ -1,0 +1,6 @@
+# The word lists stay readable as "a b c".split()
+[lint.per-file-ignores]
+"tests/*" = ["E402", "FLY002"]
+
+[lint]
+extend-ignore = ["SIM905"]

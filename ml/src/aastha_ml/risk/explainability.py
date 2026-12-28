@@ -31,8 +31,9 @@ Provides two production-grade modules built directly on top of ``MonceTriScorer`
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 from ..common.schemas import AttestationPayload, RiskLevel, Signal, TriageDecision
 from .monce_tri import (
@@ -686,8 +687,8 @@ class CounterfactualRecourseGenerator:
 
 
 __all__ = [
-    "AttributionReport",
     "BENIGN_DISCOUNT_KEY",
+    "AttributionReport",
     "CounterfactualRecourseGenerator",
     "FeatureAttribution",
     "MonotonicAttributionEngine",

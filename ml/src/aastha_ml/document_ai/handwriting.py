@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 from functools import lru_cache
+from pathlib import Path
 
 from PIL import Image, ImageOps
 
@@ -43,8 +44,8 @@ def _classifier():
         from torchvision import models
     except ImportError:
         return None
-    meta = json.load(open(os.path.join(path, "meta.json"), encoding="utf-8"))
-    ck = torch.load(os.path.join(path, "model.pt"), map_location="cpu", weights_only=False)
+    meta = json.loads(Path(path, "meta.json").read_text(encoding="utf-8"))
+    ck = torch.load(os.path.join(path, "model.pt"), map_location="cpu", weights_only=True)
     m = models.convnext_tiny(weights=None)
     m.classifier[2] = torch.nn.Linear(m.classifier[2].in_features, len(meta["classes"]))
     m.load_state_dict(ck["state_dict"])
@@ -64,7 +65,7 @@ def _trocr():
     proc = TrOCRProcessor.from_pretrained(path)
     model = VisionEncoderDecoderModel.from_pretrained(path).eval()
     lex_file = os.path.join(path, "lexicon.json")
-    lex = json.load(open(lex_file, encoding="utf-8")) if os.path.exists(lex_file) else []
+    lex = json.loads(Path(lex_file).read_text(encoding="utf-8")) if os.path.exists(lex_file) else []
     return proc, model, lex
 
 

@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 
 pytest.importorskip("xgboost")
-from aastha_ml.case_linking.registry import FEATURES  # noqa: E402
-from aastha_ml.common.schemas import CampaignIn, DocType, DocumentIn, RiskLevel, Signal  # noqa: E402
-from aastha_ml.pipeline import MODEL_VERSIONS, Analyzer  # noqa: E402
-from aastha_ml.risk.evaluated import INPUTS, EvaluatedEngine, script_of  # noqa: E402
+from aastha_ml.case_linking.registry import FEATURES
+from aastha_ml.common.schemas import CampaignIn, DocType, DocumentIn, RiskLevel, Signal
+from aastha_ml.pipeline import MODEL_VERSIONS, Analyzer
+from aastha_ml.risk.evaluated import INPUTS, EvaluatedEngine, script_of
 
 CASES = json.loads((pathlib.Path(__file__).parent / "fixtures" / "evaluated_engine.json").read_text(encoding="utf-8"))["cases"]
 
