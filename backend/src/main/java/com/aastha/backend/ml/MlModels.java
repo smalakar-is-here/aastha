@@ -41,7 +41,7 @@ public final class MlModels {
     ) {
         /** documentType is the value of the upload form, e.g. HOSPITAL_ESTIMATE. */
         public static DocumentInput ofImage(String id, String documentType, byte[] pngOrJpg) {
-            return new DocumentInput(id, docType(documentType), null, Base64.getEncoder().encodeToString(pngOrJpg));
+            return new DocumentInput(id, MlModels.docType(documentType), null, Base64.getEncoder().encodeToString(pngOrJpg));
         }
     }
 
