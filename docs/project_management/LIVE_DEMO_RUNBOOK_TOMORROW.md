@@ -1,5 +1,7 @@
 # Live Demo Runbook — UIU CSE Software Engineering Lab Progress Update (Dec 15, 2026)
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 ## 5-Minute Live Demo Script
 
 ### Minute 0:00–1:00 — GitHub Release `v0.2.0` & Repo Structure

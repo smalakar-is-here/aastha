@@ -1,5 +1,7 @@
 # IEEE 829 Master Test Plan — Project AASTHA `v0.2.0`
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 **Document ID:** `AASTHA-MTP-IEEE829-v0.2.0`  
 **Standard:** IEEE Std 829-2008 (Standard for Software and System Test Documentation)  
 **Release Version:** `v0.2.0`  

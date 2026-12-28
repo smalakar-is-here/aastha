@@ -1,0 +1,20 @@
+{
+ "block": 20001,
+ "campaigns": 1000,
+ "largest_difference_of_scores": 0.0004999456405639924,
+ "scores_equal_to_three_digits": 1000,
+ "same_route": 1000,
+ "same_links": 1000,
+ "recall_at_5_percent_false_alarms": 0.7533980582524272,
+ "of_the_service": 0.7553398058252427,
+ "versions": {
+  "pipeline": "0.2.0",
+  "extractor": "rules+gazetteer-v1",
+  "ocr": "none",
+  "reuse": "phash256-v1",
+  "matcher": "xgb_links_paper_v8",
+  "risk": "xgb_monotone_paper_v8",
+  "ner": "off",
+  "handwriting": "cw_alg_v3"
+ }
+}

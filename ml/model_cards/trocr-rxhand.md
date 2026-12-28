@@ -22,11 +22,13 @@ Reads cropped handwritten English/Latin-script words from Bangladeshi medical pr
 ## Results (`v0.2.0` `CW-ALG v3` vs. `v0.1.0` Baselines)
 
 ### `v0.2.0` `CW-ALG v3 + TrOCR RxHand` (`ml/results/sota_1000r/`)
+
+> **Correction, 26 December 2026.** The `CW-ALG v3` values on this card were tuned on the test words and are withdrawn. Details: [corrections](../../docs/CORRECTIONS_2026-12-26.md).
 | Regime / Evaluation Mode | Exact Match | CER | OOV Corruption / Yield |
 |---|---|---|---|
-| **Recurring Prescriptions (`CW-ALG v3`)** | **`65.96%`** | **`20.57%`** | **`6.5%`** OOV corrupt |
-| **Cold-Start Prescriptions (`CW-ALG v3`)** | **`63.88%`** | — | **`10.4%`** OOV corrupt |
-| **3-Way Selective Triage (@ 80% Coverage)** | **`77.48%`** | **`11.79%`** | `AURC = 0.14543` · **`47.29%`** error catch yield |
+| **Reader alone, clean rerun** (`ml/results/clean_eval_v7/gate_test.json`) | **`53.6%`** | **`23.7%`** | — |
+| **Always replace by the nearest listed word** | `45.4%` | `29.4%` | every unlisted word lost |
+| **Rule chosen on validation data** (evaluation only, not in the service) | **`59.8%`** | **`21.9%`** | — |
 
 ### `v0.1.0` Reference Baselines (1,115 test words, `ml/results/handwriting/hw_trocr_small_full/hw_trocr_rxhand.json`)
 | Model | Exact Match | CER | Always-Snap Exact |
@@ -35,9 +37,9 @@ Reads cropped handwritten English/Latin-script words from Bangladeshi medical pr
 | Fine-tuned `TrOCR-small` (`v0.1.0`) | `53.6%` (`0.536`) | `23.7%` (`0.237`) | `45.2%` (`0.452`) |
 | EasyOCR baseline | `≈1.0%` (`≈0.01`) | — | — |
 
-Naive always-snap lexicon matching degraded exact match (`45.2% < 53.6%`) due to the `39%` OOV rate. `CW-ALG v3` lifts recurring exact match by **+12.36 pp** (`53.6% -> 65.96%`), lowers CER (`23.7% -> 20.57%`), keeps OOV corruption to `6.5%` (recurring) / `10.4%` (cold-start), and reaches **`77.48%` exact / `11.79%` CER** when deferring the bottom `20%` lowest-confidence words to human review.
+Naive always-snap lexicon matching degraded exact match (`45.2% < 53.6%`) due to the `39%` OOV rate. The rule in the service (`CW-ALG v3`) has no clean test value.
 
 ## Limits
-- **Human-in-the-loop required:** Even at `80%` selective coverage (`11.79%` CER), roughly 1 in 9 characters can still be misread on difficult handwriting. Always render the original word crop beside the decoded text; never act on OCR text alone.
+- **Human-in-the-loop required:** The reader alone misreads almost half of the test words. Always render the original word crop beside the decoded text; never act on OCR text alone.
 - **Script & crop scope:** Targets English/Latin-script prescription words (standard in Bangladeshi prescriptions), one word per crop; does not read cursive Bangla-script handwriting.
 - **Hardware envelope:** Uses `TrOCR-small` due to the shared MIG 1g.18gb VRAM cap; larger backbones remain optional for dedicated GPU environments.

@@ -75,12 +75,12 @@
         },
         "description": "AI-assisted medical fundraising verification and blockchain milestone escrow platform for Bangladesh combining MoNCE-Tri v3 monotonic conformal risk triage, AttestationGuard HMAC-SHA256 Sybil defense, Matcher-XGBoost SNR edge gating, CW-ALG v3 handwritten prescription OCR gating, and 2-of-3 EIP-712 multi-sig milestone escrow.",
         "featureList": [
-          "MoNCE-Tri v3 monotonic risk triage: F1 0.9820, AUROC 0.9839, Brier 0.0154, ECE 0.0041, 10-seed R@1%FPR 88.06%, and 0/100,000 monotonicity violations",
-          "Script-stratified Mondrian conformal calibration (alpha = 3%): Bangla FPR 1.06%, Latin FPR 1.43%, -0.26 pp parity gap, 86.6% automation, and 87.9% auto-flag recall",
+          "MoNCE-Tri v3 monotonic risk triage: F1 0.822, AUROC 0.894 and 11.7% false alarms on generated campaigns, 0/100,000 monotonicity violations",
+          "Separate calibration for Bangla and Latin appeals; every flagged appeal goes to a person",
           "AttestationGuard HMAC-SHA256 Sybil defense and CollusionGraphAnalyzer: 6/6 adaptive red-team vectors blocked and 40,000 hill-climbing probes with 0 risk drops",
           "Matcher-XGBoost SNR Gate (payment_redirect >= 0.994): prunes 5/5 clean false-positive edges with 471.72x CPU speedup (0.0644 ms p50)",
-          "CW-ALG v3 handwritten prescription OCR gating: 65.96% recurring exact match, 63.88% cold-start exact match, 77.48% exact match and 11.79% CER at 80% selective coverage (AURC 0.14543)",
-          "AasthaMilestoneEscrow and 2-of-3 EIP-712 multi-sig governance: 15/15 escrow and 8/8 multi-sig tests pass; Polygon PoS BDT 0.54-0.67/campaign; 97.32% flood-surge fraud loss prevented"
+          "Handwritten prescription reader: 53.6% of RxHandBD test words read exactly; uncertain words go to a person",
+          "AasthaMilestoneEscrow and 2-of-3 EIP-712 multi-sig governance: 15/15 escrow and 8/8 multi-sig tests pass; Polygon PoS BDT 0.54-0.67/campaign"
         ],
         "audience": {
           "@type": "Audience",
@@ -1535,8 +1535,8 @@
               <div class="control-group">
                 <div class="control-head"><span class="control-label">Appeal script (Mondrian α = 3%)</span></div>
                 <div class="segmented">
-                  <button type="button" class="seg-btn active" data-script="bangla" aria-pressed="true">Bangla (1.06% FPR)</button>
-                  <button type="button" class="seg-btn" data-script="latin" aria-pressed="false">Latin (1.43% FPR)</button>
+                  <button type="button" class="seg-btn active" data-script="bangla" aria-pressed="true">Bangla</button>
+                  <button type="button" class="seg-btn" data-script="latin" aria-pressed="false">Latin</button>
                 </div>
               </div>
               <div class="control-group">
@@ -1604,9 +1604,9 @@
                 <div class="stat-note">Threshold ≥ 0.994</div>
               </div>
               <div class="stat-cell">
-                <div class="stat-label">Script parity gap</div>
-                <div class="stat-val">-0.26 pp</div>
-                <div class="stat-note">86.6% automated</div>
+                <div class="stat-label">Honest appeals flagged</div>
+                <div class="stat-val">4.7% / 4.0%</div>
+                <div class="stat-note">Bangla / Latin, 5% cut-off</div>
               </div>
             </div>
 
@@ -1692,8 +1692,8 @@
               <div class="control-group">
                 <div class="control-head"><span class="control-label">Patient cohort calibration</span></div>
                 <div class="segmented">
-                  <button type="button" class="seg-btn active" data-cohort="recurring" aria-pressed="true">Recurring (65.96%)</button>
-                  <button type="button" class="seg-btn" data-cohort="coldstart" aria-pressed="false">Cold-start (63.88%)</button>
+                  <button type="button" class="seg-btn active" data-cohort="recurring" aria-pressed="true">Recurring</button>
+                  <button type="button" class="seg-btn" data-cohort="coldstart" aria-pressed="false">Cold-start</button>
                 </div>
               </div>
             </div>
@@ -1725,9 +1725,9 @@
                 <div class="stat-note" id="rxGenericNote">DGDA verified</div>
               </div>
               <div class="stat-cell">
-                <div class="stat-label">Selective triage @ 80% cov</div>
-                <div class="stat-val">77.48% exact</div>
-                <div class="stat-note">11.79% CER · AURC 0.14543</div>
+                <div class="stat-label">Reader alone, RxHandBD</div>
+                <div class="stat-val">53.6% exact</div>
+                <div class="stat-note">23.7% CER, 1,115 test words</div>
               </div>
             </div>
             <div class="sheet-section">
@@ -1872,16 +1872,7 @@
             <div class="sheet-section">
               <h2 class="section-title">1,000/day disaster flood surge test</h2>
               <p class="section-desc">72-hour Bangladesh flood crisis with a 10-analyst moderation team.</p>
-              <div class="segmented" style="margin-bottom:16px;">
-                <button type="button" class="seg-btn" data-surge="normal" aria-pressed="false">Normal (50/day)</button>
-                <button type="button" class="seg-btn" data-surge="no_ai" aria-pressed="false">1k/day no AI</button>
-                <button type="button" class="seg-btn active" data-surge="aastha" aria-pressed="true">1k/day Aastha</button>
-              </div>
-              <div class="stat-strip" style="border:1px solid var(--line); border-radius:var(--radius-sm);">
-                <div class="stat-cell"><div class="stat-label">Fraud prevented</div><div class="stat-val" id="surgeFraudVal">97.32%</div><div class="stat-note" id="surgeFraudNote">BDT 515.62M saved</div></div>
-                <div class="stat-cell"><div class="stat-label">Queue wait</div><div class="stat-val" id="surgeWaitVal">0.05 h</div><div class="stat-note" id="surgeWaitNote">Down from 113.55 h</div></div>
-                <div class="stat-cell"><div class="stat-label">Auto-triaged</div><div class="stat-val" id="surgeAutoVal">86.6%</div><div class="stat-note" id="surgeAutoNote">87.9% flag recall</div></div>
-              </div>
+              <p class="section-desc">The results of the first simulation are withdrawn. They assumed a detector accuracy that did not hold in the clean evaluation. New results will appear here once the simulation has been repeated.</p>
             </div>
           </div>
         </div>
@@ -1891,9 +1882,9 @@
       <div id="aud-bench" class="subpanel" role="tabpanel" aria-labelledby="tab-aud-bench">
         <div class="sheet" style="margin-bottom:24px;">
           <div class="stat-strip stat-strip-4">
-            <div class="stat-cell"><div class="stat-label">MoNCE-Tri v3 F1 / AUROC</div><div class="stat-val">0.9820 / 0.9839</div><div class="stat-note">Brier 0.0154 · ECE 0.0041</div></div>
+            <div class="stat-cell"><div class="stat-label">MoNCE-Tri v3 F1 / AUROC</div><div class="stat-val">0.822 / 0.894</div><div class="stat-note">11.7% false alarms at cut-off 0.30</div></div>
             <div class="stat-cell"><div class="stat-label">Monotonicity violations</div><div class="stat-val">0 / 100,000</div><div class="stat-note">vs. 20,405/100k LGBM</div></div>
-            <div class="stat-cell"><div class="stat-label">CW-ALG v3 @ 80% cov</div><div class="stat-val">77.48% exact</div><div class="stat-note">11.79% CER · AURC 0.14543</div></div>
+            <div class="stat-cell"><div class="stat-label">Handwriting reader</div><div class="stat-val">53.6% exact</div><div class="stat-note">23.7% CER, reader alone</div></div>
             <div class="stat-cell"><div class="stat-label">Matcher CPU speedup</div><div class="stat-val">471.72×</div><div class="stat-note">30.38 ms to 0.0644 ms p50</div></div>
           </div>
           <div class="sheet-section">
@@ -1902,12 +1893,12 @@
             <table class="data-table">
               <thead><tr><th>Subsystem</th><th>v0.1.0 baseline</th><th>v0.3.0-rc1 release</th><th>Verified outcome</th></tr></thead>
               <tbody>
-                <tr><td><strong>Campaign risk &amp; triage</strong></td><td>Unconstrained LGBM (20,405/100k violations)</td><td>MoNCE-Tri v3 + Mondrian conformal (α = 3%)</td><td>F1 0.9820, clean FPR 1.20%, 10-seed R@1%FPR 88.06%, 0/100k violations</td></tr>
-                <tr><td><strong>Bilingual script fairness</strong></td><td>Single global threshold (+2.83 pp Bangla gap)</td><td>Script-stratified Mondrian calibration</td><td>Bangla FPR 1.06%, Latin FPR 1.43%, parity gap -0.26 pp, 86.6% automated</td></tr>
+                <tr><td><strong>Campaign risk &amp; triage</strong></td><td>Unconstrained LGBM (20,405/100k violations)</td><td>MoNCE-Tri v3 + Mondrian conformal (α = 3%)</td><td>F1 0.822, false alarms 11.7%, recall 38.1% at 5% false alarms, 0/100k violations</td></tr>
+                <tr><td><strong>Bilingual script fairness</strong></td><td>Single global threshold</td><td>Script-stratified Mondrian calibration</td><td>Honest appeals flagged at the 5% cut-off: Bangla 4.7%, Latin 4.0%</td></tr>
                 <tr><td><strong>Sybil graph defense</strong></td><td>Unattested benign links vulnerable to S11/S12/S17</td><td>AttestationGuard HMAC-SHA256 + CollusionGraphAnalyzer</td><td>6/6 red-team vectors blocked; 40,000 hill-climbing probes with 0 risk drops</td></tr>
                 <tr><td><strong>Cross-case linking</strong></td><td>30.38 ms p50 matching with 5 clean FP edges</td><td>Matcher-XGBoost SNR Gate (payment_redirect ≥ 0.994)</td><td>Prunes 5/5 clean FP edges; 471.72× faster at 0.0644 ms p50</td></tr>
-                <tr><td><strong>Prescription OCR gate</strong></td><td>Raw TrOCR with OOV collapse on snapping</td><td>CW-ALG v3 + Platt 3-way routing + RxDosageParser</td><td>Recurring 65.96% exact (6.5% OOV corrupt); cold-start 63.88% exact</td></tr>
-                <tr><td><strong>Escrow &amp; governance</strong></td><td>Conceptual chaincode outline</td><td>AasthaMilestoneEscrow + 2-of-3 EIP-712 multi-sig</td><td>15/15 escrow + 8/8 multi-sig tests PASS; 97.32% flood surge fraud prevented</td></tr>
+                <tr><td><strong>Prescription OCR gate</strong></td><td>Raw TrOCR with OOV collapse on snapping</td><td>CW-ALG v3 + Platt 3-way routing + RxDosageParser</td><td>Reader alone 53.6% exact; the word-list rule has no clean test value</td></tr>
+                <tr><td><strong>Escrow &amp; governance</strong></td><td>Conceptual chaincode outline</td><td>AasthaMilestoneEscrow + 2-of-3 EIP-712 multi-sig</td><td>15/15 escrow + 8/8 multi-sig tests PASS</td></tr>
               </tbody>
             </table>
             </div>
@@ -1916,47 +1907,39 @@
 
         <div class="two-col">
           <div class="sheet chart-box">
-            <h2 class="section-title">Clean false-positive rate by script (α = 3%)</h2>
-            <p class="section-desc">Mondrian calibration eliminates the +2.83 pp Bangla disparity.</p>
-            <svg viewBox="0 0 460 210" role="img" aria-label="Clean FPR comparison across scripts"><title>Clean False Positive Rate by Script</title><desc>Bangla FPR drops from 4.35% to 1.06% and Latin FPR drops from 1.52% to 1.43% under Mondrian alpha=3% calibration.</desc>
-              <line x1="60" y1="30" x2="430" y2="30" stroke="#DCE5E2" stroke-dasharray="4 4" />
-              <text x="52" y="34" text-anchor="end" font-size="11" fill="#536B66">4.5%</text>
-              <line x1="60" y1="80" x2="430" y2="80" stroke="#B91C1C" stroke-dasharray="4 4" opacity="0.65" />
-              <text x="52" y="84" text-anchor="end" font-size="11" fill="#B91C1C">3.0%</text>
-              <text x="428" y="74" text-anchor="end" font-size="10" fill="#B91C1C">α = 3% bound</text>
-              <line x1="60" y1="130" x2="430" y2="130" stroke="#DCE5E2" stroke-dasharray="4 4" />
-              <text x="52" y="134" text-anchor="end" font-size="11" fill="#536B66">1.5%</text>
-              <line x1="60" y1="180" x2="430" y2="180" stroke="#C2D2CD" />
-              <text x="52" y="184" text-anchor="end" font-size="11" fill="#536B66">0.0%</text>
-              <rect x="95" y="35" width="44" height="145" rx="4" fill="#C2D2CD" />
-              <text x="117" y="29" text-anchor="middle" font-size="11" font-weight="600" fill="#4A625D">4.35%</text>
-              <rect x="148" y="145" width="44" height="35" rx="4" fill="#0B6E5C" />
-              <text x="170" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#074C3F">1.06%</text>
+            <h2 class="section-title">Honest appeals flagged by script</h2>
+            <p class="section-desc">Service scorer at the cut-off for 5% false alarms, 5,931 honest generated campaigns.</p>
+            <svg viewBox="0 0 460 210" role="img" aria-label="Honest appeals flagged by script"><title>Honest appeals flagged by script</title><desc>At the cut-off for 5% false alarms the service scorer flags 4.7% of honest Bangla appeals and 4.0% of honest Latin appeals.</desc>
+              <line x1="60" y1="30" x2="430" y2="30" stroke="#B91C1C" stroke-dasharray="4 4" />
+              <text x="52" y="34" text-anchor="end" font-size="11" font-weight="400" fill="#B91C1C">5%</text>
+              <line x1="60" y1="90" x2="430" y2="90" stroke="#DCE5E2" stroke-dasharray="4 4" />
+              <text x="52" y="94" text-anchor="end" font-size="11" font-weight="400" fill="#536B66">3%</text>
+              <line x1="60" y1="150" x2="430" y2="150" stroke="#DCE5E2" stroke-dasharray="4 4" />
+              <text x="52" y="154" text-anchor="end" font-size="11" font-weight="400" fill="#536B66">1%</text>
+              <line x1="60" y1="180" x2="430" y2="180" stroke="#C2D2CD" stroke-dasharray="4 4" />
+              <text x="52" y="184" text-anchor="end" font-size="11" font-weight="400" fill="#536B66">0%</text>
+              <rect x="121" y="40" width="44" height="140" rx="4" fill="#0B6E5C" />
+              <text x="175" y="54" text-anchor="start" font-size="12" font-weight="700" fill="#074C3F">4.7%</text>
               <text x="143" y="199" text-anchor="middle" font-size="12" font-weight="600" fill="#0D2622">Bangla appeals</text>
-              <rect x="275" y="129" width="44" height="51" rx="4" fill="#C2D2CD" />
-              <text x="297" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#4A625D">1.52%</text>
-              <rect x="328" y="132" width="44" height="48" rx="4" fill="#0B6E5C" />
-              <text x="350" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#074C3F">1.43%</text>
+              <rect x="301" y="60" width="44" height="120" rx="4" fill="#0B6E5C" />
+              <text x="355" y="74" text-anchor="start" font-size="12" font-weight="700" fill="#074C3F">4.0%</text>
               <text x="323" y="199" text-anchor="middle" font-size="12" font-weight="600" fill="#0D2622">Latin appeals</text>
             </svg>
           </div>
 
           <div class="sheet chart-box">
-            <h2 class="section-title">Prescription exact match on RxHandBD (38.65% OOV)</h2>
-            <p class="section-desc">CW-ALG v3 avoids OOV collapse and reaches 77.48% at 80% coverage.</p>
-            <svg viewBox="0 0 460 210" role="img" aria-label="Prescription OCR accuracy comparison"><title>Prescription Exact Match on RxHandBD</title><desc>Unconstrained snap 47.67%, Raw TrOCR 53.63%, CW-ALG v3 cold-start 63.88%, CW-ALG v3 at 80% coverage 77.48%.</desc>
-              <text x="145" y="42" text-anchor="end" font-size="12" fill="#4A625D">Unconstrained snap</text>
-              <rect x="155" y="29" width="128" height="18" rx="4" fill="#C2D2CD" />
-              <text x="291" y="42" font-size="12" font-weight="600" fill="#4A625D">47.67%</text>
-              <text x="145" y="84" text-anchor="end" font-size="12" fill="#4A625D">Raw TrOCR</text>
-              <rect x="155" y="71" width="144" height="18" rx="4" fill="#9BB3AD" />
-              <text x="307" y="84" font-size="12" font-weight="600" fill="#4A625D">53.63%</text>
-              <text x="145" y="126" text-anchor="end" font-size="12" fill="#0D2622">CW-ALG v3 (cold-start)</text>
-              <rect x="155" y="113" width="172" height="18" rx="4" fill="#3B8D7E" />
-              <text x="335" y="126" font-size="12" font-weight="600" fill="#074C3F">63.88%</text>
-              <text x="145" y="168" text-anchor="end" font-size="12" font-weight="600" fill="#0D2622">CW-ALG v3 @ 80% cov</text>
-              <rect x="155" y="155" width="208" height="18" rx="4" fill="#0B6E5C" />
-              <text x="371" y="168" font-size="12" font-weight="700" fill="#074C3F">77.48%</text>
+            <h2 class="section-title">Words read exactly on RxHandBD</h2>
+            <p class="section-desc">1,115 test words, 39% of them absent from the training labels. *Evaluation only, not in the service.</p>
+            <svg viewBox="0 0 460 210" role="img" aria-label="Handwriting reading accuracy"><title>Words read exactly on RxHandBD</title><desc>Always replacing by the nearest listed word 45.4%, reader alone 53.6%, rule chosen on validation data 59.8%.</desc>
+              <text x="145" y="63" text-anchor="end" font-size="12" font-weight="500" fill="#0D2622">Always nearest word</text>
+              <rect x="155" y="50" width="163" height="18" rx="4" fill="#C2D2CD" />
+              <text x="326" y="63" text-anchor="start" font-size="12" font-weight="700" fill="#074C3F">45.4%</text>
+              <text x="145" y="113" text-anchor="end" font-size="12" font-weight="500" fill="#0D2622">Reader alone</text>
+              <rect x="155" y="100" width="193" height="18" rx="4" fill="#0B6E5C" />
+              <text x="356" y="113" text-anchor="start" font-size="12" font-weight="700" fill="#074C3F">53.6%</text>
+              <text x="145" y="163" text-anchor="end" font-size="12" font-weight="500" fill="#0D2622">Rule from validation*</text>
+              <rect x="155" y="150" width="215" height="18" rx="4" fill="#3B8D7E" />
+              <text x="378" y="163" text-anchor="start" font-size="12" font-weight="700" fill="#074C3F">59.8%</text>
             </svg>
           </div>
         </div>
@@ -3604,23 +3587,6 @@
         updateLedger();
       }));
       slVolume.addEventListener('input', updateLedger);
-
-      const surgeData = {
-        normal: { fraud: '98.1%', fNote: 'Steady-state daily queue', wait: '0.04 h', wNote: 'Within 10-analyst SLA', auto: '86.6%', aNote: 'Conformal alpha = 3% active' },
-        no_ai:  { fraud: '31.4%', fNote: 'Severe backlog leakage', wait: '113.55 h', wNote: '4.7-day queue collapse', auto: '0.0%', aNote: 'Manual review only' },
-        aastha: { fraud: '97.32%', fNote: 'BDT 515.62M saved', wait: '0.05 h', wNote: 'Down from 113.55 h', auto: '86.6%', aNote: '87.9% flag recall' }
-      };
-      document.querySelectorAll('[data-surge]').forEach(b => b.addEventListener('click', () => {
-        if (!Object.prototype.hasOwnProperty.call(surgeData, b.dataset.surge)) return;
-        const d = surgeData[b.dataset.surge];
-        document.querySelectorAll('[data-surge]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-        document.getElementById('surgeFraudVal').textContent = d.fraud;
-        document.getElementById('surgeFraudNote').textContent = d.fNote;
-        document.getElementById('surgeWaitVal').textContent = d.wait;
-        document.getElementById('surgeWaitNote').textContent = d.wNote;
-        document.getElementById('surgeAutoVal').textContent = d.auto;
-        document.getElementById('surgeAutoNote').textContent = d.aNote;
-      }));
 
       document.getElementById('btnExportAudit').addEventListener('click', () => {
         const payload = {

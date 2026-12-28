@@ -4,7 +4,31 @@ All notable changes to **Project AASTHA** (UIU CSE Software Engineering Lab, Gro
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-28
+
+### Added
+- `integration/ML_INTEGRATION_GUIDE.md`, a Java client for the team's Spring Boot backend, TypeScript types, real examples and a check of the running service.
+- `/v1/analyze/*` accepts `patient_name`, `hospital`, `amount_bdt` and `diagnosis` from the campaign form. They replace what is read from the text.
+
+### Changed
+- `/v2/triage/monce-tri` refuses unknown fields (422). Before, a whole campaign sent there was answered with `AUTO_APPROVE` without being read.
+- `/v1/analyze/*` now uses the link classifier and the monotone risk scorer of the clean evaluation by default. `AASTHA_ENGINE=standard` gives the engine of release 0.2.
+- `xgboost` is now a required package of `aastha-ml`.
+
+### Fixed
+- A PDF or damaged file no longer ends in an error 500: a warning in a campaign, 422 for a single document.
+- "খুব অসুস্থ" (very ill) after "আমার বাবা" is no longer read as a name.
+- Names: spelling variants of the same person no longer raise a warning in most cases (honest Bangla appeals with a false name warning: 15.4% before, 0.63% now; Latin 9.6% before, 0.03% now).
+- Illness and hospital names in Bangla are matched to their English forms more reliably.
+- Phone numbers and other contact details are masked in stored appeal text.
+- The service warns at start when `AASTHA_HMAC_KEY` is not set.
+
+### Corrected
+- Accuracy values of release 0.2.0 were too high and have been replaced or withdrawn. See `docs/CORRECTIONS_2026-12-26.md`.
+
 ## [0.2.0] - 2026-12-14
+
+> The accuracy values listed under this release are superseded: `docs/CORRECTIONS_2026-12-26.md`.
 
 ### Added
 - **Core ML Engine `v0.2.0` (`ml/src/aastha_ml/`):**

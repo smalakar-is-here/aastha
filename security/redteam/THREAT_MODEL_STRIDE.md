@@ -1,5 +1,7 @@
 # Project AASTHA v0.2.0 — STRIDE Threat Model
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../../docs/CORRECTIONS_2026-12-26.md).
+
 **System:** Project AASTHA (`v0.2.0`) — AI-Assisted Fundraising Verification and Blockchain-Based Accountability Platform  
 **Team:** UIU CSE Software Engineering Lab, Group 7 (Team Anirban)  
 **Date:** 2026-12-14  

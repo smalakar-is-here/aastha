@@ -1,0 +1,54 @@
+{
+ "source": "ml/checkpoints/clean_eval_v8b/risk_models.pkl",
+ "source_sha256": "5419a53a0812aa43b3ebddf586f88cc241a66a396121d1cf6210da7e2b671149",
+ "trained_on": "synthetic campaigns (synth_v8), blocks 15001-15003 and 15201-15204",
+ "pair_features": [
+  "name_sim",
+  "name_vs_other_docs",
+  "same_hospital",
+  "same_diagnosis",
+  "same_payment",
+  "both_have_payment",
+  "min_doc_hamming",
+  "doc_reused",
+  "text_sim",
+  "amount_ratio",
+  "cross_source",
+  "a_has_docs"
+ ],
+ "classes": [
+  "none",
+  "same_case_consistent",
+  "document_reuse",
+  "payment_shared",
+  "payment_redirect"
+ ],
+ "min_probability": 0.9,
+ "inputs": [
+  "hospital_mismatch",
+  "documents_from_two_hospitals",
+  "amount_excess",
+  "amount_flag",
+  "no_cost_document",
+  "name_difference",
+  "name_flag",
+  "diagnosis_mismatch",
+  "p_document_reuse",
+  "n_document_reuse",
+  "p_payment_shared",
+  "n_payment_shared",
+  "p_payment_redirect",
+  "n_payment_redirect"
+ ],
+ "route": {
+  "bangla": [
+   0.27180910110473633,
+   0.7054507732391357
+  ],
+  "latin": [
+   0.14854829013347626,
+   0.7468821406364441
+  ]
+ },
+ "cutoff_5_percent_false_alarms": 0.7116352915763855
+}

@@ -13,31 +13,31 @@ Combines extraction discrepancies, document reuse checks, and SNR-gated cross-ca
    - `DOCUMENT_REUSED`, `HOSPITAL_MISMATCH`, `PAYMENT_REDIRECT` (SNR-gated `>= 0.994`), `PATIENT_NAME_MISMATCH`, `PAYMENT_SHARED`, `AMOUNT_EXCEEDS_EVIDENCE`, `NO_EVIDENCE`, `DIAGNOSIS_MISMATCH`, `DUPLICATE_APPEAL`, `DOCS_DIFFERENT_HOSPITALS`, `NO_COST_DOCUMENT`, and informational `LINKED_SAME_CASE` (Sybil-guarded).
 
 ## Results (`v0.2.0` vs. `v0.1.0` Baseline)
-Verified across the 1,000-round + 8-track verification suite (`ml/results/sota_1000r/`):
+
+> **Correction, 26 December 2026.** Earlier accuracy values on this card came from a benchmark that leaked the answer. The values below are from the clean evaluation (`ml/results/clean_eval_v8b/risk_test.json`). Details: [corrections](../../docs/CORRECTIONS_2026-12-26.md).
+Generated campaigns only: 10 test blocks, 10,000 campaigns, 4,069 with a fault. No real fraud cases were available.
 
 | Metric | `v0.1.0` (`noisy-or-v0`) | `v0.2.0` (`MoNCE-Tri v3`) |
 |---|---|---|
-| **Triage F1** | `0.971` | **`0.9820`** |
-| **AUROC** | — | **`0.9839`** |
-| **Brier Score** | Uncalibrated | **`0.0154`** |
-| **Expected Calibration Error (ECE)** | Uncalibrated | **`0.0041`** |
-| **Clean Campaign FPR** | `2.7%` | **`1.20%`** |
-| **10-Seed Recall @ 1% FPR** | — | **`88.06%`** |
+| **F1 at the service cut-off `0.30`** | `0.796` | **`0.822`** |
+| **AUROC** | `0.906` | **`0.894`** |
+| **Brier score (after recalibration)** | `0.141` | **`0.128`** |
+| **Expected calibration error (after recalibration)** | `0.134` | **`0.100`** |
+| **False alarms at the service cut-off** | `30.7%` | **`11.7%`** |
+| **Recall at 5% / 1% false alarms** | `43.2%` / `11.7%` | **`38.1%`** / **`11.6%`** |
 | **Monotonicity Violations (per 100,000 perturbations)** | N/A (heuristic) | **`0 / 100,000`** (vs. `20,405 / 100,000` unconstrained LightGBM) |
 
 ### Mondrian 3-Way HITL Fairness & Automation ($\alpha = 3\%$)
 | Metric | Value |
 |---|---|
-| **Auto-Flag Recall** | **`87.9%`** |
-| **Automation Rate** (`auto-clear` + `auto-flag`) | **`86.6%`** |
-| **Bangla Appeal FPR** | **`1.06%`** |
-| **Latin Appeal FPR** | **`1.43%`** |
-| **Cross-Script FPR Parity Gap** | **`-0.26 pp`** |
+| **Auto-flag recall and automation rate** | Withdrawn, not measured again |
+| **Honest Bangla appeals flagged (5% cut-off)** | **`4.7%`** |
+| **Honest Latin appeals flagged (5% cut-off)** | **`4.0%`** |
 
 ### Sybil & Graph Robustness
 - **HMAC Sybil Guard:** Defends against fake-benign-link injection attacks attempting to suppress risk via fabricated repeat-case edges, while preserving legitimate repeat-case linking.
 
-*(Legacy `v0.1.0` reference: 1,000 synthetic campaigns, 583 clean, `ml/results/vm/results/eval_v7/report.md` — P `0.962`, R `0.981`, F1 `0.971`, clean FPR `2.7%`.)*
+A scorer trained in the clean evaluation (`xgb_mono`) finds `66.8%` of faulty campaigns at 5% false alarms. It is not part of the service.
 
 ## Limits & Operational Policy
 - **Synthetic fraud benchmark:** Training and 1,000-round verification rely on synthetic campaign fault graphs combined with real component models (OCR, NER, handwriting). Recalibrate conformal thresholds on real human verifier decisions once production labels accumulate.

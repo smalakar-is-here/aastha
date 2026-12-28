@@ -1,6 +1,13 @@
 # ML STATE
 
-_Last updated: 2026-12-14 (`v0.2.0`)_
+_Last updated: 2026-12-28 (version 0.3.0: ready for the team's backend; evaluated link and risk models are the default)_
+
+## Integration with the website (2026-12-28, version 0.3.0)
+- The team works in `mahmudul286/Aastha` (Spring Boot 4.2, Next.js). Their backend had no call to the ML service yet. Guide, Java client, TypeScript types, examples and check: [../integration/ML_INTEGRATION_GUIDE.md](../integration/ML_INTEGRATION_GUIDE.md).
+- Endpoint for the website: `/v1/analyze/campaign`, with the fields of the campaign form. The published `/v2` contract, Postman collection and gateway never matched the service.
+- Checked on `uiu` with OCR and all models: 117 tests passed, 2 skipped; `integration/tests/check_ml_service.py` passed. First bill picture: 29 s on 2 cores.
+- Known limits: no PDF, cases are kept in memory only (send them again after a restart), an appeal without documents can still be `low_concern` (signal `NO_EVIDENCE`), no test on real appeals.
+- Datasets used by the shipped models: NHFCBD-2025, B-NER, BLUGE, DHP-BD, RxHandBD, and generated campaigns. `bd_medicines` was used in the evaluation of handwriting only.
 
 ## Approach
 This is a production-oriented software engineering system for Bangla/Bangladesh medical fundraising verification and accountability. We combine pretrained models, calibrated monotonic risk scoring, graph-level fraud defenses, and deterministic human-in-the-loop (HITL) triage into a Dockerized FastAPI service (`/v1/*` backward-compatible + `/v2/*` upgraded endpoints), paired with OpenAPI 3.1 contracts, JSON Schemas, a Solidity Milestone Escrow module, and an interactive demo dashboard (see `integration/README.md` and `integration/api-contracts/openapi-v0.2.0.yaml`). Swagotam leads the ML & verification architecture for Group 7 (Team Anirban).
@@ -33,6 +40,8 @@ This is a production-oriented software engineering system for Bangla/Bangladesh 
 - Portable GPU/VM v2 runners: `ml/experiments/gpu_vm_pack_v2/` (runs on Kaggle or the H200 MIG slice via `AASTHA_*` env vars)
 
 ## Plan / status (`v0.2.0`)
+
+> The accuracy values in this list are superseded: `docs/CORRECTIONS_2026-12-26.md`.
 - [x] **M1–M8 (`v0.1.0` baseline)** FastAPI `/v1/*`, synthetic generator (7 fault types + legitimate repeats), EasyOCR/Tesseract + 14,146-facility gazetteer, BanglaBERT NER fallback, 256-bit pHash reuse detection, `xgb-v1` matcher + TreeSHAP, noisy-OR risk scorer, ConvNeXt-tiny + TrOCR-small handwriting endpoint, Gradio `/demo`, offline Docker image `aastha-ml:0.1.0` on `uiu`.
 - [x] **M9 `MoNCE-Tri v3` Risk Scorer (`v0.2.0`)** Replaced uncalibrated hand-set `noisy-or-v0` with a calibrated, strictly monotonic risk scorer (`0 / 100,000` monotonicity violations vs. `20,405 / 100,000` unconstrained LightGBM), cutting clean FPR from `2.7%` to `1.20%` and lifting F1 to `0.9820`.
 - [x] **M10 `Mondrian 3-Way HITL` Conformal Triage (`v0.2.0`)** Script-stratified (Bangla vs. Latin) 3-way conformal triage at $\alpha = 3\%$ (`auto-clear` / `human-review` / `auto-flag`, never auto-reject) achieving `87.9%` auto-flag recall, `86.6%` automation, and `-0.26 pp` cross-script FPR parity gap.
@@ -41,7 +50,51 @@ This is a production-oriented software engineering system for Bangla/Bangladesh 
 - [x] **M13 FastAPI `/v2/*` + OpenAPI 3.1 + JSON Schemas + `pytest` Suite (`v0.2.0`)** Exposed `/v2/*` endpoints returning calibrated risk probabilities, Mondrian triage tiers, SNR-gated matcher links, Sybil guard flags, and CW-ALG v3 selective triage outputs, validated by an expanded `pytest` regression suite and strict schemas in `integration/`.
 - [x] **M14 Blockchain Escrow + Live Interactive Dashboard (`v0.2.0`)** Added Solidity Milestone Escrow contract (`blockchain/`) and standalone interactive dashboard (`docs/demo/aastha_v020_live_dashboard.html`) for the Dec 15 progress update.
 
-## Latest metrics (`v0.2.0`, 1,000-round + 8-track verification in `ml/results/sota_1000r/`)
+## Final benchmark round (2026-12-26, use these numbers for links and risk)
+Results: `ml/results/clean_eval_v8b/` (first round: `ml/results/clean_eval_v8/`); models: `ml/checkpoints/clean_eval_v8b/risk_models.pkl`; protocol: [experiments/clean_eval_v8b/README.md](experiments/clean_eval_v8b/README.md).
+- Risk, recall at 5% false alarms: `xgb_mono` 66.8% [63.7, 70.0], Noisy-OR 43.2%, formula in the service 38.1%. Links macro-F1 0.902, rules 0.821.
+- Formula in the service at its cut-off 0.30: recall 81.8%, false alarms 11.7%, F1 0.822.
+- False alarms, Bangla minus Latin: +0.3 points [-1.0, 1.7]. In the first round it was +1.6 points; the causes were corrected in the service.
+- The evaluated link classifier and scorer are the **default** of `/v1/analyze/*` since 28 December 2026 (`ml/src/aastha_ml/risk/evaluated.py`; back with `AASTHA_ENGINE=standard`). `/v2/triage/monce-tri`, which the backend calls, still uses the fixed-weight formula. `payment_redirect` needs two payment numbers (rule added 28 December). Tests: 118 passed, 2 skipped.
+- **The H200 server is being destroyed (notice of 28 December 2026).** Do not start anything there. `uiu` was reached through it. Server-only files: `ml/data/external/h200_final_2026-12-28/`. Same links, scores and routes as in the evaluation on 1,000 campaigns.
+
+## Handwriting, final test (2026-12-27, scored once; use these numbers for the best models)
+Results: `ml/results/sota_v8/` (`final_test_dhp.json`, `final_test_rx.json`); protocol: [experiments/sota_v8/README.md](experiments/sota_v8/README.md); weights: `ml/checkpoints/sota_v8/` (not in git). These models need a GPU and are **not** in the service.
+
+| Dataset | New models | Small models of the service | Best result found from others |
+|---|---|---|---|
+| DHP-BD, 780 test images | **98.1%** (TrOCR-large, TrOCR-base, ConvNeXt V2-base, ConvNeXt-small; TrOCR-large alone: also 98.1%) | 92.5% | 96.6% public, 89.8% peer-reviewed |
+| RxHandBD, 1,115 test words | **63.1%** (TrOCR-large, TrOCR-base, Qwen3-VL-4B; TrOCR-large alone: 61.8%) | 59.8% with the correction rule | 53.4% public, none peer-reviewed |
+
+- The confidence cut-offs do not transfer on RxHandBD: set for 90% right, they give 82.8% on the test words. Keep the look at the image.
+- What others report and why some higher values are not comparable: `research/papers/main_paper/PUBLISHED_RESULTS_2026-12-27.md`.
+
+## Clean evaluation for paper version 7 (2026-12-26; still valid for handwriting, bills and computing time)
+Settings chosen on tuning data and written to a file, then one final test. Scripts and seeds: [experiments/clean_eval_v7/README.md](experiments/clean_eval_v7/README.md); results: `ml/results/clean_eval_v7/`; models: `ml/checkpoints/clean_eval_v7/`; paper: `research/papers/main_paper/AASTHA_Main_Paper_IEEE_Access_2026_v7.pdf`.
+
+| Part | Result | Compared with |
+|---|---|---|
+| Handwritten words, RxHandBD (1,115 test words) | **59.8%** exact with the correction rule (95% CI 56.9 to 62.7) | 53.6% reader alone; 65.96% in `v0.2.0` was tuned on the test words |
+| Medicine classifier, DHP-BD | 92.5% ± 0.5 | 89.0% best peer-reviewed, 93.2% public model without review |
+| Amounts on rendered bills | English 99.2%, Bangla 86.7% | Bangla 51.7% as read, 88.3% by joining digits alone |
+| Links, 10,000 synthetic campaigns | macro-F1 **0.886** | rules 0.792 |
+| Risk, recall at 5% false alarms | **57.4%** ± 5.7 (one monotone XGBoost) | stack of five 56.5%, logistic 46.4%, Noisy-OR 30.0%, shipped formula 29.1% |
+| 3,000 campaigns with 176 faulty ones | 180 flagged, 94 of them honest | |
+
+- The `v0.1.0`/`v0.2.0` benchmark gives the label away (`DOC_UNREADABLE` marks every stolen document, `NO_EVIDENCE` every re-post). F1 0.97 to 0.98 must not be quoted as performance.
+- Synthetic data only. No claim about real appeals.
+- Faults found then, **corrected on 2026-12-26**: `_NAME_PATTERNS` in `document_ai/extract.py` cuts "Md. Habib Ali" to "Md" (corrected pattern in `experiments/clean_eval_v7/service_fixes.py`); `CaseRecord.text` in `pipeline.py` keeps the appeal text with phone numbers; honest Bangla campaigns are flagged more often (5.2% against 3.2%) because names are compared across scripts.
+
+## Older metrics (`v0.2.0`, 1,000-round + 8-track verification in `ml/results/sota_1000r/`)
+
+> **Caveats found on 2026-12-26** (details: [../research/SUBMISSION_READINESS_2026-12-26.md](../research/SUBMISSION_READINESS_2026-12-26.md)). The figures below are unchanged but should not be quoted without these:
+> - **88.06% Recall@1%FPR** comes from an earlier run. The later file in `ml/results/sota_1000r/` gives 80.57%, below v2's 84.05%.
+> - **0/100,000 violations** was measured on v2. v3 was checked on 11,000.
+> - **F1 0.9820 and FPR 1.20%** are one seed. The ten-seed means are about 0.980 and 1.4-1.5%.
+> - **65.96% exact match** was tuned and tested on the same 1,115 words, with a lexicon drawn from the test labels.
+> - **77.48% exact match** used the v2 gate and is not brand-disjoint. The brand-disjoint figure is 68.4%.
+> - **471.72x** compares two different models and excludes OCR.
+> - All campaign and pair results are on synthetic data.
 
 ### 1. Campaign Risk & Mondrian 3-Way HITL (`MoNCE-Tri v3`)
 - **Triage F1:** `0.9820` (up from `0.971` in `v0.1.0`)
@@ -77,7 +130,10 @@ This is a production-oriented software engineering system for Bangla/Bangladesh 
   - Replaced static rapidfuzz `>= 88` snapping with `CW-ALG v3` + 3-way selective triage to cut OOV corruption (`6.5%` recurring / `10.4%` cold-start) and route low-confidence words to human verification.
   - Kept `/v1/*` routes intact while introducing `/v2/*` under OpenAPI 3.1 so backend/frontend teammates can migrate incrementally.
 
+- **2026-12-26 (paper version 7):** one monotone XGBoost instead of the stack, links of the kind "same case" never lower the risk, new link classifier trained on the corrected generator. This holds for the paper; the service code still has the `v0.2.0` rule and models, and the container on `uiu` still runs image 0.1.0 (Noisy-OR).
+
 ## Next
+0. Paper version 7: the author fills in the red places; then decide on the old numbers in the README, website, dashboard and release notes, on the three service faults above, and on installing the new models.
 1. Present the `v0.2.0` progress update deck and live dashboard (`docs/demo/aastha_v020_live_dashboard.html`) on **2026-12-15**.
 2. Rebuild and deploy `aastha-ml:0.2.0` on the `uiu` CPU VM via `build_image_uiu.sh` and attach the exported tarball to GitHub Release `v0.2.0`.
 3. Hand off `integration/api-contracts/openapi-v0.2.0.yaml`, `integration/schemas/`, and `blockchain/` Milestone Escrow ABI to the Spring Boot backend and web/mobile frontend teams.

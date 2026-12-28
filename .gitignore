@@ -40,3 +40,8 @@ docs/presentation/archive/
 .claude/
 team_work/
 Aastha-main work from the team Side.zip
+
+# VM archive and packed copies (kept in the Drive workspace)
+H200_*/
+/*.zip
+*.gdoc

@@ -4,7 +4,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Category(str, Enum):
@@ -56,6 +56,11 @@ class CampaignIn(BaseModel):
     payment_number: Optional[str] = Field(None, description="bKash/Nagad number; HMAC-ed, never stored raw")
     documents: list[DocumentIn] = []
     images: list[str] = Field([], description="Base64 photos attached to the appeal")
+    # What the fundraiser typed into the form. A value given here is used instead of the one read from `text`.
+    patient_name: Optional[str] = Field(None, description="Beneficiary name from the campaign form")
+    hospital: Optional[str] = Field(None, description="Hospital or institution from the campaign form")
+    amount_bdt: Optional[float] = Field(None, gt=0, description="Requested amount (BDT) from the campaign form")
+    diagnosis: Optional[str] = Field(None, description="Illness from the campaign form, if it has such a field")
 
 
 class HandwritingIn(BaseModel):
@@ -150,7 +155,13 @@ class AttestationPayload(BaseModel):
 
 
 class MonceTriRequest(BaseModel):
-    """Input payload for MoNCE-Tri v3 monotonic scoring + Mondrian conformal HITL triage."""
+    """Input payload for MoNCE-Tri v3 monotonic scoring + Mondrian conformal HITL triage.
+
+    Takes ready-made scores only. Unknown fields are refused: a campaign with text and documents sent here used to be
+    answered with AUTO_APPROVE because nothing in it was read. Send campaigns to /v1/analyze/campaign.
+    """
+    model_config = ConfigDict(extra="forbid")
+
     campaign_id: str
     script: Literal["bangla", "latin"] = "bangla"
     document_reuse_score: float = Field(0.0, ge=0.0, le=1.0)
@@ -231,7 +242,7 @@ class SnrGateResponse(BaseModel):
 
 class SotaHealthResponse(BaseModel):
     status: str = "ok"
-    service_version: str = "0.2.0"
+    service_version: str = "0.3.0"
     engines: dict[str, str]
     active_defenses: list[str]
     benchmarks: dict[str, dict[str, Any]]

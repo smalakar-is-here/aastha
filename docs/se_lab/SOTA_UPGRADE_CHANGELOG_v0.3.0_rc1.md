@@ -1,5 +1,7 @@
 # Project AASTHA — `v0.3.0-rc1` SOTA Upgrade Changelog
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 **Release Tag:** `v0.3.0-rc1` (Release Candidate on top of verified `v0.2.0`)  
 **Date:** 2026-12-14  
 **Target Evaluation:** UIU CSE Software Engineering Lab Progress Update (2026-12-15)  

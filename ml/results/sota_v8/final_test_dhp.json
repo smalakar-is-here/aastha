@@ -1,0 +1,237 @@
+{
+ "frozen_sha256": "88534dff945ec0fed8e0fe67a0636b45193ea3099d8a38b924048a909b2166ca",
+ "rx_models": [],
+ "dhp_models": [
+  "trocrL",
+  "trocrB",
+  "cnxv2B-syn",
+  "cnxS-syn"
+ ],
+ "rx_weights": null,
+ "dhp_weights": [
+  0.3494091658617604,
+  0.1349514585554173,
+  0.2823902325071782,
+  0.25462351556718055
+ ],
+ "dhp": {
+  "combined": {
+   "n": 780,
+   "right": 765,
+   "share": 0.9807692307692307,
+   "ci": [
+    0.9705128205128205,
+    0.9897435897435898
+   ]
+  },
+  "single": {
+   "trocrL": {
+    "n": 780,
+    "right": 765,
+    "share": 0.9807692307692307,
+    "ci": [
+     0.9705128205128205,
+     0.9897435897435898
+    ]
+   },
+   "trocrB": {
+    "n": 780,
+    "right": 762,
+    "share": 0.9769230769230769,
+    "ci": [
+     0.9653846153846154,
+     0.9871794871794872
+    ]
+   },
+   "cnxv2B-syn": {
+    "n": 780,
+    "right": 765,
+    "share": 0.9807692307692307,
+    "ci": [
+     0.9705128205128205,
+     0.9897435897435898
+    ]
+   },
+   "cnxS-syn": {
+    "n": 780,
+    "right": 762,
+    "share": 0.9769230769230769,
+    "ci": [
+     0.9653846153846154,
+     0.9871794871794872
+    ]
+   }
+  },
+  "by_name_lowest": [
+   [
+    "fexo",
+    6
+   ],
+   [
+    "nexcap",
+    8
+   ],
+   [
+    "fenadin",
+    8
+   ],
+   [
+    "sergel",
+    9
+   ],
+   [
+    "renova",
+    9
+   ],
+   [
+    "opton",
+    9
+   ],
+   [
+    "montene",
+    9
+   ],
+   [
+    "fixal",
+    9
+   ],
+   [
+    "exium",
+    9
+   ],
+   [
+    "dinafex",
+    9
+   ]
+  ],
+  "errors": [
+   [
+    "test/231.png",
+    "dinafex",
+    "fixal"
+   ],
+   [
+    "test/281.png",
+    "exium",
+    "tamen"
+   ],
+   [
+    "test/291.png",
+    "fenadin",
+    "fexo"
+   ],
+   [
+    "test/298.png",
+    "fenadin",
+    "fexo"
+   ],
+   [
+    "test/310.png",
+    "fexo",
+    "esonix"
+   ],
+   [
+    "test/313.png",
+    "fexo",
+    "fixal"
+   ],
+   [
+    "test/315.png",
+    "fexo",
+    "fenadin"
+   ],
+   [
+    "test/316.png",
+    "fexo",
+    "nexcap"
+   ],
+   [
+    "test/338.png",
+    "fixal",
+    "fenadin"
+   ],
+   [
+    "test/524.png",
+    "montene",
+    "bacaid"
+   ],
+   [
+    "test/561.png",
+    "nexcap",
+    "opton"
+   ],
+   [
+    "test/568.png",
+    "nexcap",
+    "opton"
+   ],
+   [
+    "test/629.png",
+    "opton",
+    "nexum"
+   ],
+   [
+    "test/653.png",
+    "renova",
+    "lumona"
+   ],
+   [
+    "test/711.png",
+    "sergel",
+    "maxpro"
+   ]
+  ],
+  "planned": {
+   "against_trocrL": {
+    "gain": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "repaired": 0,
+    "damaged": 0,
+    "p": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "selection": {
+   "n": 780,
+   "right": 774,
+   "share": 0.9923076923076923,
+   "ci": [
+    0.985897435897436,
+    0.9974358974358974
+   ]
+  },
+  "confidence": {
+   "0.9": {
+    "selection": {
+     "cutoff": 0.367938930638201,
+     "accepted": 1.0,
+     "n": 780,
+     "right": 0.9923076923076923
+    },
+    "test": {
+     "cutoff": 0.367938930638201,
+     "accepted": 1.0,
+     "n": 780,
+     "right": 0.9807692307692307
+    }
+   },
+   "0.95": {
+    "selection": {
+     "cutoff": 0.367938930638201,
+     "accepted": 1.0,
+     "n": 780,
+     "right": 0.9923076923076923
+    },
+    "test": {
+     "cutoff": 0.367938930638201,
+     "accepted": 1.0,
+     "n": 780,
+     "right": 0.9807692307692307
+    }
+   }
+  }
+ }
+}

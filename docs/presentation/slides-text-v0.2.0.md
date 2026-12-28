@@ -1,5 +1,7 @@
 # Project AASTHA — v0.2.0 Software Engineering Progress Update (Speaker Script)
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 - **Course:** Software Engineering Lab (Section I) — Dept. of CSE, United International University (UIU)
 - **Instructor:** Md Muhaiminul Islam Nafi
 - **Team:** Group 7 / Team Anirban (অনির্বাণ) — Mahmudul Hasan (011222023), Swagotam Malakar (0112231068), Sharif Ahmed (011222307), Nishat Rasul (0112230981), Sayket Kumar Dip (0112230488)

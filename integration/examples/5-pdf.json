@@ -1,0 +1,76 @@
+{
+  "request": "POST /v1/analyze/campaign",
+  "body": {
+    "campaign_id": "5-pdf",
+    "category": "medical",
+    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Jamal Uddin",
+    "hospital": "Dhaka Medical College Hospital",
+    "amount_bdt": 100000,
+    "payment_number": "01611000005",
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "invoice",
+        "image_b64": "JVBERi0xLjQK"
+      }
+    ]
+  },
+  "answer": {
+    "campaign_id": "5-pdf",
+    "risk_level": "low_concern",
+    "risk_score": 0.044,
+    "claim_fields": {
+      "patient_name": "Jamal Uddin",
+      "hospital": "Dhaka Medical College Hospital",
+      "amount_bdt": 100000.0,
+      "diagnosis": "chronic kidney disease",
+      "date": null,
+      "phone_hmac": "pay_95ba33b213c1fe02f18e6166"
+    },
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "invoice",
+        "fields": {
+          "patient_name": null,
+          "hospital": null,
+          "amount_bdt": null,
+          "diagnosis": null,
+          "date": null,
+          "phone_hmac": null
+        },
+        "phash": null,
+        "ocr_confidence": null
+      }
+    ],
+    "signals": [
+      {
+        "code": "NO_COST_DOCUMENT",
+        "severity": 0.25,
+        "message_en": "No cost estimate or invoice supports the requested amount.",
+        "message_bn": "চাওয়া টাকার পরিমাণের পক্ষে কোনো খরচের হিসাব বা ইনভয়েস নেই।",
+        "evidence": {}
+      },
+      {
+        "code": "DOC_UNREADABLE",
+        "severity": 0.2,
+        "message_en": "Document doc-1 could not be read automatically.",
+        "message_bn": "নথি doc-1 স্বয়ংক্রিয়ভাবে পড়া যায়নি।",
+        "evidence": {}
+      }
+    ],
+    "case_matches": [],
+    "model_versions": {
+      "pipeline": "0.3.0",
+      "extractor": "rules+gazetteer-v1",
+      "ocr": "easyocr",
+      "reuse": "phash256-v1",
+      "matcher": "xgb_links_paper_v8",
+      "risk": "xgb_monotone_paper_v8",
+      "ner": "banglabert-ner-v1",
+      "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+    },
+    "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+  }
+}

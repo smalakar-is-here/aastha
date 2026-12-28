@@ -41,6 +41,12 @@ Check each dataset's license on its page before use. Most Mendeley Data sets are
 | `bengali_medical` | Bengali medical NER, specialist classification, gazetteers | 300K | Kaggle `saurabhshahane/bengali-medical-dataset` | Diagnosis/illness vocabulary |
 | `doctors_handwritten_prescription_bd` | 4,680 handwritten medicine-name images, 78 classes | 31M | Kaggle `mamun1113/doctors-handwritten-prescription-bd-dataset` (mirror of the Mendeley set) | Prescription HTR |
 | `rxhandbd` | RxHandBD handwritten prescription words, train/test | 73M | [Zenodo 18478741](https://zenodo.org/records/18478741), MIT | Prescription HTR |
+| `bd_medicines` | Medicines sold in Bangladesh, 13,934 brand names used (`medicine.csv.gz`; added 2026-12-26, on `uiu` at `~/AASTHA/clean_eval_v7/data/`) | 0.6M | Kaggle `ahmedshahriarsakib/assorted-medicine-dataset-of-bangladesh`, CC0 | Word list of the correction rule for handwritten words (paper version 7) |
+
+**Small files of other public projects, used only to compare results (2026-12-27, in `ml/experiments/sota_v8/`):** `label_fixes_shams.csv` (label corrections of
+[bangla-prescription-analyzer](https://github.com/Shams-Sajid-Rahman/bangla-prescription-analyzer)), `others/label_fixes_medilens.csv` (from a notebook of
+[MediLens](https://github.com/rogerwardrin/MediLens/tree/data-upload)), `others/gemini_rxsafe.csv` and `others/claude30_rxsafe.csv` (readings published by
+[rxsafe](https://github.com/theniyazkhan/rxsafe)). Check the license of each project before publishing these files. None of them was used for training.
 
 **Still needed: Mendeley files block every automated download (a bot check).** Please download these in a browser and put the files in `ml/data/external/_manual/`, and I'll move them to the VM:
 1. BanglaNER-Corp → `BanglaNER-Corp.json`: https://data.mendeley.com/datasets/dy4nhv5tj2/2

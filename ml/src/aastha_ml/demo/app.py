@@ -90,16 +90,13 @@ _CONFUSION_PAIRS: dict[frozenset[str], float] = {
 }
 
 V020_BENCHMARK_ROWS = [
-    ["MoNCE-Tri v3 (Risk + Calibration)", "F1 / AUROC", "0.9820 / 0.9839", "Monotonic GBDT + isotonic calibration"],
-    ["MoNCE-Tri v3 (Calibration)", "Brier / ECE / Clean FPR", "0.0154 / 0.0041 / 1.20%", "10-seed R@1%FPR: 88.06%"],
+    ["MoNCE-Tri v3 (Risk)", "F1 / AUROC / false alarms at 0.30", "0.822 / 0.894 / 11.7%", "Clean evaluation, 10,000 generated campaigns"],
+    ["MoNCE-Tri v3 (Ranking)", "Recall at 5% / 1% false alarms", "38.1% / 11.6%", "Brier 0.128, ECE 0.100 after recalibration"],
     ["MoNCE-Tri v3 (Monotonicity)", "Violations / 100k pairs", "0 / 100,000", "vs. 20,405 / 100k for Unconstrained LGBM"],
-    ["Mondrian Conformal (alpha=3%)", "Auto-Flag Recall / Automation", "87.9% / 86.6%", "Bangla FPR 1.06%, Latin FPR 1.43% (gap -0.26 pp)"],
-    ["CW-ALG v3 (Recurring)", "Exact / CER / OOV Corrupt", "65.96% / 20.57% / 6.5%", "Confusion-weighted lexicon + OOV abstention"],
-    ["CW-ALG v3 (Cold-Start)", "Exact / OOV Corrupt", "63.88% / 10.4%", "Zero-shot generalization on unseen patients"],
-    ["CW-ALG v3 (3-Way Triage)", "AURC / 80% Cov Exact / CER", "0.14543 / 77.48% / 11.79%", "47.29% error catch yield via selective routing"],
+    ["Honest appeals flagged", "Bangla / Latin at the 5% cut-off", "4.7% / 4.0%", "Earlier recall and automation values withdrawn"],
+    ["Handwriting reader (TrOCR)", "Exact / CER", "53.6% / 23.7%", "RxHandBD test words, reader alone"],
     ["Matcher-XGBoost SNR Gate", "Latency p50 / Speedup", "0.0644 ms / 471.72x CPU", "Down from 30.38 ms; >=0.994 prunes 5/5 clean FPs"],
     ["Blockchain Escrow (Polygon PoS)", "Cost per Campaign", "BDT 0.54-0.67", "vs. Arbitrum BDT 5.51-6.30; Fabric BDT 0 (0.65-0.72s Raft)"],
-    ["Flood Surge Simulation (1k/day)", "Fraud Prevented / Wait Cut", "97.32% (BDT 515.62M)", "Analyst wait cut 113.55h -> 0.05h"],
 ]
 
 
@@ -453,7 +450,6 @@ def simulate_cwalg_gate(raw_token: str, ocr_snr: float, cohort: str):
         "cw_similarity": top_sim,
         "platt_confidence": top_platt,
         "cohort": cohort,
-        "verified_aurc": 0.14543,
     }
     return badge, table, meta
 
@@ -617,8 +613,7 @@ def build() -> gr.Blocks:
             gr.Markdown(
                 "### CW-ALG v3 Confusion-Weighted Clinical Prescription OCR Gate\n"
                 "Tests raw handwritten OCR tokens against the Bangladesh DGDA brand lexicon using confusion-weighted "
-                "edit distance, Platt-calibrated confidence, and 3-way clinical routing (`AURC = 0.14543`, `77.48%` Exact / "
-                "`11.79%` CER at 80% coverage, `47.29%` error catch yield)."
+                "edit distance, Platt-calibrated confidence, and 3-way clinical routing."
             )
             with gr.Row():
                 with gr.Column():
@@ -650,7 +645,7 @@ def build() -> gr.Blocks:
         with gr.Tab("v0.2.0: SOTA Benchmarks"):
             gr.Markdown(
                 "### Verified AASTHA v0.2.0 SOTA Benchmarks & Engineering Delta\n"
-                "All metrics below are verified release benchmarks for Project AASTHA v0.2.0 "
+                "Values from the clean evaluation of 26 December 2026 for Project AASTHA v0.2.0 "
                 "(MoNCE-Tri v3, Mondrian Conformal `alpha=3%`, CW-ALG v3, Matcher-XGBoost SNR Gate, and Milestone Escrow)."
             )
             gr.Dataframe(

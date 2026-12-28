@@ -1,0 +1,98 @@
+{
+  "request": "POST /v1/analyze/campaign",
+  "body": {
+    "campaign_id": "2-false-claims",
+    "category": "medical",
+    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Salma Khatun",
+    "hospital": "Square Hospital",
+    "amount_bdt": 900000,
+    "payment_number": "01811000002",
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "text": "Dhaka Medical College Hospital\nCOST ESTIMATE\nPatient Name: Kamal Hossain\nDiagnosis: Chronic Kidney Disease\nTotal: Tk 1,50,000"
+      }
+    ]
+  },
+  "answer": {
+    "campaign_id": "2-false-claims",
+    "risk_level": "high_concern",
+    "risk_score": 1.0,
+    "claim_fields": {
+      "patient_name": "Salma Khatun",
+      "hospital": "Square Hospital",
+      "amount_bdt": 900000.0,
+      "diagnosis": "chronic kidney disease",
+      "date": null,
+      "phone_hmac": "pay_98f69836f7edc66583e1da7a"
+    },
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "fields": {
+          "patient_name": "Kamal Hossain",
+          "hospital": "Dhaka Medical College Hospital",
+          "amount_bdt": 150000.0,
+          "diagnosis": "chronic kidney disease",
+          "date": null,
+          "phone_hmac": null
+        },
+        "phash": null,
+        "ocr_confidence": null
+      }
+    ],
+    "signals": [
+      {
+        "code": "AMOUNT_EXCEEDS_EVIDENCE",
+        "severity": 0.9,
+        "message_en": "Requested BDT 900,000 but documents show BDT 150,000 (6.0x).",
+        "message_bn": "চাওয়া হয়েছে BDT 900,000, কিন্তু নথিতে আছে BDT 150,000 (6.0 গুণ)।",
+        "evidence": {
+          "claimed": 900000.0,
+          "documented": 150000.0,
+          "ratio": 6.0
+        }
+      },
+      {
+        "code": "HOSPITAL_MISMATCH",
+        "severity": 0.7,
+        "message_en": "Appeal names 'Square Hospital' but documents are from ['Dhaka Medical College Hospital'].",
+        "message_bn": "আবেদনে 'Square Hospital' উল্লেখ আছে, কিন্তু নথিগুলো ['Dhaka Medical College Hospital'] থেকে।",
+        "evidence": {
+          "claim": "Square Hospital",
+          "documents": [
+            "Dhaka Medical College Hospital"
+          ]
+        }
+      },
+      {
+        "code": "PATIENT_NAME_MISMATCH",
+        "severity": 0.6,
+        "message_en": "Patient 'Salma Khatun' does not match names on documents ['Kamal Hossain'].",
+        "message_bn": "রোগীর নাম 'Salma Khatun' নথির নামের ['Kamal Hossain'] সাথে মেলে না।",
+        "evidence": {
+          "claim": "Salma Khatun",
+          "documents": [
+            "Kamal Hossain"
+          ],
+          "similarity": 20
+        }
+      }
+    ],
+    "case_matches": [],
+    "model_versions": {
+      "pipeline": "0.3.0",
+      "extractor": "rules+gazetteer-v1",
+      "ocr": "easyocr",
+      "reuse": "phash256-v1",
+      "matcher": "xgb_links_paper_v8",
+      "risk": "xgb_monotone_paper_v8",
+      "ner": "banglabert-ner-v1",
+      "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+    },
+    "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+  }
+}

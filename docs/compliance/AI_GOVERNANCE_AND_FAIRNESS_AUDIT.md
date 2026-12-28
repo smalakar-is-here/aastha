@@ -1,5 +1,7 @@
 # AI Governance, Script Parity & Fairness Audit (`v0.2.0`)
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 ## 1. Bilingual Script Parity (Bangla vs. Latin)
 Under `MoNCE-Tri v3` with Mondrian conformal calibration ($\alpha = 0.03$), false positive rates are stratified across Bengali and Latin campaign submissions rather than pooled globally:
 - **Bangla Script FPR:** `1.06%`

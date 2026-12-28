@@ -1,0 +1,101 @@
+{
+  "request": "POST /v1/analyze/campaign",
+  "body": {
+    "campaign_id": "4-shared-payment-number",
+    "category": "medical",
+    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Nasrin Akter",
+    "hospital": "Dhaka Medical College Hospital",
+    "amount_bdt": 300000,
+    "payment_number": "01711000001",
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "text": "Dhaka Medical College Hospital\nCOST ESTIMATE\nPatient Name: Nasrin Akter\nDiagnosis: Chronic Kidney Disease\nTotal: Tk 3,00,000"
+      }
+    ]
+  },
+  "answer": {
+    "campaign_id": "4-shared-payment-number",
+    "risk_level": "review_required",
+    "risk_score": 0.435,
+    "claim_fields": {
+      "patient_name": "Nasrin Akter",
+      "hospital": "Dhaka Medical College Hospital",
+      "amount_bdt": 300000.0,
+      "diagnosis": "chronic kidney disease",
+      "date": null,
+      "phone_hmac": "pay_db0ce98aa531dce46f070ba0"
+    },
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "fields": {
+          "patient_name": "Nasrin Akter",
+          "hospital": "Dhaka Medical College Hospital",
+          "amount_bdt": 300000.0,
+          "diagnosis": "chronic kidney disease",
+          "date": null,
+          "phone_hmac": null
+        },
+        "phash": null,
+        "ocr_confidence": null
+      }
+    ],
+    "signals": [
+      {
+        "code": "PAYMENT_SHARED",
+        "severity": 0.6,
+        "message_en": "Same payment number is used by campaign 1-honest for a different patient.",
+        "message_bn": "একই পেমেন্ট নম্বর ভিন্ন রোগীর ক্যাম্পেইন 1-honest-এ ব্যবহৃত হয়েছে।",
+        "evidence": {
+          "campaign_id": "1-honest",
+          "score": 0.999,
+          "relation": "payment_shared",
+          "shared": [
+            "same_hospital",
+            "same_diagnosis",
+            "same_payment",
+            "appeal_text"
+          ],
+          "reasons": [
+            "same payment number (+7.1)",
+            "patient name matches the other campaign's documents (+0.7)",
+            "document image similarity (+0.5)"
+          ]
+        }
+      }
+    ],
+    "case_matches": [
+      {
+        "campaign_id": "1-honest",
+        "score": 0.999,
+        "relation": "payment_shared",
+        "shared": [
+          "same_hospital",
+          "same_diagnosis",
+          "same_payment",
+          "appeal_text"
+        ],
+        "reasons": [
+          "same payment number (+7.1)",
+          "patient name matches the other campaign's documents (+0.7)",
+          "document image similarity (+0.5)"
+        ]
+      }
+    ],
+    "model_versions": {
+      "pipeline": "0.3.0",
+      "extractor": "rules+gazetteer-v1",
+      "ocr": "easyocr",
+      "reuse": "phash256-v1",
+      "matcher": "xgb_links_paper_v8",
+      "risk": "xgb_monotone_paper_v8",
+      "ner": "banglabert-ner-v1",
+      "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+    },
+    "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+  }
+}

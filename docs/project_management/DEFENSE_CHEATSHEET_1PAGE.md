@@ -1,4 +1,6 @@
 # PROJECT AASTHA — 1-Page Defense Cheat Sheet (UIU CSE SE Lab)
+
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
 **Eval Date:** Dec 15, 2026 | **Team:** Group 7 (Team Anirban) | **Release:** `v0.2.0` Shipped + `v0.3.0-rc1` SOTA Pack | **Repo:** `github.com/smalakar-is-here/aastha`  
 *Verify Before You Donate. Track After You Donate. — All ML tiers are advisory HITL signals (zero auto-rejects).*
 

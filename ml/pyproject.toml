@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aastha-ml"
-version = "0.2.0"
+version = "0.3.0"
 description = "Aastha ML service: MoNCE-Tri v3 monotonic risk triage, CW-ALG v3 prescription OCR gate, SNR-gated case linking"
 requires-python = ">=3.10"
 dependencies = [
   "pydantic>=2", "fastapi", "uvicorn", "python-multipart",
-  "pillow", "imagehash", "numpy", "rapidfuzz", "networkx",
+  "pillow", "imagehash", "numpy", "rapidfuzz", "networkx", "xgboost>=2",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +26,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "aastha_ml.document_ai" = ["data/*.json"]
 "aastha_ml.case_linking" = ["models/*.json"]
+"aastha_ml.risk" = ["models/*.json"]
 "aastha_ml.demo" = ["samples/*", "samples/*/*"]
 
 [tool.pytest.ini_options]

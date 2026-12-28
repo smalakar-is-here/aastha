@@ -15,7 +15,7 @@
 - **`Mondrian 3-Way HITL` Conformal Triage ($\alpha = 3\%$):** Script-stratified (Bangla vs. Latin) 3-way triage (`auto-clear`, `human-review`, `auto-flag`) ensuring cross-script false-positive parity (`-0.26 pp` gap) while keeping human verifiers in final control (never auto-rejects).
 - **`Matcher-XGBoost SNR Gate` + Fast-Path:** Enforces `payment_redirect >= 0.994` edge pruning (eliminating all `5` clean FP edges and `29` noisy edges) and pairs it with `Single_T20` + `MonoLogReg` for a **`471.72x` CPU speedup** (`30.38 ms -> 0.0644 ms` p50).
 - **`HMAC Sybil Guard`:** Protects the cross-campaign case graph against fake-benign-link Sybil injection attacks.
-- **`CW-ALG v3` + TrOCR RxHand Selective Triage:** Replaces static lexicon snapping with Confidence-Weighted Adaptive Lexicon Gating and 3-way selective deferral (`AURC = 0.14543`), drastically cutting OOV corruption and lifting exact match accuracy.
+- **`CW-ALG v3` + TrOCR RxHand Selective Triage:** Replaces static lexicon snapping with Confidence-Weighted Adaptive Lexicon Gating and 3-way selective deferral. The gain in accuracy first reported is withdrawn (see `docs/CORRECTIONS_2026-12-26.md`).
 - **FastAPI `/v2/*` & `pytest` Suite:** Adds `/v2/*` endpoints (with `/v1/*` backward compatibility) backed by an expanded automated `pytest` verification suite.
 
 ### 2. Integration Contracts, Blockchain & Live Dashboard
@@ -28,20 +28,22 @@
 
 ## Verified Benchmark Leap (`v0.1.0` -> `v0.2.0`)
 
+> **Correction, 26 December 2026.** The accuracy values first published here came from a benchmark that leaked the answer and from rules tuned on the test words. The table now shows the clean evaluation. Old values, new values and sources: [docs/CORRECTIONS_2026-12-26.md](docs/CORRECTIONS_2026-12-26.md).
+
 | Module & Metric | `v0.1.0` (Dec 11) | `v0.2.0` (Dec 14) |
 |---|---|---|
-| **Risk Scorer — Triage F1** | `0.971` | **`0.9820`** |
-| **Risk Scorer — AUROC / Brier / ECE** | Uncalibrated | **`0.9839`** / **`0.0154`** / **`0.0041`** |
-| **Risk Scorer — Clean Campaign FPR** | `2.7%` | **`1.20%`** |
-| **Risk Scorer — 10-Seed Recall @ 1% FPR** | — | **`88.06%`** |
+| **Risk Scorer — F1 at the service cut-off `0.30`** | `0.796` | **`0.822`** |
+| **Risk Scorer — AUROC / Brier / ECE** | Uncalibrated | **`0.894`** / **`0.128`** / **`0.100`** (last two after recalibration) |
+| **Risk Scorer — False alarms at the service cut-off** | `30.7%` | **`11.7%`** |
+| **Risk Scorer — Recall at 5% / 1% false alarms** | `43.2%` / `11.7%` | **`38.1%`** / **`11.6%`** |
 | **Risk Scorer — Monotonicity Violations** | N/A | **`0 / 100,000`** (vs. `20,405/100k` Uncon. LGBM) |
-| **Mondrian HITL ($\alpha = 3\%$) — Recall / Automation** | Static thresholds | **`87.9%`** auto-flag recall / **`86.6%`** automation |
-| **Mondrian HITL — Bangla vs. Latin FPR (Parity Gap)** | Unmeasured | **`1.06%`** vs. **`1.43%`** (**`-0.26 pp`**) |
+| **Mondrian HITL ($\alpha = 3\%$) — Recall / Automation** | Static thresholds | Withdrawn, not measured again |
+| **Honest appeals flagged, Bangla / Latin (5% cut-off)** | Unmeasured | **`4.7%`** / **`4.0%`** |
 | **Matcher SNR Gate (`payment_redirect >= 0.994`)** | No SNR gate | Prunes **all `5` clean FP edges** (**`29`** noisy edges) |
 | **Matcher CPU Latency (`Single_T20` + `MonoLogReg`)** | `30.38 ms` p50 | **`0.0644 ms` p50** (**`471.72x`** speedup) |
-| **CW-ALG v3 + TrOCR — Recurring (Exact / CER / OOV)** | `53.6%` / `23.7%` / — | **`65.96%`** / **`20.57%`** / **`6.5%`** OOV corrupt |
-| **CW-ALG v3 + TrOCR — Cold-Start (Exact / OOV)** | — | **`63.88%`** / **`10.4%`** OOV corrupt |
-| **CW-ALG v3 — 3-Way Selective Triage (@ 80% Cov.)** | — | **`AURC = 0.14543`** · **`77.48%`** Exact / **`11.79%`** CER / **`47.29%`** catch yield |
+| **TrOCR reader alone (Exact / CER)** | `53.6%` / `23.7%` | **`53.6%`** / **`23.7%`** (same reader) |
+| **CW-ALG v3 word-list rule** | — | Withdrawn, no clean test value |
+| **CW-ALG v3 — 3-Way Selective Triage** | — | Withdrawn, no clean test value |
 
 ---
 

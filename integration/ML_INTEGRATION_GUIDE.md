@@ -1,0 +1,121 @@
+# Connecting the website to the ML service
+
+For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.3.0.
+
+```
+Next.js  ->  Spring Boot (:8080)  ->  ML service (:8000)
+```
+
+The browser never calls the ML service. Spring Boot sends the campaign, stores the answer, and shows it to the verifier.
+
+## 1. Start the service
+
+You need Docker. No clone and no login:
+
+```bash
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.3.0
+```
+
+Starting takes 1 to 3 minutes. Then open http://localhost:8000/docs (try every request there) or http://localhost:8000/demo.
+
+This includes risk score, links between campaigns and reading of printed Bangla and English documents. Two more models (Bangla names in free text, handwritten prescriptions) are separate files of about 800 MB:
+
+```bash
+git lfs install
+git clone https://github.com/smalakar-is-here/aastha.git && cd aastha
+docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" -e AASTHA_HMAC_KEY=choose-a-long-secret ghcr.io/smalakar-is-here/aastha-ml:0.3.0
+```
+
+`GET /health` shows what is active. Keep the same `AASTHA_HMAC_KEY` on every start.
+
+To check a freshly started service: `python integration/tests/check_ml_service.py`
+
+## 2. Backend
+
+1. Copy the folder [`backend/src/main/java/com/aastha/backend/ml/`](../backend/src/main/java/com/aastha/backend/ml/) into your backend at the same path. It needs no new dependency.
+2. Add under the existing `aastha:` in `application.yml`:
+
+   ```yaml
+   aastha:
+     ml:
+       base-url: ${ML_SERVICE_URL:http://localhost:8000}
+       read-timeout-seconds: 120
+   ```
+
+3. Call it when the evidence of a campaign has been uploaded:
+
+   ```java
+   CampaignInput input = new CampaignInput(
+           campaign.getId().toString(),
+           MlModels.category(campaign.getCategory().name()),   // MEDICAL, DISASTER, EMERGENCY
+           campaign.getTitle() + "\n" + campaign.getSummary(),
+           campaign.getBeneficiaryName(),
+           campaign.getInstitutionName(),
+           campaign.getGoalAmountBdt().doubleValue(),
+           bkashOrNagadNumber,                                 // or null
+           List.of(DocumentInput.ofImage(doc.getId().toString(), doc.getDocumentType(), pngOrJpgBytes)),
+           null);                                              // Base64 photos of the appeal, or null
+
+   Optional<AnalysisResult> result = mlClient.analyzeCampaign(input);
+   ```
+
+   The getters are examples; use the names of your `Campaign` entity.
+
+4. Store `riskLevel`, `riskScore`, `signals` and `caseMatches` with the campaign, and return them only to the verifier and auditor.
+
+### Rules
+
+- **The answer is advice.** A verifier decides. Never approve or reject a campaign from `risk_level` alone.
+- **Empty result:** the service was not reachable. Show "not analyzed" and leave the campaign in `PENDING_VERIFICATION`.
+- **Run it in the background** (`@Async`). Reading a scanned page took 29 seconds for the first page on 2 CPU cores, so do not let the fundraiser wait for it.
+- **PDF files are not read.** The upload form accepts PDF, so turn each page into a PNG first (for example with Apache PDFBox). Otherwise the answer contains `DOC_UNREADABLE`.
+- **Send the payment number when there is one.** Two of the four kinds of links depend on it. `CreateCampaignPayload` has no such field yet.
+- **After a restart the service has forgotten all campaigns.** Send the stored ones again to `/v1/analyze/campaign`, oldest first, before new ones. Sending the same `campaign_id` again is safe.
+- Run one instance only: each would remember different campaigns.
+
+## 3. Frontend
+
+Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`. On the verifier page show, next to each pending campaign:
+
+- `risk_level` as a badge, with `disclaimer` below it
+- `signals`: `message_en` or `message_bn`, highest `severity` first (already sorted)
+- `case_matches`: link to the other campaign, with `relation`
+
+| `risk_level` | Meaning for the verifier |
+|---|---|
+| `low_concern` | Nothing suspicious found. Still check the documents. |
+| `review_required` | Something is unclear. Read the signals. |
+| `high_concern` | Strong contradictions or a suspicious link. Look at it first. |
+
+| Signal or relation | Meaning |
+|---|---|
+| `HOSPITAL_MISMATCH`, `PATIENT_NAME_MISMATCH`, `DIAGNOSIS_MISMATCH` | The campaign and its document disagree |
+| `AMOUNT_EXCEEDS_EVIDENCE` | More money is asked for than the documents show |
+| `NO_EVIDENCE`, `NO_COST_DOCUMENT` | No document, or none with a cost. **The level can still be `low_concern`**, so show this signal clearly |
+| `DOC_UNREADABLE`, `PHOTO_UNREADABLE` | A file could not be read |
+| `document_reuse` | The same document was used for another patient |
+| `payment_shared` | One payment number for different patients |
+| `payment_redirect` | The same patient, but another payment number: possibly a copied appeal |
+| `same_case_consistent` | The same patient again, without contradiction. Usually harmless |
+
+## 4. Examples
+
+[`examples/`](examples/) has real requests and answers of the service: an honest campaign, false claims, a copied appeal with another payment number, a shared payment number, and a PDF. The exact description of all endpoints is [`api-contracts/openapi-live.json`](api-contracts/openapi-live.json), written by the running service.
+
+| Endpoint | Use |
+|---|---|
+| `POST /v1/analyze/campaign` | A campaign of the platform. Is remembered |
+| `POST /v1/analyze/external-post` | A Facebook post. Is compared, not remembered |
+| `POST /v1/documents/extract` | Name, hospital, amount of one document |
+| `POST /v1/documents/handwriting` | A handwritten prescription (needs the extra models) |
+| `GET /v1/cases/{campaign_id}/graph` | Links around a campaign, for a drawing |
+
+**Do not build on `/v2/*`, `openapi-v0.2.0.yaml`, the Postman collection, `backend/spring-boot-gateway/` or `frontend/web-portal/`.** They describe requests that the service does not understand. Until version 0.3.0 a whole campaign sent to `/v2/triage/monce-tri` was answered with `AUTO_APPROVE` without being read; now it is refused with 422.
+
+## 5. How good is it?
+
+Measured on 10,000 generated campaigns, because no labelled Bangladeshi fraud data exists. **Its quality on real appeals is unknown.**
+
+- At 5% false alarms it finds 66.8% of the faulty campaigns (the scorer of version 0.2: 38.1%).
+- Links between campaigns: macro F1 0.902 (hand-written rules: 0.821).
+- The score is not the probability of fraud.
