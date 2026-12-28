@@ -101,7 +101,7 @@ def test_a_copied_appeal_always_goes_to_a_person():
 
 
 def test_a_copy_that_the_model_reports_keeps_its_level_and_link():
-    r = copy_of(campaign("old"), diagnosis="Chronic Kidney Disease")
+    r = copy_of(campaign("old"), diagnosis="Chronic Kidney Disease", source="facebook")
     assert r.risk_level.value == "high_concern"
     assert [m.relation for m in r.case_matches] == ["payment_redirect"]
 
@@ -140,7 +140,8 @@ def test_erased_and_corrected_campaigns_leave_nothing_behind(url):
     a.analyze(campaign("y", "Nasrin Akter", "01711000001"))
     a.analyze(campaign("x", "Kamal Hossain", "01811000009"))  # sent again with other data
     assert a.registry.cases["x"].fields.patient_name == "Kamal Hossain"
-    assert not a.analyze(campaign("z", "Salma Khatun", "01711000001"), register=False).case_matches[1:]
+    z = a.analyze(campaign("z", "Salma Khatun", "01711000001", text="আমার বোনের জন্য দোয়া চাই"), register=False)
+    assert [m.campaign_id for m in z.case_matches] == ["y"]
     assert a.erase("x") and not a.erase("x")
     a.erase("y")
     for now in (a, Analyzer(store=CaseStore(url))):
