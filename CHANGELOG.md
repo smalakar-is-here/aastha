@@ -6,8 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.0] - not released yet
+
 ### Added
+- **Background analysis:** `POST /v1/jobs` answers at once, `GET /v1/jobs` gives the result. The queue survives a restart, is shared by all instances, and holds the campaigns encrypted. A newer version of a campaign replaces the waiting one.
+- **Module for the Spring Boot backend:** sends campaigns, repeats after failures, stores results in its own table, and gives them to verifiers and auditors only. The team writes one class, `CampaignEvidence`.
+- **Panel for the verifier page**, in English and Bangla, with the question "What did you find out?".
+- **Decisions of the verifiers:** `POST /v1/cases/{id}/decision`, and `GET /v1/decisions` as data for later training, without IDs and names.
+- **Quality report and alarms:** `GET /v1/quality`, and Prometheus with `docker compose --profile monitoring up -d`.
+- **Test on real appeals** (`ml/pilot/`): sheets without names for two reviewers who do not see the answers of the service, and a report with uncertainties.
 - `AASTHA_HTTP_PORT` and `AASTHA_HTTPS_PORT` for the compose file, if ports 80 and 443 are taken.
+
+### Changed
+- `integration/frontend/mlAnalysis.ts` is now `frontend/src/types/mlAnalysis.ts`.
+- Erasing a campaign also erases its waiting jobs, its result and the decision about it.
+
+The models, rules and scores are those of 0.5.0.
 
 ### Fixed
 - The backup container did not start when the repository was cloned on Windows, because Git changed the line endings of `ml/scripts/backup.sh`. For 0.5.0 use the package on the release page, or clone `main` again.

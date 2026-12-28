@@ -19,7 +19,7 @@ docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-sec
 
 After 1 to 3 minutes open http://localhost:8000/docs (all requests) or http://localhost:8000/demo (try it with [sample files](ml/src/aastha_ml/demo/samples/README.md)).
 
-- **Connecting the website:** follow [integration/ML_INTEGRATION_GUIDE.md](integration/ML_INTEGRATION_GUIDE.md) (Java client, TypeScript types, real examples).
+- **Connecting the website:** follow [integration/ML_INTEGRATION_GUIDE.md](integration/ML_INTEGRATION_GUIDE.md) (module for Spring Boot, panel for the verifier page, real examples).
 - **With PostgreSQL, API key, daily backup and HTTPS:** `cd ml && cp .env.example .env`, fill in the secrets, then `docker compose pull && docker compose up -d`.
 - **Bangla names and handwriting:** these two models are extra files (about 800 MB, Git LFS). The guide shows how to add them. Without them the service runs and says so in `/health`.
 
@@ -28,8 +28,8 @@ After 1 to 3 minutes open http://localhost:8000/docs (all requests) or http://lo
 | Part | Status |
 |---|---|
 | [ml/](ml/) | **ML service 0.6.0, published and tested.** What changed: [CHANGELOG.md](CHANGELOG.md) |
-| [integration/](integration/) | Guide, examples, TypeScript types and checks for connecting the service |
-| [backend/src/](backend/src/), [frontend/src/](frontend/src/) | Copy of the team's website (Spring Boot, Next.js) from [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha), plus the Java client for the ML service. The website does not call the service yet |
+| [integration/](integration/) | Guide, examples and checks for connecting the service |
+| [backend/src/](backend/src/), [frontend/src/](frontend/src/) | Copy of the team's website (Spring Boot, Next.js) from [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha), plus the connection to the ML service: [background module](backend/src/main/java/com/aastha/backend/ml/) and [panel for the verifier](frontend/src/components/verifier/MlAnalysisPanel.tsx), both tested. Still missing in the website: campaigns in the backend, and one small class that hands them over (guide, section 2) |
 | [blockchain/](blockchain/) | Solidity contract for payments in milestones, with tests. Not deployed on a public network by this repository |
 | [docs/](docs/) | [Project brief](docs/project-brief.md), requirements and design of 0.2.0, [demo page](docs/demo/aastha_v020_live_dashboard.html) |
 | [backend/spring-boot-gateway/](backend/spring-boot-gateway/), [frontend/web-portal/](frontend/web-portal/), [mobile/](mobile/), [infra/](infra/), [database/](database/) | **Prototypes of 0.2.0. Do not build on them:** they do not fit the current service and website |
@@ -48,10 +48,10 @@ The first three come from 10,000 **generated** campaigns, because no labelled Ba
 
 ## Before real use
 
-- Test it on 50 to 100 real appeals without personal details.
+- Test it on 50 to 100 real appeals. The kit for this is ready: [ml/pilot/](ml/pilot/README.md).
 - Have someone outside the team test its security.
 - Let a verifier decide every case, also those with `low_concern`.
 
 ## Development
 
-Python 3.11 or 3.12: `cd ml && pip install -e ".[dev,serve]" && pytest -q`. Every push runs the tests with PostgreSQL, the Docker image with two instances, a restore of a backup, the Java client and a scan for known vulnerabilities. Status and decisions: [ml/STATE.md](ml/STATE.md).
+Python 3.11 or 3.12: `cd ml && pip install -e ".[dev,serve]" && pytest -q`. Every push runs the tests with PostgreSQL, the Docker image with two instances, a restore of a backup and a restart during an analysis, the backend module with PostgreSQL and the ML service, the panel in a browser, and a scan for known vulnerabilities. Status and decisions: [ml/STATE.md](ml/STATE.md).
