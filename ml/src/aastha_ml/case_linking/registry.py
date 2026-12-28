@@ -30,6 +30,7 @@ from ..common.text import normalize
 from ..vision.reuse import HAMMING_REUSE, HASH_SIZE
 
 COPY, COPY_LENGTH = 97, 80  # a copied appeal: 97% the same words; shorter texts must be identical
+SAME_NAME = 0.75  # two names at least this similar count as the same (as in risk/scorer.py)
 TEXT_DUP = 0.92  # appeals are templated; only near-verbatim copies count as re-posts
 HASH_BITS = HASH_SIZE * HASH_SIZE
 RELATIONS = ["none", "same_case_consistent", "document_reuse", "payment_shared", "payment_redirect", "similar_text"]
@@ -153,7 +154,7 @@ class CaseRegistry:
         return c
 
     def copies(self, rec: CaseRecord) -> list[str]:
-        """Campaigns with (nearly) the same words that are not known to have the same payment number.
+        """Campaigns with (nearly) the same words but another payment number, or for another patient if a number is missing.
 
         Numbers and punctuation do not count. At 92% instead of 97% a third of the honest generated campaigns had such a "copy".
         """
@@ -163,7 +164,14 @@ class CaseRegistry:
         same = set(self._by_text.get(key, ()))
         if len(key) >= COPY_LENGTH:
             same |= {cid for _, _, cid in process.extract(key, self._texts, scorer=fuzz.ratio, score_cutoff=COPY, limit=None)}
-        return sorted(i for i in same if i != rec.campaign_id and not (pay and self.cases[i].fields.phone_hmac == pay))
+        return sorted(i for i in same if i != rec.campaign_id and self._is_copy(rec, self.cases[i]))
+
+    @staticmethod
+    def _is_copy(a: CaseRecord, b: CaseRecord) -> bool:
+        if a.fields.phone_hmac and b.fields.phone_hmac:
+            return a.fields.phone_hmac != b.fields.phone_hmac
+        # without both numbers nobody can say that the number was changed: the same patient again is no warning
+        return name_similarity(a.fields.patient_name, b.fields.patient_name) < SAME_NAME
 
     def classify(self, f: dict[str, float]) -> tuple[str, float, list[str]] | None:
         return self.matcher.classify(f) if self.matcher else classify_pair(f)
