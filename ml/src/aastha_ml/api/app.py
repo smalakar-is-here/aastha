@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, HTTPException, Request, Security
+from fastapi.responses import JSONResponse, Response
+from fastapi.security import APIKeyHeader
 
 from .. import __version__
 from ..case_linking.matcher import PAYMENT_REDIRECT_MIN_PROB, evaluate_snr_gate
+from ..case_linking.store import StorageError, open_store
 from ..common.schemas import (
     AnalysisResult,
     CampaignIn,
@@ -27,24 +29,29 @@ from ..common.schemas import (
 )
 from ..document_ai import handwriting, ocr
 from ..document_ai.cw_alg import ConfusionWeightedLexiconGate
-from ..document_ai.extract import extract_fields
+from ..document_ai.pages import read_file
 from ..nlp import ner
-from ..pipeline import _MATCHER, Analyzer
+from ..pipeline import _MATCHER, Analyzer, document_result
 from ..risk.monce_tri import (
     POSITIVE_FEATURES,
     AttestationGuard,
     MonceTriScorer,
     MondrianConformalTriage,
 )
-from ..vision.reuse import UnreadableImage, decode_image, phash
+from ..vision.reuse import UnreadableImage, decode_image
+from .guard import Guard, load_settings
 
+settings = load_settings()
 app = FastAPI(
     title="Aastha ML Service",
     version=__version__,
     description="AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). "
     "Outputs are review signals; humans make final decisions.",
+    # only for the "Authorize" button of /docs; guard.py checks the key
+    dependencies=[Security(APIKeyHeader(name="X-API-Key", auto_error=False))],
 )
-analyzer = Analyzer()
+app.add_middleware(Guard, settings=settings)
+analyzer = Analyzer(store=open_store(os.environ.get("AASTHA_DATABASE_URL")))
 monce_tri_scorer = MonceTriScorer()
 attestation_guard = AttestationGuard()
 mondrian_triage = MondrianConformalTriage(alpha=0.03)
@@ -56,12 +63,20 @@ def unreadable_image(_: Request, e: UnreadableImage) -> JSONResponse:
     return JSONResponse({"detail": str(e)}, status_code=422)
 
 
+@app.exception_handler(StorageError)
+def no_database(_: Request, e: StorageError) -> JSONResponse:
+    return JSONResponse({"detail": f"{e}; the campaign was not saved, send it again later"}, status_code=503)
+
+
 # ---------- v0.1.0 endpoints (100% backwards-compatible) ----------
 @app.get("/health")
 def health() -> dict:
+    store = analyzer.store
     return {
-        "status": "ok",
+        "status": "ok" if store is None or store.ok() else "database_unavailable",
         "version": __version__,
+        "storage": store.kind if store else "memory",
+        "api_key_required": bool(settings.keys),
         "cases_registered": len(analyzer.registry.cases),
         "ocr": ocr.BACKEND,
         "ocr_available": ocr.ocr_available(),
@@ -89,25 +104,13 @@ def analyze_external(c: CampaignIn) -> AnalysisResult:
 
 @app.post("/v1/documents/extract", response_model=DocumentResult)
 def extract_document(d: DocumentIn) -> DocumentResult:
-    """Fields from one document. Send `text`, or `image_b64` to run OCR (Bangla + English)."""
-    text, conf, h = d.text, None, None
-    if d.image_b64:
-        img = decode_image(d.image_b64)
-        h = phash(img)
-        if not text:
-            try:
-                text, conf = ocr.ocr_image(img)
-            except RuntimeError as e:
-                raise HTTPException(503, str(e)) from e
-    if not text:
-        raise HTTPException(422, "Send 'text' or 'image_b64'.")
-    return DocumentResult(
-        doc_id=d.doc_id,
-        doc_type=d.doc_type,
-        fields=extract_fields(text),
-        phash=h,
-        ocr_confidence=conf,
-    )
+    """Fields from one document. Send `text`, or a picture or PDF in `image_b64` to run OCR (Bangla + English)."""
+    file = read_file(d.image_b64, d.text) if d.image_b64 else None
+    if file and file.ocr_error:
+        raise HTTPException(503, file.ocr_error)
+    if not (file.text if file else d.text):
+        raise HTTPException(422, "No text was found in the file." if file else "Send 'text' or 'image_b64'.")
+    return document_result(d, file)
 
 
 @app.post("/v1/documents/handwriting", response_model=HandwritingResult)
@@ -124,9 +127,17 @@ def read_handwriting(d: HandwritingIn) -> HandwritingResult:
 
 @app.get("/v1/cases/{campaign_id}/graph")
 def case_graph(campaign_id: str, radius: int = 2) -> dict:
-    if campaign_id not in analyzer.registry.cases:
+    with analyzer.lock:
+        if campaign_id not in analyzer.registry.cases:
+            raise HTTPException(404, "unknown campaign")
+        return analyzer.registry.subgraph(campaign_id, radius)
+
+
+@app.delete("/v1/cases/{campaign_id}", status_code=204, response_class=Response)
+def erase_case(campaign_id: str) -> None:
+    """Forget a campaign, for example when its owner asks for the erasure of their data."""
+    if not analyzer.erase(campaign_id):
         raise HTTPException(404, "unknown campaign")
-    return analyzer.registry.subgraph(campaign_id, radius)
 
 
 # ---------- v0.2.0 SOTA endpoints ----------
@@ -240,7 +251,8 @@ def health_sota() -> SotaHealthResponse:
     )
 
 
-if os.environ.get("AASTHA_DEMO", "0") == "1":  # Gradio UI at /demo (needs the `demo` extra)
+# Gradio UI at /demo (needs the `demo` extra). It cannot send a key, so a protected service has no demo.
+if os.environ.get("AASTHA_DEMO", "0") == "1" and not settings.keys:
     import gradio as gr
 
     from ..demo.app import demo as _demo

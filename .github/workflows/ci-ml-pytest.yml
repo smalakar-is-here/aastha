@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "release/**"
     paths:
       - "ml/**"
       - ".github/workflows/ci-ml-pytest.yml"
@@ -52,6 +53,13 @@ jobs:
   pytest-and-monotonicity:
     name: Pytest v0.2.0 SOTA Engine & Monotonicity Fuzz
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -69,6 +77,8 @@ jobs:
 
       - name: Run the whole pytest suite
         working-directory: ml
+        env:
+          AASTHA_TEST_POSTGRES_URL: postgresql://postgres:ci-only@localhost:5432/postgres
         run: |
           # tests/test_models.py needs the large model files (Git LFS) and torch
           pytest -v --tb=short --ignore=tests/test_models.py --junitxml=pytest-v020-results.xml
