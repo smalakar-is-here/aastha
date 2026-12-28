@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Tests the ML service on real appeals. Two people judge them without knowing the answer of the service. Python only, no packages.
 
     python pilot.py template                      writes appeals.csv, to be filled in (see README.md)

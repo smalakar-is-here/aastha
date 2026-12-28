@@ -133,7 +133,8 @@ class MlAnalysisServiceTest {
         web.perform(get("/api/v1/campaigns/e2e-1/analysis").with(VERIFIER)).andExpect(jsonPath("$.state").value("NONE"));
         service.work();
         assertTrue(analyses.findById("e2e-1").isEmpty());
-        assertEquals(404, ml.get().uri("/v1/cases/e2e-1/graph").exchange((request, answer) -> answer.getStatusCode().value()));
+        int status = ml.get().uri("/v1/cases/e2e-1/graph").exchange((request, answer) -> answer.getStatusCode().value());
+        assertEquals(404, status);
     }
 
     @Test

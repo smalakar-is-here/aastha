@@ -188,7 +188,7 @@ export default function MlAnalysisPanel({ campaignId, token, titleOf }: Props) {
 
         {(view?.state === "WAITING" || view?.state === "RUNNING") && (
           <p className="mt-2 flex items-center gap-2 text-xs text-slate-600">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+            <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden />
             The documents are being checked. You can already start your review.
           </p>
         )}

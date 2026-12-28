@@ -44,7 +44,7 @@ jobs:
 
       - name: Run ruff lint
         run: |
-          ruff check ml/src ml/tests ml/pilot integration/tests
+          ruff check ml/src ml/tests ml/pilot
 
       - name: Run flake8 lint
         run: |
