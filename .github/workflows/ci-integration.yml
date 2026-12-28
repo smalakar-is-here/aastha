@@ -2,8 +2,8 @@ name: CI — ML service with the backend's Java client
 
 on:
   push:
-    branches: [main]
-    paths: ["ml/src/**", "ml/pyproject.toml", "backend/src/**", "backend/pom.xml", "integration/**", ".github/workflows/ci-integration.yml"]
+    branches: [main, "release/**"]
+    paths: ["ml/**", "backend/src/**", "backend/pom.xml", "integration/**", ".github/workflows/ci-integration.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -42,3 +42,56 @@ jobs:
       - name: Service log
         if: failure()
         run: cat service.log
+
+  image:
+    name: Docker image with PostgreSQL, API key and OCR, before and after a restart
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE: docker compose -f ml/docker-compose.yml
+      URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4   # without Git LFS: the service must also start without the large models
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Secrets for this run
+        run: |
+          KEY=$(openssl rand -hex 24)
+          echo "::add-mask::$KEY"
+          echo "KEY=$KEY" >> "$GITHUB_ENV"
+          printf 'AASTHA_API_KEYS=%s\nAASTHA_HMAC_KEY=%s\nAASTHA_DB_PASSWORD=%s\n' "$KEY" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > ml/.env
+      - run: $COMPOSE up -d --build
+      - name: Check it like the backend does
+        run: python3 integration/tests/check_ml_service.py $URL --key "$KEY" --keep --save integration/examples
+      - name: Java client with API key and PDF
+        working-directory: backend
+        run: AASTHA_ML_BASE_URL=$URL AASTHA_ML_API_KEY="$KEY" AASTHA_ML_OCR=true sh ./mvnw -B -q test -Dtest=AasthaMlClientTest
+      - name: New containers, same database
+        run: |
+          $COMPOSE down
+          $COMPOSE up -d
+          python3 integration/tests/check_ml_service.py $URL --key "$KEY" --after-restart
+      - name: While the database is down, a campaign is refused and not lost silently
+        run: |
+          $COMPOSE stop db
+          BODY='{"campaign_id":"no-db","text":"help"}'
+          send() { curl -s -o /dev/null -w '%{http_code}' -H "X-API-Key: $KEY" -H 'Content-Type: application/json' -d "$BODY" $URL/v1/analyze/campaign; }
+          test "$(send)" = 503
+          $COMPOSE start db
+          for i in $(seq 30); do code=$(send); test "$code" = 200 && break; sleep 1; done
+          test "$code" = 200
+      - name: Production mode does not start without secrets
+        run: |
+          if docker run --rm -e AASTHA_ENV=production aastha-ml:0.4.0 > log.txt 2>&1; then exit 1; fi
+          grep "AASTHA_ENV=production needs" log.txt
+      - if: always()
+        run: $COMPOSE logs aastha-ml | tail -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examples
+          path: |
+            integration/examples
+            integration/api-contracts/openapi-live.json

@@ -1,6 +1,8 @@
 # Connecting the website to the ML service
 
-For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.3.0.
+For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.4.0 (branch `release/0.4.0`; the published image is still 0.3.0).
+
+**Already connected to 0.3.0?** Requests and answers are the same. Set `aastha.ml.api-key`, copy the Java files again, and drop your own PDF conversion and the resending of campaigns after a restart.
 
 ```
 Next.js  ->  Spring Boot (:8080)  ->  ML service (:8000)
@@ -28,7 +30,29 @@ docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" -e AA
 
 `GET /health` shows what is active. Keep the same `AASTHA_HMAC_KEY` on every start.
 
-To check a freshly started service: `python integration/tests/check_ml_service.py`
+To check a running service: `python integration/tests/check_ml_service.py` (with `--key` if it needs one).
+
+### With database and API key (0.4.0)
+
+```bash
+cd ml
+cp .env.example .env       # fill in the three secrets, each from: openssl rand -hex 24
+docker compose up -d --build
+```
+
+This starts the service and its own PostgreSQL. Campaigns survive a restart, and requests need the header `X-API-Key`.
+
+| Variable | Meaning |
+|---|---|
+| `AASTHA_DATABASE_URL` | `postgresql://user:password@host:5432/name` (not `jdbc:`) or `sqlite:////data/cases.db`. Empty: memory only |
+| `AASTHA_API_KEYS` | One key, or two separated by a comma while you change it. Empty: open to everybody, and only then `/demo` exists |
+| `AASTHA_HMAC_KEY` | Hides payment numbers. The service refuses to start if it does not fit the database |
+| `AASTHA_ENV=production` | Refuses to start without API key and HMAC key |
+| `AASTHA_RATE_PER_MINUTE` | Requests a minute for each key, default 120, then 429 |
+| `AASTHA_MAX_BODY_MB` | Largest request, default 40, then 413. Base64 makes files a third larger |
+| `AASTHA_MAX_PDF_PAGES` | Pages read of each PDF, default 5 |
+
+The service speaks HTTP. If the backend runs on another host, put HTTPS in front of it.
 
 ## 2. Backend
 
@@ -39,6 +63,7 @@ To check a freshly started service: `python integration/tests/check_ml_service.p
    aastha:
      ml:
        base-url: ${ML_SERVICE_URL:http://localhost:8000}
+       api-key: ${ML_SERVICE_API_KEY:}
        read-timeout-seconds: 120
    ```
 
@@ -53,7 +78,7 @@ To check a freshly started service: `python integration/tests/check_ml_service.p
            campaign.getInstitutionName(),
            campaign.getGoalAmountBdt().doubleValue(),
            bkashOrNagadNumber,                                 // or null
-           List.of(DocumentInput.ofImage(doc.getId().toString(), doc.getDocumentType(), pngOrJpgBytes)),
+           List.of(DocumentInput.ofFile(doc.getId().toString(), doc.getDocumentType(), fileBytes)), // PNG, JPG, WebP, PDF
            null);                                              // Base64 photos of the appeal, or null
 
    Optional<AnalysisResult> result = mlClient.analyzeCampaign(input);
@@ -68,9 +93,12 @@ To check a freshly started service: `python integration/tests/check_ml_service.p
 - **The answer is advice.** A verifier decides. Never approve or reject a campaign from `risk_level` alone.
 - **Empty result:** the service was not reachable. Show "not analyzed" and leave the campaign in `PENDING_VERIFICATION`.
 - **Run it in the background** (`@Async`). Reading a scanned page took 29 seconds for the first page on 2 CPU cores, so do not let the fundraiser wait for it.
-- **PDF files are not read.** The upload form accepts PDF, so turn each page into a PNG first (for example with Apache PDFBox). Otherwise the answer contains `DOC_UNREADABLE`.
+- **PDF files are read** (since 0.4.0), the first 5 pages. A longer file gives the signal `DOC_PARTLY_READ`, a damaged or password-protected one `DOC_UNREADABLE`. Photos of the appeal must be pictures. Several long scans can take longer than the 120 seconds the client waits; raise `read-timeout-seconds` if that happens.
 - **Send the payment number when there is one.** Two of the four kinds of links depend on it. `CreateCampaignPayload` has no such field yet.
-- **After a restart the service has forgotten all campaigns.** Send the stored ones again to `/v1/analyze/campaign`, oldest first, before new ones. Sending the same `campaign_id` again is safe.
+- **Send the whole appeal** (title, summary and full story), so that the illness can be read and copies are recognised. An appeal with the same words as another one but a different payment number is never `low_concern` (since 0.4.0).
+- **After a restart** a service with `AASTHA_DATABASE_URL` still knows all campaigns. Without it they are forgotten: send them again, oldest first. Sending the same `campaign_id` again is safe and replaces the old version.
+- **503 means not saved.** The database was not reachable. The client returns an empty result; send the campaign again later.
+- **Erasure:** when a campaign or account is deleted, call `mlClient.eraseCampaign(id)`.
 - Run one instance only: each would remember different campaigns.
 
 ## 3. Frontend
@@ -93,14 +121,17 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 | `AMOUNT_EXCEEDS_EVIDENCE` | More money is asked for than the documents show |
 | `NO_EVIDENCE`, `NO_COST_DOCUMENT` | No document, or none with a cost. **The level can still be `low_concern`**, so show this signal clearly |
 | `DOC_UNREADABLE`, `PHOTO_UNREADABLE` | A file could not be read |
+| `DOC_PARTLY_READ` | Only the first pages of a long PDF were checked |
+| `COPIED_APPEAL` | The same words as another campaign, but another payment number |
 | `document_reuse` | The same document was used for another patient |
 | `payment_shared` | One payment number for different patients |
 | `payment_redirect` | The same patient, but another payment number: possibly a copied appeal |
+| `similar_text` | The same words as the other campaign |
 | `same_case_consistent` | The same patient again, without contradiction. Usually harmless |
 
 ## 4. Examples
 
-[`examples/`](examples/) has real requests and answers of the service: an honest campaign, false claims, a copied appeal with another payment number, a shared payment number, and a PDF. The exact description of all endpoints is [`api-contracts/openapi-live.json`](api-contracts/openapi-live.json), written by the running service.
+[`examples/`](examples/) has real requests and answers of the service: an honest campaign, false claims, a copied appeal with another payment number, a shared payment number, and a damaged PDF. The exact description of all endpoints is [`api-contracts/openapi-live.json`](api-contracts/openapi-live.json), written by the running service.
 
 | Endpoint | Use |
 |---|---|
@@ -109,6 +140,7 @@ Copy [`frontend/mlAnalysis.ts`](frontend/mlAnalysis.ts) to `frontend/src/types/`
 | `POST /v1/documents/extract` | Name, hospital, amount of one document |
 | `POST /v1/documents/handwriting` | A handwritten prescription (needs the extra models) |
 | `GET /v1/cases/{campaign_id}/graph` | Links around a campaign, for a drawing |
+| `DELETE /v1/cases/{campaign_id}` | Forget a campaign |
 
 **Do not build on `/v2/*`, `openapi-v0.2.0.yaml`, the Postman collection, `backend/spring-boot-gateway/` or `frontend/web-portal/`.** They describe requests that the service does not understand. Until version 0.3.0 a whole campaign sent to `/v2/triage/monce-tri` was answered with `AUTO_APPROVE` without being read; now it is refused with 422.
 

@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2
 
 # 1) dependencies (cached layer; only rebuilt when this list changes). CPU torch keeps the image small.
 RUN pip install "pydantic>=2" fastapi uvicorn python-multipart pillow imagehash numpy rapidfuzz networkx \
-        "gradio>=5" "xgboost>=2" scikit-learn pandas && \
+        "gradio>=5" "xgboost>=2" scikit-learn pandas \
+        "pypdfium2>=4.30" "psycopg[binary]>=3.2" && \
     if [ "$OCR" = "easyocr" ]; then \
       pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
       pip install easyocr "transformers>=4.45" sentencepiece && \
@@ -28,7 +29,7 @@ RUN pip install "pydantic>=2" fastapi uvicorn python-multipart pillow imagehash 
 WORKDIR /app
 COPY pyproject.toml MANIFEST.in README.md ./
 COPY src ./src
-RUN pip install --no-deps . && useradd -m aastha && chown -R aastha /opt 2>/dev/null; true
+RUN pip install --no-deps . && useradd -m aastha && mkdir -p /data && chown -R aastha /opt /data 2>/dev/null; true
 
 USER aastha
 EXPOSE 8000

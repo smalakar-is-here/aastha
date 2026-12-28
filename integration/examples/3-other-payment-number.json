@@ -27,7 +27,7 @@
       "amount_bdt": 250000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_f547de8365ca5bf81e687e56"
+      "phone_hmac": "pay_6f7af4ea81620e4507d71ff4"
     },
     "documents": [
       {
@@ -42,7 +42,9 @@
           "phone_hmac": null
         },
         "phash": null,
-        "ocr_confidence": null
+        "ocr_confidence": null,
+        "pages": null,
+        "pages_read": null
       }
     ],
     "signals": [
@@ -88,14 +90,14 @@
       }
     ],
     "model_versions": {
-      "pipeline": "0.3.0",
+      "pipeline": "0.4.0",
       "extractor": "rules+gazetteer-v1",
       "ocr": "easyocr",
       "reuse": "phash256-v1",
       "matcher": "xgb_links_paper_v8",
       "risk": "xgb_monotone_paper_v8",
-      "ner": "banglabert-ner-v1",
-      "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+      "ner": "off",
+      "handwriting": "cw_alg_v3"
     },
     "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
   }

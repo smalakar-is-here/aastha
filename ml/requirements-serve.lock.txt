@@ -147,3 +147,6 @@ webencodings==0.6.1
 websockets==17.4
 wheel==0.48.0
 xgboost-cpu==3.4.1
+psycopg==3.3.11
+psycopg-binary==3.3.11
+pypdfium2==5.16.1
