@@ -1,8 +1,8 @@
 # ML STATE
 
-_Last updated: 2026-12-28 (version 0.3.0: ready for the team's backend; evaluated link and risk models are the default)_
+_Last updated: 2026-12-28 (version 0.4.0: saved campaigns, API key, PDF reading; evaluated link and risk models are the default)_
 
-## Version 0.4.0 (branch `release/0.4.0`, not released)
+## Version 0.4.0 (2026-12-28, current)
 - Added: campaigns saved in PostgreSQL or SQLite, API keys with limits, PDF reading, erasure of a campaign, compose file with database. The risk and link models are those of 0.3.0; the example campaigns get the same scores.
 - Checked on GitHub Actions: test suite with a real PostgreSQL; Docker image with OCR, API key and PostgreSQL, also after replacing the containers and with the database stopped; Java client with a PDF.
 - **Fixed rule `COPIED_APPEAL`:** the same words as another campaign but a different payment number is at least `review_required`. The models alone gave `low_concern` when no illness could be read (link probability 0.79, reported from 0.90); 0.3.0 still does. On the 10 test blocks the scores are unchanged and 1 of 10,000 campaigns changes its level: [results/copied_appeal_rule/](results/copied_appeal_rule/README.md).

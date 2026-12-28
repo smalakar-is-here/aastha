@@ -85,7 +85,7 @@ jobs:
           test "$code" = 200
       - name: Production mode does not start without secrets
         run: |
-          if docker run --rm -e AASTHA_ENV=production aastha-ml:0.4.0 > log.txt 2>&1; then exit 1; fi
+          if docker run --rm -e AASTHA_ENV=production ghcr.io/smalakar-is-here/aastha-ml:0.4.0 > log.txt 2>&1; then exit 1; fi
           grep "AASTHA_ENV=production needs" log.txt
       - if: always()
         run: $COMPOSE logs aastha-ml | tail -60

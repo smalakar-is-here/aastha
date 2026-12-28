@@ -77,5 +77,12 @@ jobs:
       - name: Start the image without logging in
         run: docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=ci-only ghcr.io/smalakar-is-here/aastha-ml:${GITHUB_REF_NAME#v}
       - run: python3 integration/tests/check_ml_service.py http://localhost:8000
+      - name: The published image with PostgreSQL and API key, like in the guide
+        run: |
+          docker rm -f aastha-ml
+          KEY=$(openssl rand -hex 24)
+          printf 'AASTHA_API_KEYS=%s\nAASTHA_HMAC_KEY=%s\nAASTHA_DB_PASSWORD=%s\n' "$KEY" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > ml/.env
+          cd ml && docker compose pull -q && docker compose up -d --no-build
+          python3 ../integration/tests/check_ml_service.py http://localhost:8000 --key "$KEY"
       - if: failure()
-        run: docker logs aastha-ml
+        run: docker logs aastha-ml || docker compose -f ml/docker-compose.yml logs
