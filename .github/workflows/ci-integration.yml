@@ -1,0 +1,44 @@
+name: CI — ML service with the backend's Java client
+
+on:
+  push:
+    branches: [main]
+    paths: ["ml/src/**", "ml/pyproject.toml", "backend/src/**", "backend/pom.xml", "integration/**", ".github/workflows/ci-integration.yml"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Install the ML service (without OCR)
+        run: pip install "./ml[serve]"
+      - name: Start it and check it like the backend does
+        env:
+          AASTHA_OCR_BACKEND: none
+          AASTHA_HMAC_KEY: ci-only
+        run: |
+          nohup uvicorn aastha_ml.api.app:app --port 8000 > service.log 2>&1 &
+          python integration/tests/check_ml_service.py http://localhost:8000
+      - name: Java client against the running service
+        working-directory: backend
+        env:
+          AASTHA_ML_BASE_URL: http://localhost:8000
+        run: sh ./mvnw -B -q test -Dtest=AasthaMlClientTest
+      - name: Service log
+        if: failure()
+        run: cat service.log

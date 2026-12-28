@@ -1,0 +1,963 @@
+{
+  "created": "2026-12-26T10:24:32.925490+00:00",
+  "features": [
+    "hospital_mismatch",
+    "documents_from_two_hospitals",
+    "amount_excess",
+    "amount_flag",
+    "no_cost_document",
+    "name_difference",
+    "name_flag",
+    "diagnosis_mismatch",
+    "p_document_reuse",
+    "n_document_reuse",
+    "p_payment_shared",
+    "n_payment_shared",
+    "p_payment_redirect",
+    "n_payment_redirect"
+  ],
+  "matcher": {
+    "trees": 299,
+    "min_probability": 0.9,
+    "validation": {
+      "same_case_consistent": {
+        "n": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "document_reuse": {
+        "n": 71,
+        "precision": 0.8222222222222222,
+        "recall": 0.5211267605633803,
+        "f1": 0.6379310344827587,
+        "fp": 8
+      },
+      "payment_shared": {
+        "n": 77,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "payment_redirect": {
+        "n": 98,
+        "precision": 0.9591836734693877,
+        "recall": 0.9591836734693877,
+        "f1": 0.9591836734693877,
+        "fp": 4
+      },
+      "macro_f1": 0.8992786769880367
+    },
+    "others": {
+      "earlier_service": {
+        "min_probability": 0.8,
+        "validation": {
+          "same_case_consistent": {
+            "n": 45,
+            "precision": 0.9782608695652174,
+            "recall": 1.0,
+            "f1": 0.989010989010989,
+            "fp": 1
+          },
+          "document_reuse": {
+            "n": 71,
+            "precision": 0.639344262295082,
+            "recall": 0.5492957746478874,
+            "f1": 0.5909090909090909,
+            "fp": 22
+          },
+          "payment_shared": {
+            "n": 77,
+            "precision": 1.0,
+            "recall": 0.987012987012987,
+            "f1": 0.9934640522875817,
+            "fp": 0
+          },
+          "payment_redirect": {
+            "n": 98,
+            "precision": 0.9883720930232558,
+            "recall": 0.8673469387755102,
+            "f1": 0.9239130434782609,
+            "fp": 1
+          },
+          "macro_f1": 0.8743242939214806
+        }
+      },
+      "first_round": {
+        "min_probability": 0.7,
+        "validation": {
+          "same_case_consistent": {
+            "n": 45,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp": 0
+          },
+          "document_reuse": {
+            "n": 71,
+            "precision": 0.6666666666666666,
+            "recall": 0.6197183098591549,
+            "f1": 0.6423357664233577,
+            "fp": 22
+          },
+          "payment_shared": {
+            "n": 77,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp": 0
+          },
+          "payment_redirect": {
+            "n": 98,
+            "precision": 0.9411764705882353,
+            "recall": 0.9795918367346939,
+            "f1": 0.96,
+            "fp": 6
+          },
+          "macro_f1": 0.9005839416058394
+        }
+      }
+    }
+  },
+  "round": 2,
+  "settings": {
+    "logit_mono": {
+      "setting": 0.1,
+      "cv_recall_at_5fpr": {
+        "0.03": 0.5897,
+        "0.1": 0.6063,
+        "0.3": 0.6056,
+        "1.0": 0.603,
+        "3.0": 0.6011,
+        "10.0": 0.6011,
+        "30.0": 0.6011,
+        "100.0": 0.6011
+      }
+    },
+    "logit_free": {
+      "setting": 1.0,
+      "cv_recall_at_5fpr": {
+        "0.03": 0.5847,
+        "0.1": 0.6031,
+        "0.3": 0.6062,
+        "1.0": 0.6063,
+        "3.0": 0.6032,
+        "10.0": 0.5995,
+        "30.0": 0.5975,
+        "100.0": 0.5975
+      }
+    },
+    "spline_mono": {
+      "setting": 100.0,
+      "cv_recall_at_5fpr": {
+        "0.03": 0.6105,
+        "0.1": 0.6126,
+        "0.3": 0.6188,
+        "1.0": 0.6233,
+        "3.0": 0.6296,
+        "10.0": 0.6283,
+        "30.0": 0.6345,
+        "100.0": 0.6395
+      }
+    },
+    "xgb_mono": {
+      "setting": [
+        2,
+        800
+      ],
+      "cv_recall_at_5fpr": {
+        "(2, 100)": 0.648,
+        "(2, 200)": 0.6475,
+        "(2, 400)": 0.6602,
+        "(2, 800)": 0.6641,
+        "(3, 100)": 0.6418,
+        "(3, 200)": 0.6543,
+        "(3, 400)": 0.662,
+        "(3, 800)": 0.6547,
+        "(4, 100)": 0.6357,
+        "(4, 200)": 0.6635,
+        "(4, 400)": 0.6603,
+        "(4, 800)": 0.657,
+        "(5, 100)": 0.6446,
+        "(5, 200)": 0.6614,
+        "(5, 400)": 0.66,
+        "(5, 800)": 0.6521
+      }
+    },
+    "lgbm_mono": {
+      "setting": [
+        2,
+        200
+      ],
+      "cv_recall_at_5fpr": {
+        "(2, 100)": 0.6499,
+        "(2, 200)": 0.6675,
+        "(2, 400)": 0.6493,
+        "(2, 800)": 0.6557,
+        "(3, 100)": 0.6415,
+        "(3, 200)": 0.651,
+        "(3, 400)": 0.651,
+        "(3, 800)": 0.6486,
+        "(4, 100)": 0.6427,
+        "(4, 200)": 0.657,
+        "(4, 400)": 0.6484,
+        "(4, 800)": 0.651,
+        "(5, 100)": 0.6468,
+        "(5, 200)": 0.6616,
+        "(5, 400)": 0.6593,
+        "(5, 800)": 0.6593
+      }
+    },
+    "hgb_mono": {
+      "setting": [
+        3,
+        200
+      ],
+      "cv_recall_at_5fpr": {
+        "(2, 100)": 0.6478,
+        "(2, 200)": 0.6633,
+        "(2, 400)": 0.6582,
+        "(2, 800)": 0.6568,
+        "(3, 100)": 0.6455,
+        "(3, 200)": 0.6668,
+        "(3, 400)": 0.6586,
+        "(3, 800)": 0.6542,
+        "(4, 100)": 0.6399,
+        "(4, 200)": 0.665,
+        "(4, 400)": 0.6533,
+        "(4, 800)": 0.6557,
+        "(5, 100)": 0.6434,
+        "(5, 200)": 0.6588,
+        "(5, 400)": 0.6542,
+        "(5, 800)": 0.6575
+      }
+    },
+    "xgb_free": {
+      "setting": [
+        5,
+        100
+      ],
+      "cv_recall_at_5fpr": {
+        "(2, 100)": 0.644,
+        "(2, 200)": 0.6459,
+        "(2, 400)": 0.6584,
+        "(2, 800)": 0.6535,
+        "(3, 100)": 0.6428,
+        "(3, 200)": 0.6628,
+        "(3, 400)": 0.6555,
+        "(3, 800)": 0.6566,
+        "(4, 100)": 0.6693,
+        "(4, 200)": 0.6737,
+        "(4, 400)": 0.6642,
+        "(4, 800)": 0.6581,
+        "(5, 100)": 0.6799,
+        "(5, 200)": 0.6706,
+        "(5, 400)": 0.6555,
+        "(5, 800)": 0.6445
+      },
+      "cv_without_no_cost_document": 0.6855077583818231
+    }
+  },
+  "stack_weights": {
+    "lgbm": 0.014273396821021274,
+    "xgb": 0.4036832707917942,
+    "hgb": 0.1856881714483093,
+    "logit": 0.0,
+    "spline": 0.3963551609388753
+  },
+  "validation": {
+    "noisy_or": {
+      "recall_at_5fpr": 0.3346691327579121,
+      "recall_at_1fpr": 0.07768187422934648,
+      "auroc": 0.8992029277833491,
+      "auprc": 0.7977698361829264,
+      "cut_f1": 0.47,
+      "cut_5fpr": 0.7750000000000001,
+      "cut_1fpr": 0.9240000000000002,
+      "platt": [
+        0.33188846266473676,
+        0.37449998277360613
+      ]
+    },
+    "shipped_formula": {
+      "recall_at_5fpr": 0.3477731196054254,
+      "recall_at_1fpr": 0.07644882860665844,
+      "auroc": 0.8885192978380739,
+      "auprc": 0.7879620888225451,
+      "cut_f1": 0.2610676691729325,
+      "cut_5fpr": 0.6180000000000001,
+      "cut_1fpr": 0.9510000000000001,
+      "platt": [
+        1.0855524961748328,
+        0.731811705789752
+      ]
+    },
+    "logit_mono": {
+      "recall_at_5fpr": 0.5425400739827374,
+      "recall_at_1fpr": 0.33292231812577067,
+      "auroc": 0.9302515143438775,
+      "auprc": 0.8930251971138017,
+      "cut_f1": 0.2658827156918686,
+      "cut_5fpr": 0.7061458258528718,
+      "cut_1fpr": 0.9346453336048227,
+      "platt": [
+        1.0258261109537392,
+        0.10240623088822338
+      ]
+    },
+    "logit_free": {
+      "recall_at_5fpr": 0.5561035758323057,
+      "recall_at_1fpr": 0.3797780517879161,
+      "auroc": 0.9323805662054241,
+      "auprc": 0.9015168890859702,
+      "cut_f1": 0.5284987443430708,
+      "cut_5fpr": 0.7081214296454691,
+      "cut_1fpr": 0.9403375770444324,
+      "platt": [
+        0.9567679594876873,
+        0.061754694810322454
+      ]
+    },
+    "spline_mono": {
+      "recall_at_5fpr": 0.594327990135635,
+      "recall_at_1fpr": 0.4192355117139334,
+      "auroc": 0.9397798769858101,
+      "auprc": 0.9150514857884845,
+      "cut_f1": 0.6055322631442253,
+      "cut_5fpr": 0.7122997730930174,
+      "cut_1fpr": 0.9560159899227588,
+      "platt": [
+        0.9581405482658492,
+        0.038555943321571196
+      ]
+    },
+    "xgb_mono": {
+      "recall_at_5fpr": 0.6300863131935882,
+      "recall_at_1fpr": 0.4155363748458693,
+      "auroc": 0.9395958016300261,
+      "auprc": 0.9091839764756047,
+      "cut_f1": 0.3926905979189954,
+      "cut_5fpr": 0.7116352915763855,
+      "cut_1fpr": 0.9496442675590515,
+      "platt": [
+        0.9647736909332337,
+        0.07878745613468094
+      ]
+    },
+    "lgbm_mono": {
+      "recall_at_5fpr": 0.6166152897657213,
+      "recall_at_1fpr": 0.4155363748458693,
+      "auroc": 0.934581174120768,
+      "auprc": 0.9000397463579047,
+      "cut_f1": 0.291275393767019,
+      "cut_5fpr": 0.6348014468127438,
+      "cut_1fpr": 0.7649588921413313,
+      "platt": [
+        1.6132621088103198,
+        0.4139575469172377
+      ]
+    },
+    "hgb_mono": {
+      "recall_at_5fpr": 0.6231319358816277,
+      "recall_at_1fpr": 0.4217016029593095,
+      "auroc": 0.9379733458884825,
+      "auprc": 0.9111028745161271,
+      "cut_f1": 0.31284053305403375,
+      "cut_5fpr": 0.6642637200412609,
+      "cut_1fpr": 0.7880768469156473,
+      "platt": [
+        1.3688380735674053,
+        0.27938625068344913
+      ]
+    },
+    "xgb_free": {
+      "recall_at_5fpr": 0.6564118372379778,
+      "recall_at_1fpr": 0.42663378545006164,
+      "auroc": 0.9427292308553852,
+      "auprc": 0.9196648516957897,
+      "cut_f1": 0.332716703414917,
+      "cut_5fpr": 0.6937205791473389,
+      "cut_1fpr": 0.7874042987823486,
+      "platt": [
+        1.2690855286542737,
+        0.2008798962348028
+      ]
+    },
+    "stack_mono": {
+      "recall_at_5fpr": 0.6288532675709001,
+      "recall_at_1fpr": 0.4204685573366215,
+      "auroc": 0.9408418103059384,
+      "auprc": 0.9161758878064723,
+      "cut_f1": 0.5135523714959441,
+      "cut_5fpr": 0.7027855853405048,
+      "cut_1fpr": 0.9078915315094134,
+      "platt": [
+        1.0819934734243142,
+        0.10569483425365282
+      ]
+    },
+    "benign_discount": {
+      "recall_at_5fpr": 0.5992601726263872,
+      "recall_at_1fpr": 0.3526510480887793,
+      "auroc": 0.9412452205222761,
+      "auprc": 0.9119985749700573,
+      "cut_f1": 0.2576949168329252,
+      "cut_5fpr": 0.7104127917942252,
+      "cut_1fpr": 0.9243696224366299,
+      "platt": [
+        1.0775664237377727,
+        0.13303014512452047
+      ]
+    },
+    "checks_only": {
+      "recall_at_5fpr": 0.5967940813810111,
+      "recall_at_1fpr": 0.42722975750102754,
+      "auroc": 0.8150478232959548,
+      "auprc": 0.8071801992812614,
+      "cut_f1": 0.25137435807321307,
+      "cut_5fpr": 0.4244564175605774,
+      "cut_1fpr": 0.8120699524879456,
+      "platt": [
+        0.9998262478811997,
+        0.0934482882160037
+      ]
+    },
+    "links_only": {
+      "recall_at_5fpr": 0.2647040690505549,
+      "recall_at_1fpr": 0.09700369913686806,
+      "auroc": 0.6399413447767711,
+      "auprc": 0.5951135484615356,
+      "cut_f1": 0.22022961655206846,
+      "cut_5fpr": 0.7102099061012268,
+      "cut_1fpr": 0.8565617799758911,
+      "platt": [
+        0.864548209058755,
+        -0.04710216078908369
+      ]
+    },
+    "rules_for_links": {
+      "recall_at_5fpr": 0.6016514003875286,
+      "recall_at_1fpr": 0.4130702836004932,
+      "auroc": 0.9271201592070346,
+      "auprc": 0.8954252389389861,
+      "cut_f1": 0.5502030849456787,
+      "cut_5fpr": 0.6860203742980957,
+      "cut_1fpr": 0.9300084710121155,
+      "platt": [
+        0.9641418966694979,
+        0.08040380676712515
+      ]
+    },
+    "name_by_degree": {
+      "recall_at_5fpr": 0.6263871763255241,
+      "recall_at_1fpr": 0.41676942046855736,
+      "auroc": 0.9403917330979934,
+      "auprc": 0.9101230908895129,
+      "cut_f1": 0.458344651866975,
+      "cut_5fpr": 0.7122066617012024,
+      "cut_1fpr": 0.9456511735916138,
+      "platt": [
+        0.9662291873619533,
+        0.08617998238065944
+      ]
+    },
+    "earlier_service": {
+      "recall_at_5fpr": 0.5326757090012331,
+      "recall_at_1fpr": 0.29839704069050554,
+      "auroc": 0.9204063346811452,
+      "auprc": 0.8745377062482649,
+      "cut_f1": 0.24496367230152424,
+      "cut_5fpr": 0.7376864552497864,
+      "cut_1fpr": 0.9681121706962585,
+      "platt": [
+        0.9095852767256203,
+        0.035231554171687655
+      ]
+    },
+    "first_round": {
+      "recall_at_5fpr": 0.5967940813810111,
+      "recall_at_1fpr": 0.4118372379778052,
+      "auroc": 0.9374382310513865,
+      "auprc": 0.9038841092194755,
+      "cut_f1": 0.3704475417621162,
+      "cut_5fpr": 0.7300184965133667,
+      "cut_1fpr": 0.9499469995498657,
+      "platt": [
+        0.9489603671299621,
+        0.0517931674494198
+      ]
+    }
+  },
+  "best_on_validation": "xgb_mono",
+  "one_standard_error": 0.016952735889967537,
+  "chosen": "xgb_mono",
+  "rule": "simplest monotone scorer within one standard error of the best validation recall at 5% false alarms",
+  "three_way_cutoffs": {
+    "0.05": {
+      "bangla": [
+        0.27180910110473633,
+        0.7054507732391357
+      ],
+      "latin": [
+        0.14854829013347626,
+        0.7468821406364441
+      ]
+    },
+    "0.1": {
+      "bangla": [
+        0.49679145216941833,
+        0.5553103685379028
+      ],
+      "latin": [
+        0.3196353018283844,
+        0.6031811237335205
+      ]
+    }
+  },
+  "comparisons": [
+    [
+      "stack_mono",
+      "xgb_mono"
+    ],
+    [
+      "xgb_mono",
+      "logit_mono"
+    ],
+    [
+      "xgb_mono",
+      "noisy_or"
+    ],
+    [
+      "xgb_mono",
+      "shipped_formula"
+    ],
+    [
+      "xgb_mono",
+      "xgb_free"
+    ],
+    [
+      "xgb_mono",
+      "checks_only"
+    ],
+    [
+      "xgb_mono",
+      "links_only"
+    ],
+    [
+      "xgb_mono",
+      "rules_for_links"
+    ],
+    [
+      "xgb_mono",
+      "earlier_service"
+    ],
+    [
+      "xgb_mono",
+      "first_round"
+    ],
+    [
+      "xgb_mono",
+      "name_by_degree"
+    ]
+  ],
+  "comparison_of_scripts": "share of honest campaigns flagged by the chosen scorer at the validation cut-off for 5% false alarms: Bangla minus Latin appeals, paired t-test over ten test blocks, in the same Holm correction",
+  "ablation_family": "xgb_mono",
+  "primary": "recall at 5% false alarms, paired t-test over ten test blocks, Holm-corrected",
+  "script_sha256": "44073796d1fa0e49e69d87974db9128f749994dd2d825b26d2cf722ba95cf027",
+  "n_validation": 2000,
+  "faulty_validation": 811,
+  "twin_test": {
+    "number of another campaign / shared collector": {
+      "faulty": 304,
+      "honest": 108,
+      "auroc": 0.548017178362573,
+      "p": 0.07960199004975124,
+      "guessing_95": [
+        0.42189530539311243,
+        0.569293169265757
+      ],
+      "single_inputs": {
+        "hospital_mismatch": 0.5085282651072125,
+        "documents_from_two_hospitals": 0.4734405458089669,
+        "amount_excess": 0.4885173001949318,
+        "amount_flag": 0.4932383040935673,
+        "no_cost_document": 0.4816642300194932,
+        "name_difference": 0.5032894736842105,
+        "name_flag": 0.5032894736842105,
+        "diagnosis_mismatch": 0.5003045808966862,
+        "p_document_reuse": 0.48772538986354774,
+        "n_document_reuse": 0.4989948830409357,
+        "p_payment_shared": 0.5059240984405458,
+        "n_payment_shared": 0.4865984405458089,
+        "p_payment_redirect": 0.4773696393762183,
+        "n_payment_redirect": 0.5
+      }
+    },
+    "re-post, other number / family appeals again with a new number": {
+      "faulty": 354,
+      "honest": 68,
+      "auroc": 0.5587750636977954,
+      "p": 0.0845771144278607,
+      "guessing_95": [
+        0.42495586158192084,
+        0.5786994918023707
+      ],
+      "single_inputs": {
+        "hospital_mismatch": 0.5141242937853108,
+        "documents_from_two_hospitals": 0.5166583582585577,
+        "amount_excess": 0.5276669990029911,
+        "amount_flag": 0.5378032568959786,
+        "no_cost_document": 0.43058325024925226,
+        "name_difference": 0.5,
+        "name_flag": 0.5,
+        "diagnosis_mismatch": 0.5110086407444334,
+        "p_document_reuse": 0.5317588899966765,
+        "n_document_reuse": 0.5051096709870389,
+        "p_payment_shared": 0.5111540378863411,
+        "n_payment_shared": 0.5,
+        "p_payment_redirect": 0.5002492522432702,
+        "n_payment_redirect": 0.46531239614489867
+      }
+    },
+    "all pages from another hospital / moved hospital": {
+      "faulty": 188,
+      "honest": 61,
+      "auroc": 0.4829961632368329,
+      "p": 0.5920398009950248,
+      "guessing_95": [
+        0.3929782874084409,
+        0.5973832984536683
+      ],
+      "single_inputs": {
+        "hospital_mismatch": 0.5,
+        "documents_from_two_hospitals": 0.5,
+        "amount_excess": 0.48234216951517267,
+        "amount_flag": 0.5004795953958842,
+        "no_cost_document": 0.5252877572375305,
+        "name_difference": 0.49450645273805366,
+        "name_flag": 0.5026595744680851,
+        "diagnosis_mismatch": 0.5053191489361702,
+        "p_document_reuse": 0.5296913149633764,
+        "n_document_reuse": 0.5,
+        "p_payment_shared": 0.5180938262992675,
+        "n_payment_shared": 0.5,
+        "p_payment_redirect": 0.5491367282874084,
+        "n_payment_redirect": 0.5026595744680851
+      }
+    },
+    "one page from another hospital / older document": {
+      "faulty": 103,
+      "honest": 186,
+      "auroc": 0.5160420363990673,
+      "p": 0.38308457711442784,
+      "guessing_95": [
+        0.41325816891115985,
+        0.5856282840936771
+      ],
+      "single_inputs": {
+        "hospital_mismatch": 0.5,
+        "documents_from_two_hospitals": 0.5,
+        "amount_excess": 0.4745015137279465,
+        "amount_flag": 0.47604134043219537,
+        "no_cost_document": 0.5,
+        "name_difference": 0.5048543689320388,
+        "name_flag": 0.5048543689320388,
+        "diagnosis_mismatch": 0.4967898528030066,
+        "p_document_reuse": 0.5456728259734837,
+        "n_document_reuse": 0.5048543689320388,
+        "p_payment_shared": 0.5487524793819814,
+        "n_payment_shared": 0.5,
+        "p_payment_redirect": 0.5312141142081637,
+        "n_payment_redirect": 0.5
+      }
+    },
+    "other illness / illness worded differently": {
+      "faulty": 290,
+      "honest": 76,
+      "auroc": 0.5857229280096794,
+      "p": 0.03980099502487562,
+      "guessing_95": [
+        0.40927196763460383,
+        0.5889441545674531
+      ],
+      "single_inputs": {
+        "hospital_mismatch": 0.5086206896551724,
+        "documents_from_two_hospitals": 0.5009528130671507,
+        "amount_excess": 0.5258620689655172,
+        "amount_flag": 0.49596188747731396,
+        "no_cost_document": 0.5291742286751361,
+        "name_difference": 0.5017241379310344,
+        "name_flag": 0.5017241379310344,
+        "diagnosis_mismatch": 0.4988656987295826,
+        "p_document_reuse": 0.46941923774954636,
+        "n_document_reuse": 0.4934210526315789,
+        "p_payment_shared": 0.4828039927404719,
+        "n_payment_shared": 0.5,
+        "p_payment_redirect": 0.4931488203266788,
+        "n_payment_redirect": 0.5017241379310344
+      }
+    }
+  },
+  "pair_traces": {
+    "none": {
+      "n": 300051,
+      "name_sim": [
+        0.0,
+        0.349
+      ],
+      "name_vs_other_docs": [
+        0.0,
+        0.305
+      ],
+      "same_hospital": [
+        0.0,
+        0.583
+      ],
+      "same_diagnosis": [
+        0.0,
+        0.832
+      ],
+      "same_payment": [
+        0.0,
+        1.0
+      ],
+      "both_have_payment": [
+        1.0,
+        1.0
+      ],
+      "min_doc_hamming": [
+        48.0,
+        0.081
+      ],
+      "doc_reused": [
+        0.0,
+        0.998
+      ],
+      "text_sim": [
+        0.154,
+        0.008
+      ],
+      "amount_ratio": [
+        0.5,
+        0.002
+      ],
+      "cross_source": [
+        1.0,
+        0.72
+      ],
+      "a_has_docs": [
+        1.0,
+        1.0
+      ]
+    },
+    "same_case_consistent": {
+      "n": 359,
+      "name_sim": [
+        1.0,
+        0.738
+      ],
+      "name_vs_other_docs": [
+        1.0,
+        0.76
+      ],
+      "same_hospital": [
+        1.0,
+        1.0
+      ],
+      "same_diagnosis": [
+        1.0,
+        1.0
+      ],
+      "same_payment": [
+        1.0,
+        1.0
+      ],
+      "both_have_payment": [
+        1.0,
+        1.0
+      ],
+      "min_doc_hamming": [
+        4.0,
+        0.07
+      ],
+      "doc_reused": [
+        0.0,
+        0.501
+      ],
+      "text_sim": [
+        1.0,
+        0.348
+      ],
+      "amount_ratio": [
+        1.0,
+        0.421
+      ],
+      "cross_source": [
+        1.0,
+        0.694
+      ],
+      "a_has_docs": [
+        1.0,
+        1.0
+      ]
+    },
+    "document_reuse": {
+      "n": 448,
+      "name_sim": [
+        0.0,
+        0.455
+      ],
+      "name_vs_other_docs": [
+        0.0,
+        0.379
+      ],
+      "same_hospital": [
+        1.0,
+        0.944
+      ],
+      "same_diagnosis": [
+        1.0,
+        0.98
+      ],
+      "same_payment": [
+        0.0,
+        1.0
+      ],
+      "both_have_payment": [
+        1.0,
+        1.0
+      ],
+      "min_doc_hamming": [
+        12.0,
+        0.076
+      ],
+      "doc_reused": [
+        1.0,
+        0.623
+      ],
+      "text_sim": [
+        0.146,
+        0.011
+      ],
+      "amount_ratio": [
+        1.0,
+        0.1
+      ],
+      "cross_source": [
+        1.0,
+        0.741
+      ],
+      "a_has_docs": [
+        1.0,
+        1.0
+      ]
+    },
+    "payment_shared": {
+      "n": 688,
+      "name_sim": [
+        0.0,
+        0.43
+      ],
+      "name_vs_other_docs": [
+        0.0,
+        0.385
+      ],
+      "same_hospital": [
+        0.0,
+        0.956
+      ],
+      "same_diagnosis": [
+        0.0,
+        0.863
+      ],
+      "same_payment": [
+        1.0,
+        1.0
+      ],
+      "both_have_payment": [
+        1.0,
+        1.0
+      ],
+      "min_doc_hamming": [
+        74.0,
+        0.068
+      ],
+      "doc_reused": [
+        0.0,
+        1.0
+      ],
+      "text_sim": [
+        0.143,
+        0.012
+      ],
+      "amount_ratio": [
+        0.5,
+        0.006
+      ],
+      "cross_source": [
+        1.0,
+        0.709
+      ],
+      "a_has_docs": [
+        1.0,
+        1.0
+      ]
+    },
+    "payment_redirect": {
+      "n": 652,
+      "name_sim": [
+        1.0,
+        0.764
+      ],
+      "name_vs_other_docs": [
+        1.0,
+        0.736
+      ],
+      "same_hospital": [
+        1.0,
+        1.0
+      ],
+      "same_diagnosis": [
+        1.0,
+        1.0
+      ],
+      "same_payment": [
+        0.0,
+        1.0
+      ],
+      "both_have_payment": [
+        1.0,
+        1.0
+      ],
+      "min_doc_hamming": [
+        4.0,
+        0.071
+      ],
+      "doc_reused": [
+        1.0,
+        0.595
+      ],
+      "text_sim": [
+        1.0,
+        0.425
+      ],
+      "amount_ratio": [
+        1.0,
+        0.482
+      ],
+      "cross_source": [
+        1.0,
+        0.718
+      ],
+      "a_has_docs": [
+        1.0,
+        1.0
+      ]
+    },
+    "similar_text": {
+      "n": 0
+    }
+  }
+}

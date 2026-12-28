@@ -18,7 +18,7 @@ from pathlib import Path
 from rapidfuzz import fuzz
 
 from aastha_ml.common.schemas import CampaignIn, RiskLevel
-from aastha_ml.pipeline import MODEL_VERSIONS, Analyzer
+from aastha_ml.pipeline import Analyzer
 from aastha_ml.synth.generator import Generator, write_jsonl
 
 FAULT_TO_SIGNAL = {
@@ -99,7 +99,7 @@ def main() -> None:
                   for lang, cnt in fx.items()}
 
     metrics = {
-        "model_versions": MODEL_VERSIONS, "n_campaigns": len(camps), "seed": a.seed,
+        "model_versions": an.versions, "n_campaigns": len(camps), "seed": a.seed,
         "fault_counts": dict(Counter(f for c in camps for f in c.faults)),
         "clean_campaigns": sum(1 for c in camps if not c.faults),
         "risk_level_counts": dict(Counter(r.risk_level.value for _, r in preds)),
@@ -116,7 +116,7 @@ def main() -> None:
                                 "claim_fields": r.claim_fields.model_dump(), "truth": c.truth},
                                ensure_ascii=False) + "\n")
 
-    lines = [f"# Pipeline evaluation ({MODEL_VERSIONS['extractor']}, {MODEL_VERSIONS['matcher']})", "",
+    lines = [f"# Pipeline evaluation ({an.versions['extractor']}, {an.versions['matcher']}, {an.versions['risk']})", "",
              f"{len(camps)} synthetic campaigns, seed {a.seed}. {metrics['clean_campaigns']} clean.", "",
              "## Triage (faulty campaign -> Review/High)",
              f"precision {triage['precision']} · recall {triage['recall']} · F1 {triage['f1']} · "

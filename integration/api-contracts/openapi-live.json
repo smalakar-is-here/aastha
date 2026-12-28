@@ -1,0 +1,1676 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Aastha ML Service",
+  "description": "AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). Outputs are review signals; humans make final decisions.",
+  "version": "0.3.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/models": {
+   "get": {
+    "summary": "Models",
+    "operationId": "models_v1_models_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Models V1 Models Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/analyze/campaign": {
+   "post": {
+    "summary": "Analyze Campaign",
+    "description": "Analyze a campaign submitted on Aastha and register it for future cross-case linking.",
+    "operationId": "analyze_campaign_v1_analyze_campaign_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CampaignIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalysisResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/analyze/external-post": {
+   "post": {
+    "summary": "Analyze External",
+    "description": "TrustScan: analyze an external (e.g. Facebook) post. Compared against known cases, not stored.",
+    "operationId": "analyze_external_v1_analyze_external_post_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CampaignIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalysisResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/documents/extract": {
+   "post": {
+    "summary": "Extract Document",
+    "description": "Fields from one document. Send `text`, or `image_b64` to run OCR (Bangla + English).",
+    "operationId": "extract_document_v1_documents_extract_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DocumentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/documents/handwriting": {
+   "post": {
+    "summary": "Read Handwriting",
+    "description": "Read a handwritten prescription: a whole page (word boxes + medicine names) or a single word crop.",
+    "operationId": "read_handwriting_v1_documents_handwriting_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HandwritingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HandwritingResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/cases/{campaign_id}/graph": {
+   "get": {
+    "summary": "Case Graph",
+    "operationId": "case_graph_v1_cases__campaign_id__graph_get",
+    "parameters": [
+     {
+      "name": "campaign_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Campaign Id"
+      }
+     },
+     {
+      "name": "radius",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 2,
+       "title": "Radius"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Case Graph V1 Cases  Campaign Id  Graph Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/triage/monce-tri": {
+   "post": {
+    "summary": "Triage Monce Tri",
+    "description": "Run MoNCE-Tri v3 monotonic risk scoring + HMAC Sybil guard + Mondrian 3-way HITL triage.",
+    "operationId": "triage_monce_tri_v2_triage_monce_tri_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MonceTriRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MonceTriResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/handwriting/cw-alg": {
+   "post": {
+    "summary": "Handwriting Cw Alg",
+    "description": "Run CW-ALG v3 confusion-weighted lexicon gate + OOV abstention + 3-way clinical OCR triage.",
+    "operationId": "handwriting_cw_alg_v2_handwriting_cw_alg_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CwAlgRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CwAlgResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/case-linking/snr-gate": {
+   "post": {
+    "summary": "Case Linking Snr Gate",
+    "description": "Run Matcher SNR Gate (`payment_redirect >= 0.994`) with optional `single_t20` fast mode.",
+    "operationId": "case_linking_snr_gate_v2_case_linking_snr_gate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SnrGateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SnrGateResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v2/health/sota": {
+   "get": {
+    "summary": "Health Sota",
+    "description": "Return verified v0.2.0 SOTA benchmark metadata and active defense status.",
+    "operationId": "health_sota_v2_health_sota_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SotaHealthResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AnalysisResult": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "risk_level": {
+      "$ref": "#/components/schemas/RiskLevel"
+     },
+     "risk_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Risk Score"
+     },
+     "claim_fields": {
+      "$ref": "#/components/schemas/ExtractedFields"
+     },
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/DocumentResult"
+      },
+      "type": "array",
+      "title": "Documents"
+     },
+     "signals": {
+      "items": {
+       "$ref": "#/components/schemas/Signal"
+      },
+      "type": "array",
+      "title": "Signals"
+     },
+     "case_matches": {
+      "items": {
+       "$ref": "#/components/schemas/CaseMatch"
+      },
+      "type": "array",
+      "title": "Case Matches"
+     },
+     "model_versions": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Model Versions"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer",
+      "default": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+     }
+    },
+    "type": "object",
+    "required": [
+     "campaign_id",
+     "risk_level",
+     "risk_score",
+     "claim_fields",
+     "documents",
+     "signals",
+     "case_matches",
+     "model_versions"
+    ],
+    "title": "AnalysisResult"
+   },
+   "AttestationPayload": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "linked_campaign_id": {
+      "type": "string",
+      "title": "Linked Campaign Id"
+     },
+     "moderator_id": {
+      "type": "string",
+      "title": "Moderator Id"
+     },
+     "issued_at": {
+      "type": "string",
+      "title": "Issued At"
+     },
+     "nonce": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nonce"
+     },
+     "signature_hex": {
+      "type": "string",
+      "title": "Signature Hex",
+      "description": "HMAC-SHA256 hex digest authenticating this benign link"
+     }
+    },
+    "type": "object",
+    "required": [
+     "campaign_id",
+     "linked_campaign_id",
+     "moderator_id",
+     "issued_at",
+     "signature_hex"
+    ],
+    "title": "AttestationPayload",
+    "description": "Cryptographic/moderator HMAC-SHA256 attestation for verified benign links."
+   },
+   "CampaignIn": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "category": {
+      "$ref": "#/components/schemas/Category",
+      "default": "medical"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source",
+      "description": "aastha | facebook | other platform name",
+      "default": "aastha"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text",
+      "description": "Appeal text (Bangla / English / Banglish)"
+     },
+     "payment_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Payment Number",
+      "description": "bKash/Nagad number; HMAC-ed, never stored raw"
+     },
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/DocumentIn"
+      },
+      "type": "array",
+      "title": "Documents",
+      "default": []
+     },
+     "images": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Images",
+      "description": "Base64 photos attached to the appeal",
+      "default": []
+     },
+     "patient_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Patient Name",
+      "description": "Beneficiary name from the campaign form"
+     },
+     "hospital": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hospital",
+      "description": "Hospital or institution from the campaign form"
+     },
+     "amount_bdt": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount Bdt",
+      "description": "Requested amount (BDT) from the campaign form"
+     },
+     "diagnosis": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diagnosis",
+      "description": "Illness from the campaign form, if it has such a field"
+     }
+    },
+    "type": "object",
+    "required": [
+     "campaign_id",
+     "text"
+    ],
+    "title": "CampaignIn"
+   },
+   "CaseMatch": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "relation": {
+      "type": "string",
+      "title": "Relation",
+      "description": "same_case_consistent | document_reuse | payment_shared | similar_text"
+     },
+     "shared": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Shared",
+      "description": "Facts the two campaigns share (same hospital, payment, document...)",
+      "default": []
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons",
+      "description": "Why the matcher chose this relation (SHAP contributions)",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "campaign_id",
+     "score",
+     "relation"
+    ],
+    "title": "CaseMatch"
+   },
+   "Category": {
+    "type": "string",
+    "enum": [
+     "medical",
+     "disaster",
+     "personal"
+    ],
+    "title": "Category"
+   },
+   "ClinicalOcrTriage": {
+    "type": "string",
+    "enum": [
+     "AUTO_ACCEPT_RX",
+     "PHARMACIST_REVIEW",
+     "REJECT_UNREADABLE"
+    ],
+    "title": "ClinicalOcrTriage"
+   },
+   "CwAlgCandidate": {
+    "properties": {
+     "term": {
+      "type": "string",
+      "title": "Term"
+     },
+     "generic": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Generic"
+     },
+     "weighted_distance": {
+      "type": "number",
+      "title": "Weighted Distance"
+     },
+     "similarity": {
+      "type": "number",
+      "title": "Similarity"
+     }
+    },
+    "type": "object",
+    "required": [
+     "term",
+     "weighted_distance",
+     "similarity"
+    ],
+    "title": "CwAlgCandidate"
+   },
+   "CwAlgRequest": {
+    "properties": {
+     "raw_text": {
+      "type": "string",
+      "title": "Raw Text",
+      "description": "Raw handwritten OCR token or medicine name"
+     },
+     "ocr_confidence": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ocr Confidence",
+      "default": 0.75
+     },
+     "extra_lexicon": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Extra Lexicon",
+      "description": "Optional additional brand names"
+     },
+     "top_k": {
+      "type": "integer",
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Top K",
+      "default": 3
+     }
+    },
+    "type": "object",
+    "required": [
+     "raw_text"
+    ],
+    "title": "CwAlgRequest"
+   },
+   "CwAlgResponse": {
+    "properties": {
+     "raw_text": {
+      "type": "string",
+      "title": "Raw Text"
+     },
+     "resolved_text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolved Text"
+     },
+     "generic_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Generic Name"
+     },
+     "calibrated_confidence": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Calibrated Confidence"
+     },
+     "oov_abstained": {
+      "type": "boolean",
+      "title": "Oov Abstained"
+     },
+     "triage_decision": {
+      "$ref": "#/components/schemas/ClinicalOcrTriage"
+     },
+     "weighted_edit_distance": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weighted Edit Distance"
+     },
+     "candidates": {
+      "items": {
+       "$ref": "#/components/schemas/CwAlgCandidate"
+      },
+      "type": "array",
+      "title": "Candidates"
+     },
+     "engine": {
+      "type": "string",
+      "title": "Engine",
+      "default": "cw_alg_v3"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer",
+      "default": "Handwriting OCR triage is assistive; a pharmacist or reviewer must confirm prescriptions."
+     }
+    },
+    "type": "object",
+    "required": [
+     "raw_text",
+     "calibrated_confidence",
+     "oov_abstained",
+     "triage_decision"
+    ],
+    "title": "CwAlgResponse"
+   },
+   "DocType": {
+    "type": "string",
+    "enum": [
+     "cost_estimate",
+     "diagnostic_report",
+     "invoice",
+     "prescription",
+     "id_document",
+     "other"
+    ],
+    "title": "DocType"
+   },
+   "DocumentIn": {
+    "properties": {
+     "doc_id": {
+      "type": "string",
+      "title": "Doc Id"
+     },
+     "doc_type": {
+      "$ref": "#/components/schemas/DocType",
+      "default": "other"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text",
+      "description": "Pre-extracted text; if absent, OCR runs on image_b64"
+     },
+     "image_b64": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image B64",
+      "description": "Base64 image of the document (png/jpg)"
+     }
+    },
+    "type": "object",
+    "required": [
+     "doc_id"
+    ],
+    "title": "DocumentIn"
+   },
+   "DocumentResult": {
+    "properties": {
+     "doc_id": {
+      "type": "string",
+      "title": "Doc Id"
+     },
+     "doc_type": {
+      "$ref": "#/components/schemas/DocType"
+     },
+     "fields": {
+      "$ref": "#/components/schemas/ExtractedFields"
+     },
+     "phash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phash"
+     },
+     "ocr_confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ocr Confidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "doc_id",
+     "doc_type",
+     "fields"
+    ],
+    "title": "DocumentResult"
+   },
+   "ExtractedFields": {
+    "properties": {
+     "patient_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Patient Name"
+     },
+     "hospital": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hospital"
+     },
+     "amount_bdt": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount Bdt"
+     },
+     "diagnosis": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diagnosis"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "phone_hmac": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone Hmac"
+     }
+    },
+    "type": "object",
+    "title": "ExtractedFields"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HandwritingIn": {
+    "properties": {
+     "doc_id": {
+      "type": "string",
+      "title": "Doc Id"
+     },
+     "image_b64": {
+      "type": "string",
+      "title": "Image B64",
+      "description": "Base64 photo: a whole prescription page or one word crop"
+     },
+     "mode": {
+      "type": "string",
+      "title": "Mode",
+      "description": "auto | page | word | medicine (medicine = crop of one brand name)",
+      "default": "auto"
+     }
+    },
+    "type": "object",
+    "required": [
+     "doc_id",
+     "image_b64"
+    ],
+    "title": "HandwritingIn"
+   },
+   "HandwritingResult": {
+    "properties": {
+     "doc_id": {
+      "type": "string",
+      "title": "Doc Id"
+     },
+     "mode": {
+      "type": "string",
+      "title": "Mode"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text"
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "lexicon_match": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lexicon Match"
+     },
+     "words": {
+      "items": {
+       "$ref": "#/components/schemas/HandwrittenWord"
+      },
+      "type": "array",
+      "title": "Words",
+      "default": []
+     },
+     "medicines": {
+      "items": {
+       "$ref": "#/components/schemas/MedicineCandidate"
+      },
+      "type": "array",
+      "title": "Medicines",
+      "description": "Page mode: brand names the classifier is sure of",
+      "default": []
+     },
+     "medicine_candidates": {
+      "items": {
+       "$ref": "#/components/schemas/MedicineCandidate"
+      },
+      "type": "array",
+      "title": "Medicine Candidates",
+      "description": "Word/medicine mode: top-5 brands",
+      "default": []
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer",
+      "default": "Handwriting reading is approximate; a reviewer must check medicine names."
+     }
+    },
+    "type": "object",
+    "required": [
+     "doc_id",
+     "mode"
+    ],
+    "title": "HandwritingResult"
+   },
+   "HandwrittenWord": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "lexicon_match": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lexicon Match",
+      "description": "Close match in the medicine/word lexicon, if any"
+     },
+     "box": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Box"
+     },
+     "medicine": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MedicineCandidate"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "HandwrittenWord"
+   },
+   "MedicineCandidate": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "generic": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Generic"
+     },
+     "prob": {
+      "type": "number",
+      "title": "Prob"
+     },
+     "box": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Box",
+      "description": "x0, y0, x1, y1 on the page (page mode)"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "prob"
+    ],
+    "title": "MedicineCandidate"
+   },
+   "MonceTriRequest": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "script": {
+      "type": "string",
+      "enum": [
+       "bangla",
+       "latin"
+      ],
+      "title": "Script",
+      "default": "bangla"
+     },
+     "document_reuse_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Document Reuse Score",
+      "default": 0.0
+     },
+     "payment_redirect_prob": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Payment Redirect Prob",
+      "default": 0.0
+     },
+     "payment_shared_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Payment Shared Score",
+      "default": 0.0
+     },
+     "hospital_mismatch_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Hospital Mismatch Score",
+      "default": 0.0
+     },
+     "patient_name_mismatch_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Patient Name Mismatch Score",
+      "default": 0.0
+     },
+     "diagnosis_mismatch_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Diagnosis Mismatch Score",
+      "default": 0.0
+     },
+     "amount_inflation_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Amount Inflation Score",
+      "default": 0.0
+     },
+     "ocr_mismatch_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Ocr Mismatch Score",
+      "default": 0.0
+     },
+     "duplicate_appeal_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Duplicate Appeal Score",
+      "default": 0.0
+     },
+     "no_evidence_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "No Evidence Score",
+      "default": 0.0
+     },
+     "benign_link_strength": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Benign Link Strength",
+      "default": 0.0
+     },
+     "attestation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AttestationPayload"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "signals": {
+      "items": {
+       "$ref": "#/components/schemas/Signal"
+      },
+      "type": "array",
+      "title": "Signals",
+      "description": "Optional v0.1.0 Signal objects to fuse"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "campaign_id"
+    ],
+    "title": "MonceTriRequest",
+    "description": "Input payload for MoNCE-Tri v3 monotonic scoring + Mondrian conformal HITL triage.\n\nTakes ready-made scores only. Unknown fields are refused: a campaign with text and documents sent here used to be\nanswered with AUTO_APPROVE because nothing in it was read. Send campaigns to /v1/analyze/campaign."
+   },
+   "MonceTriResponse": {
+    "properties": {
+     "campaign_id": {
+      "type": "string",
+      "title": "Campaign Id"
+     },
+     "engine": {
+      "type": "string",
+      "title": "Engine",
+      "default": "monce_tri_v3"
+     },
+     "risk_score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Risk Score"
+     },
+     "risk_level": {
+      "$ref": "#/components/schemas/RiskLevel"
+     },
+     "triage_decision": {
+      "$ref": "#/components/schemas/TriageDecision"
+     },
+     "script": {
+      "type": "string",
+      "title": "Script"
+     },
+     "alpha": {
+      "type": "number",
+      "title": "Alpha",
+      "default": 0.03
+     },
+     "conformal_thresholds": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Conformal Thresholds"
+     },
+     "benign_link_attestation_valid": {
+      "type": "boolean",
+      "title": "Benign Link Attestation Valid"
+     },
+     "benign_discount_applied": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Benign Discount Applied",
+      "default": 0.0
+     },
+     "sybil_attack_blocked": {
+      "type": "boolean",
+      "title": "Sybil Attack Blocked",
+      "default": false
+     },
+     "feature_contributions": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Feature Contributions"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer",
+      "default": "AI-assisted MoNCE-Tri v3 triage signal. Final decision is made by an authorized human reviewer."
+     }
+    },
+    "type": "object",
+    "required": [
+     "campaign_id",
+     "risk_score",
+     "risk_level",
+     "triage_decision",
+     "script",
+     "conformal_thresholds",
+     "benign_link_attestation_valid"
+    ],
+    "title": "MonceTriResponse"
+   },
+   "RiskLevel": {
+    "type": "string",
+    "enum": [
+     "low_concern",
+     "review_required",
+     "high_concern"
+    ],
+    "title": "RiskLevel"
+   },
+   "Signal": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code",
+      "description": "Machine code, e.g. HOSPITAL_MISMATCH"
+     },
+     "severity": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Severity"
+     },
+     "message_en": {
+      "type": "string",
+      "title": "Message En"
+     },
+     "message_bn": {
+      "type": "string",
+      "title": "Message Bn"
+     },
+     "evidence": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Evidence",
+      "default": {}
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "severity",
+     "message_en",
+     "message_bn"
+    ],
+    "title": "Signal"
+   },
+   "SnrGateRequest": {
+    "properties": {
+     "pair_features": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Pair Features"
+     },
+     "predicted_relation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Predicted Relation",
+      "description": "Optional pre-computed relation to gate"
+     },
+     "predicted_prob": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Predicted Prob",
+      "description": "Optional pre-computed probability"
+     },
+     "payment_redirect_min_prob": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Payment Redirect Min Prob",
+      "default": 0.994
+     },
+     "fast_mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fast Mode",
+      "description": "Inference mode: None or 'single_t20'",
+      "default": "single_t20"
+     }
+    },
+    "type": "object",
+    "title": "SnrGateRequest"
+   },
+   "SnrGateResponse": {
+    "properties": {
+     "accepted": {
+      "type": "boolean",
+      "title": "Accepted"
+     },
+     "relation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Relation"
+     },
+     "probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Probability",
+      "default": 0.0
+     },
+     "pruned_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pruned Reason"
+     },
+     "payment_redirect_min_prob": {
+      "type": "number",
+      "title": "Payment Redirect Min Prob"
+     },
+     "fast_mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fast Mode"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons"
+     }
+    },
+    "type": "object",
+    "required": [
+     "accepted",
+     "payment_redirect_min_prob"
+    ],
+    "title": "SnrGateResponse"
+   },
+   "SotaHealthResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": "ok"
+     },
+     "service_version": {
+      "type": "string",
+      "title": "Service Version",
+      "default": "0.3.0"
+     },
+     "engines": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Engines"
+     },
+     "active_defenses": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Active Defenses"
+     },
+     "benchmarks": {
+      "additionalProperties": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Benchmarks"
+     }
+    },
+    "type": "object",
+    "required": [
+     "engines",
+     "active_defenses",
+     "benchmarks"
+    ],
+    "title": "SotaHealthResponse"
+   },
+   "TriageDecision": {
+    "type": "string",
+    "enum": [
+     "AUTO_APPROVE",
+     "HUMAN_REVIEW",
+     "AUTO_FLAG"
+    ],
+    "title": "TriageDecision"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

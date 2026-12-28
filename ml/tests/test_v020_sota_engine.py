@@ -261,21 +261,21 @@ def test_matcher_snr_gate_payment_redirect_threshold():
 
 # ---------- (f) FastAPI TestClient End-to-End Tests (/v2/* and /v1/*) ----------
 def test_fastapi_v2_and_v1_endpoints():
-    assert __version__ == "0.2.0"
-    assert app.version == "0.2.0"
+    assert __version__ == "0.3.0"
+    assert app.version == __version__
     client = TestClient(app)
 
     # v0.1.0 backwards-compatible health & models
     r_health = client.get("/health")
     assert r_health.status_code == 200 and r_health.json()["status"] == "ok"
     r_models = client.get("/v1/models")
-    assert r_models.status_code == 200 and r_models.json()["pipeline"] == "0.2.0"
+    assert r_models.status_code == 200 and r_models.json()["pipeline"] == __version__
 
     # GET /v2/health/sota
     r_sota = client.get("/v2/health/sota")
     assert r_sota.status_code == 200
     sota_body = r_sota.json()
-    assert sota_body["service_version"] == "0.2.0"
+    assert sota_body["service_version"] == __version__
     assert sota_body["benchmarks"]["monce_tri_v3"]["monotonicity_violations"] == 0
     assert sota_body["benchmarks"]["case_linking_snr_gate"]["payment_redirect_min_prob"] == 0.994
 

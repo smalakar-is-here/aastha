@@ -41,8 +41,11 @@ def _clean_span(span: str) -> str | None:
 _NAME_PATTERNS = [
     re.compile(r"(?:patient(?:'s)? name|name of patient|patient)\s*[:\-]\s*(?:mr\.?|mrs\.?|ms\.?|md\.?\s)?\s*([A-Za-z][A-Za-z .]{2,40}?)(?=\s*(?:,|\n|age|বয়স|$|\|))", re.I),
     re.compile(r"(?:রোগীর নাম|রোগী)\s*[:\-]\s*([ঀ-৿ ]{2,40}?)(?=\s*(?:,|\n|বয়স|$|\|))"),
-    re.compile(r"(?:(?i:my|amar|amr)\s+(?i:brother|sister|father|mother|son|daughter|husband|wife|friend|vai|bhai|bon|baba|ma|chele|meye))\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3})"),
-    re.compile(r"(?:আমার (?:ভাই|বোন|বাবা|মা|ছেলে|মেয়ে|স্বামী|স্ত্রী))\s+([ঀ-৿]+(?:\s+[ঀ-৿]+){0,2}?)(?=\s*(?:এর|কে|এখন|গুরুতর|,|।))"),
+    # a title ("Md.", "মো.") and initials ("M. A.") may stand before the name
+    re.compile(r"(?:(?i:my|amar|amr)\s+(?i:brother|sister|father|mother|son|daughter|husband|wife|friend|vai|bhai|bon|baba|ma|chele|meye))\s+"
+               r"(?:(?i:md|mohd|mst|mrs|mr|ms|dr)\b\.?\s+)?((?:[A-Z]\.\s*){0,3}[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3})"),
+    re.compile(r"(?:আমার (?:ভাই|বোন|বাবা|মা|ছেলে|মেয়ে|স্বামী|স্ত্রী))\s+"
+               r"(?:(?:মোঃ|মো|মোছাঃ|মোছা|মোসাঃ|মোসা|মিসেস|জনাব|ডাঃ|ডা)\.?\s+)?((?:[ঀ-৿]{1,4}\.\s*){0,3}[ঀ-৿]+(?:\s+[ঀ-৿]+){0,2}?)(?=\s*(?:এর|কে|এখন|গুরুতর|,|।))"),
 ]
 _DATE_RE = re.compile(r"\b(\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}|\d{4}-\d{2}-\d{2})\b")
 
@@ -150,12 +153,39 @@ def _fuzzy_hospital(span: str, threshold: int = 90) -> str | None:
     return None
 
 
+# The name of a hospital often contains an illness ("National Institute of Kidney Diseases", "ক্যান্সার হাসপাতাল"). It says where
+# somebody is treated, not what the person suffers from, so these names are removed before the illness is read.
+_DIAG_SORTED = sorted(_DIAG_ALIASES, key=len, reverse=True)
+_ILLNESS_PLACES = sorted((a for a in _ALL_ALIASES if any(d in a for d in _DIAG_ALIASES)), key=len, reverse=True)
+_ILL_WORD = (r"(?:cancer|kidney|renal|heart|cardiac|cardiovascular|liver|burn|stroke|thalass?a?emia|dialysis|"
+             r"ক্যান্সার|ক্যানসার|কিডনি|হার্ট|হৃদরোগ|লিভার|বার্ন|স্ট্রোক|থ্যালাসেমিয়া|ডায়ালাইসিস)")
+_IN_NAME = (r"(?:[^\S\n]+(?:diseases?|research|urology|plastic|surgery|dialysis|general|specialised|specialized|medical|college|and|&|of|"
+            r"রোগ|গবেষণা|ইউরোলজি|ডায়ালাইসিস|প্লাস্টিক|সার্জারি|জেনারেল|মেডিকেল|কলেজ|ও|এবং))")
+_PLACE_NAME = re.compile(  # names that are not in the list, or misread: "x cancer research and hospital", "institute of kidney x"
+    rf"{_ILL_WORD}{_IN_NAME}{{0,5}}[^\S\n]+(?:hospital|institute|foundation|cent(?:er|re)|clinic|society|হাসপাতাল|ইনস্টিটিউট|ইন্সটিটিউট|ফাউন্ডেশন|সেন্টার|ক্লিনিক|সমিতি)"
+    rf"|(?:institute[^\S\n]+(?:of|for)|(?:cent(?:er|re)|foundation|society)[^\S\n]+for|hospital[^\S\n]+of)[^\S\n]+(?:\w+[^\S\n]+){{0,2}}?{_ILL_WORD}{_IN_NAME}{{0,5}}")
+
+
 def match_diagnosis(text: str) -> str | None:
     low = normalize(text).lower()
-    for alias in sorted(_DIAG_ALIASES, key=len, reverse=True):
+    for alias in _ILLNESS_PLACES:
         if alias in low:
+            low = low.replace(alias, " ; ")
+    low = _PLACE_NAME.sub(" ; ", low)
+    for alias in _DIAG_SORTED:
+        i = low.find(alias)
+        # a short word must stand at the start of a word: "রিং" (ring, a stent) is also the end of "ইঞ্জিনিয়ারিং"
+        while i > 0 and len(alias) <= 4 and (low[i - 1].isalnum() or "ঀ" <= low[i - 1] <= "৿"):
+            i = low.find(alias, i + 1)
+        if i >= 0:
             return _DIAG_ALIASES[alias]
     return None
+
+
+# "আমার বাবা খুব অসুস্থ" (my father is very ill): the words after the relative are not always a name
+_NOT_A_NAME = set("খুব খুবই অনেক ভীষণ অত্যন্ত গুরুতর অসুস্থ অসুস্থতায় হঠাৎ দীর্ঘদিন দীর্ঘ গত বর্তমানে এখন আজ একজন একটি হাসপাতালে "
+                  "ক্যান্সারে ক্যানসারে কিডনি হার্ট হৃদরোগে লিভার স্ট্রোক মারাত্মক মারাত্মকভাবে মৃত্যুর ভর্তি আক্রান্ত".split())
+_NOT_A_NAME_N = {normalize(w) for w in _NOT_A_NAME}
 
 
 def extract_name(text: str) -> str | None:
@@ -163,7 +193,7 @@ def extract_name(text: str) -> str | None:
     low = t.lower()
     for pat in _NAME_PATTERNS:
         m = pat.search(t)
-        if m:
+        if m and m.group(1).split()[:1] and normalize(m.group(1)).split()[0] not in _NOT_A_NAME_N:
             start, end = m.span(1)
             for alias in _HOSP_ALIASES:  # "Rakib Hossain Square Hospital e vorti" -> cut at the hospital
                 if len(alias) >= 4:

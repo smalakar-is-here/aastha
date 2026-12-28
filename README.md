@@ -27,30 +27,26 @@ UIU CSE, Software Engineering Lab, Group 7 (Team Anirban)
 
 | Component | `v0.1.0` (Dec 11) | `v0.2.0` (Dec 14) |
 |---|---|---|
-| **Campaign Risk Scorer** | Hand-set `noisy-or-v0` (F1 `0.971`, Clean FPR `2.7%`, uncalibrated) | **`MoNCE-Tri v3`**: F1 **`0.9820`**, AUROC **`0.9839`**, Brier **`0.0154`**, ECE **`0.0041`**, Clean FPR **`1.20%`**, 10-seed R@1%FPR **`88.06%`**, **`0 / 100,000`** monotonicity violations |
-| **Fairness & Conformal Triage** | Static thresholds (`0.3` / `0.6`) | **`Mondrian 3-Way HITL`** ($\alpha = 3\%$): **`87.9%`** auto-flag recall, **`86.6%`** automation, Bangla FPR **`1.06%`** vs. Latin FPR **`1.43%`** (parity gap **`-0.26 pp`**) |
-| **Case Matcher & Graph Defense** | `xgb-v1` (macro-F1 `0.965`, `30.38 ms` p50) | **`Matcher-XGBoost SNR Gate`** (`payment_redirect >= 0.994`, prunes all 5 clean FP edges / 29 noisy edges), **`Single_T20` + `MonoLogReg`** (**`471.72x`** CPU speedup, `0.0644 ms` p50), **`HMAC Sybil Guard`** |
-| **Handwritten Rx Reader** | `trocr-small-rxhand-v1` (`53.6%` exact, `23.7%` CER) | **`CW-ALG v3` + TrOCR RxHand**: Recurring **`65.96%`** Exact / **`20.57%`** CER / **`6.5%`** OOV corrupt; Cold-Start **`63.88%`** Exact / **`10.4%`** OOV corrupt; 3-Way Selective Triage `AURC = 0.14543` (**`77.48%`** Exact / **`11.79%`** CER at 80% coverage, **`47.29%`** error catch yield) |
+| **Campaign Risk Scorer** | Hand-set `noisy-or-v0`, uncalibrated | **`MoNCE-Tri v3`**: Clean evaluation (10,000 generated campaigns, 10 test blocks): F1 **`0.822`**, AUROC **`0.894`**, false alarms **`11.7%`** at the service cut-off `0.30`; recall **`38.1%`** at 5% false alarms; **`0 / 100,000`** monotonicity violations ([correction](docs/CORRECTIONS_2026-12-26.md)) |
+| **Fairness & Conformal Triage** | Static thresholds (`0.3` / `0.6`) | **`Mondrian 3-Way HITL`** ($\alpha = 3\%$). Earlier recall, automation and parity values are withdrawn. At the cut-off for 5% false alarms the scorer flags `4.7%` of honest Bangla and `4.0%` of honest Latin appeals |
+| **Case Matcher & Graph Defense** | `xgb-v1` (`30.38 ms` p50; macro-F1 `0.965` came from the superseded benchmark, a newly trained matcher reaches `0.902` in the clean evaluation) | **`Matcher-XGBoost SNR Gate`** (`payment_redirect >= 0.994`, prunes all 5 clean FP edges / 29 noisy edges), **`Single_T20` + `MonoLogReg`** (**`471.72x`** CPU speedup, `0.0644 ms` p50), **`HMAC Sybil Guard`** |
+| **Handwritten Rx Reader** | `trocr-small-rxhand-v1` (`53.6%` exact, `23.7%` CER) | **`CW-ALG v3` + TrOCR RxHand**: the word-list rule of the service has no clean test value; the earlier `65.96%`, `63.88%` and `77.48%` are withdrawn. A rule chosen on validation data reaches `59.8%` exact (evaluation only, not in the service) |
 | **API, Dashboard & On-Chain** | FastAPI `/v1/*` + Gradio demo | FastAPI `/v2/*` + [OpenAPI 3.1](integration/api-contracts/openapi-v0.2.0.yaml) + [JSON Schemas](integration/schemas/) + [Solidity Milestone Escrow](blockchain/) + [Live Dashboard](docs/demo/aastha_v020_live_dashboard.html) |
 
 ## Quick Start: Run the ML Service (Teammates)
 
-You need **Docker** and **Git LFS** (`git lfs install` once). Serving weights (~800 MB) are tracked via Git LFS.
+**Connecting the website? Follow [integration/ML_INTEGRATION_GUIDE.md](integration/ML_INTEGRATION_GUIDE.md)** (Java client, TypeScript types, real examples).
 
 ```bash
-git clone https://github.com/smalakar-is-here/aastha.git && cd aastha
-# 1) Pull the prebuilt image from GitHub Releases (v0.2.0, or v0.1.0 for legacy /v1-only setups)
-gh release download v0.2.0 -p "aastha-ml_0.2.0.tar.gz"      # or download from the Releases page
-docker load -i aastha-ml_0.2.0.tar.gz
-# 2) Run the container with models mounted read-only
-docker run -d --name aastha-ml -p 8000:8000 -v "$PWD/ml/models:/models:ro" \
-  -e AASTHA_HMAC_KEY=change-me -e AASTHA_DEMO=1 aastha-ml:0.2.0
+docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=choose-a-long-secret -e AASTHA_DEMO=1 ghcr.io/smalakar-is-here/aastha-ml:0.3.0
 ```
 
-- Wait about a minute, then open **http://localhost:8000/docs** (FastAPI `/v1/*` & `/v2/*` Swagger UI) and **http://localhost:8000/demo** (Gradio demo UI).
+The models for Bangla names and handwriting are extra files in Git LFS (about 800 MB): clone with `git lfs install` done and add `-v "$PWD/ml/models:/models:ro"`.
+
+- Wait 1 to 3 minutes, then open **http://localhost:8000/docs** (FastAPI `/v1/*` & `/v2/*` Swagger UI) and **http://localhost:8000/demo** (Gradio demo UI).
 - Open [docs/demo/aastha_v020_live_dashboard.html](docs/demo/aastha_v020_live_dashboard.html) directly in any browser for the standalone interactive `v0.2.0` verification & escrow dashboard.
 - Run the automated test suite locally or on the VM: `cd ml && pytest -q`.
 - Test files with expected results: the demo's **Test files** tab, or [ml/src/aastha_ml/demo/samples/](ml/src/aastha_ml/demo/samples/README.md).
-- Backend & blockchain integration contracts: [integration/README.md](integration/README.md), [integration/api-contracts/openapi-v0.2.0.yaml](integration/api-contracts/openapi-v0.2.0.yaml), and [integration/schemas/](integration/schemas/).
+- Older `/v2` contracts (not for the website, see the guide): [integration/README.md](integration/README.md), [integration/api-contracts/openapi-v0.2.0.yaml](integration/api-contracts/openapi-v0.2.0.yaml), and [integration/schemas/](integration/schemas/).
 - To build the image yourself instead: `cd ml && docker compose up --build` (requires internet for pip; use `Dockerfile.offline` for air-gapped/firewalled hosts).
 - **Human-in-the-Loop Policy:** Model outputs and Mondrian 3-Way HITL triage labels are review signals for human verifiers; they never auto-reject a campaign on their own.

@@ -1,5 +1,7 @@
 # ML Deliverables for the Team
 
+> **Start here: [ML_INTEGRATION_GUIDE.md](ML_INTEGRATION_GUIDE.md).** The files for `/v2` in this folder do not match the running service.
+
 **Decision (2026-12-09):** the ML runs as a **separate service**. The website and the mobile app never load model files directly.
 
 ```

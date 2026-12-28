@@ -1,5 +1,7 @@
 # Project AASTHA (`v0.2.0 -> v0.3.0-rc1`) — 5-Seat A* Software Engineering Artifact Evaluation & Audit Loop
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 **Evaluation Chair:** SOTA Agent 9 (A* 5-Seat Software Engineering Artifact Evaluation Chair)  
 **Review Protocol:** Modeled on ICSE / FSE / SOSP Artifact Evaluation (ACM Badges: *Artifacts Available*, *Artifacts Evaluated — Functional & Reusable*, *Results Reproduced*)  
 **Target Artifact:** Project AASTHA Release Pack (`v0.2.0` baseline verified on disk -> `v0.3.0-rc1` hardening upgrade)  

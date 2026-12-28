@@ -153,3 +153,28 @@ def main_amount(text: str) -> float | None:
 def find_phones(text: str) -> list[str]:
     t = normalize(text).replace("-", "").replace(" ", "")
     return sorted({"0" + p[-10:] for p in PHONE_RE.findall(t)})
+
+
+# ---------- contact details in stored text ----------
+_D, _GAP = r"[0-9০-৯]", r"[\s\-.()]{0,2}"
+_CONTACTS = re.compile("|".join([
+    r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+",                                                             # e-mail address
+    rf"(?<!{_D})(?:\+?{_GAP}[8৮]{_GAP}[8৮]{_GAP})?[0০]{_GAP}[1১]{_GAP}[3-9৩-৯](?:{_GAP}{_D}){{8}}(?!{_D})",  # mobile number, any spacing
+    rf"(?<!{_D})\+?{_D}{{9,}}(?!{_D})",                                                              # bank account, NID, number without its zero
+    rf"(?<!{_D}){_D}{{3,}}(?:-{_D}{{2,}}){{1,5}}(?!{_D})",                                             # groups joined by hyphens
+    rf"(?:a/?c|acc(?:ount)?|nid|passport|হিসাব|একাউন্ট|অ্যাকাউন্ট|এনআইডি)[^\n\d০-৯]{{0,20}}{_D}(?:[\s\-]?{_D}){{5,}}",  # numbers named as such
+]), re.I)
+
+
+def mask_contacts(text: str) -> str:
+    """The text without telephone, account, and ID numbers and e-mail addresses. Each one becomes "•".
+
+    Case records keep the appeal text only to find re-posts. Amounts, dates, and ages stay readable.
+    """
+    def cover(m: re.Match) -> str:
+        digits = re.sub(r"\D", "", m.group().translate(BN_DIGITS))
+        if "@" not in m.group() and re.fullmatch(r"(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])", digits):
+            return m.group()  # a date such as 2026-12-26
+        return "•" if "@" in m.group() or len(digits) >= 7 else m.group()
+
+    return _CONTACTS.sub(cover, unicodedata.normalize("NFC", text or ""))

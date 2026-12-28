@@ -40,8 +40,9 @@ Each surviving link emits TreeSHAP attribution reasons showing which pair featur
 | `document_reuse` | 85 | 0.859 / 1.000 / 0.924 | 0.857 / 0.988 / 0.918 |
 | `payment_shared` | 71 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
 | `payment_redirect` (pre-SNR gate) | 66 | **0.880** / 1.000 / 0.936 | 0.595 / 1.000 / 0.746 |
-| **macro F1, link relations** | | **0.965** | 0.916 |
+| **macro F1, link relations** (superseded benchmark) | | **0.965** | 0.916 |
 
+- **Correction, 26 December 2026:** the table above comes from the superseded benchmark. In the clean evaluation a newly trained matcher reaches macro F1 `0.902` and the rules `0.821`. Details: [corrections](../../docs/CORRECTIONS_2026-12-26.md).
 - Top features by gain: `doc_reused`, `same_payment`, `a_has_docs`, `min_doc_hamming`, `name_sim`.
 - `similar_text` pairs were absent from the `v0.1.0` test split and remain monitored under `v0.2.0` graph checks.
 

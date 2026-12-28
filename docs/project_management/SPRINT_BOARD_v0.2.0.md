@@ -1,5 +1,7 @@
 # Project AASTHA Sprint Board (`v0.2.0`)
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 ## Completed in `v0.1.0` (Dec 11, 2026)
 - Baseline FastAPI + Gradio service, EasyOCR, BanglaBERT NER, baseline Noisy-OR risk scorer, initial XGBoost matcher, Docker CPU image.
 

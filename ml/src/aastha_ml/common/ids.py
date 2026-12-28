@@ -7,13 +7,22 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import os
 
 _DEV_KEY = "aastha-dev-key-change-me"
 
 
+_warned = False
+
+
 def _key() -> bytes:
-    return os.environ.get("AASTHA_HMAC_KEY", _DEV_KEY).encode()
+    global _warned
+    key = os.environ.get("AASTHA_HMAC_KEY")
+    if not key and not _warned:  # the development key is public, so its pseudonyms can be reversed by trying all numbers
+        logging.getLogger(__name__).warning("AASTHA_HMAC_KEY is not set: payment numbers are pseudonymized with the public development key. Set a secret key before real use.")
+        _warned = True
+    return (key or _DEV_KEY).encode()
 
 
 def hmac_id(value: str, kind: str = "pay") -> str:

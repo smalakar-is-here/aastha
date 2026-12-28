@@ -518,7 +518,7 @@ Implemented in Solidity `^0.8.24` (`blockchain/`) with Hardhat deployment script
 - **Decision:** Adopt `MoNCE-Tri v3` (5-family monotonic inductive stack in `MonceTriScorer`) enforcing non-negative monotonicity constraints on all positive fraud, image-reuse, payment-redirect, and OCR-mismatch features, paired with a strictly capped non-increasing benign-link discount (`<= 0.65`) that activates *only* when cryptographically attested.
 - **Verified Evidence & Consequences:**
   - **Monotonicity Proof:** Achieves **0 / 100,000** monotonicity violations in formal verification and **0 / 10,000** violations in the `v0.2.0` red-team fuzz suite (across fraud, image reuse, payment redirect, and OCR mismatch domains), compared to **20,405 / 100,000** violations in unconstrained LightGBM.
-  - **Predictive & Calibration Quality:** F1 `0.9820`, AUROC `0.9839`, Brier `0.0154`, ECE `0.0041`, and 10-seed Recall@1%FPR `88.06%`.
+  - **Predictive & Calibration Quality:** Clean evaluation of 26 December 2026: F1 `0.822`, AUROC `0.894`, false alarms `11.7%` at the service cut-off, recall `38.1%` at 5% false alarms. Earlier values are withdrawn (`docs/CORRECTIONS_2026-12-26.md`).
   - **Trade-off:** Constraining feature directions slightly narrows hypothesis space on synthetic non-monotonic artifacts, but eliminates an entire class of evasion exploits and makes risk explanations auditable for human moderators.
 
 ### ADR-002: Mondrian Script-Stratified Conformal Triage (`alpha = 3%`)
@@ -526,8 +526,8 @@ Implemented in Solidity `^0.8.24` (`blockchain/`) with Hardhat deployment script
 - **Context:** Bangladesh crowdfunding campaigns are submitted in both **Bangla** and **Latin** (English/Banglish) scripts. A single global threshold or pooled conformal calibrator risks penalizing Bangla-script beneficiaries with disproportionately higher false-positive flagging rates, while manual review of 100% of campaigns collapses during flood surges (1,000 campaigns/day).
 - **Decision:** Implement `MondrianConformalTriage` stratified by `script_type` (`Bangla` vs. `Latin`) at significance level $\alpha = 3\%$, routing every campaign into a 3-way selective HITL decision: `AUTO_APPROVE`, `HUMAN_REVIEW`, or `AUTO_FLAG`.
 - **Verified Evidence & Consequences:**
-  - **Cross-Script Fairness:** Bangla FPR `1.06%` vs. Latin FPR `1.43%` (parity gap `-0.26 pp`), maintaining finite-sample coverage guarantees independently per script.
-  - **Operational Throughput:** Achieves `87.9%` auto-flag recall and `86.6%` automation (`13.4%` HITL escalation). Under a 72-hour, 1,000-campaign/day flood surge with 10 analysts, mean queue wait drops from **113.55 hours to 0.05 hours** while preventing **97.32%** of fraud loss (**BDT 515.62M**).
+  - **Cross-Script Fairness:** The design calibrates each script separately. At the cut-off for 5% false alarms the scorer flags `4.7%` of honest Bangla and `4.0%` of honest Latin appeals; the earlier parity values are withdrawn.
+  - **Operational Throughput:** The recall, automation, queue and loss values of the flood simulation assumed a detector accuracy that did not hold in the clean evaluation. They are withdrawn until the simulation is repeated.
   - **Trade-off:** Requires maintaining separate calibration sets per script stratum (`q_low_by_script`, `q_high_by_script`) and periodic recalibration via the HITL conformal calibrator when campaign distributions shift.
 
 ### ADR-003: HMAC-SHA256 Moderator Attestation (`AttestationGuard`) against Sybil Fake-Benign-Link Attacks
@@ -544,8 +544,8 @@ Implemented in Solidity `^0.8.24` (`blockchain/`) with Hardhat deployment script
 - **Context:** Handwritten Bangladeshi clinical prescriptions exhibit dense cursive character ambiguities (`l/1/I`, `o/0/a`, `n/m/r`, `c/e`, `u/v`, `s/5`, `p/q`, and ligatures such as `rn/m`, `cl/d`, `m1/ml`). Standard forced-decoding lexicon matchers aggressively map unknown/out-of-vocabulary (OOV) or severely illegible tokens onto the nearest known drug name, silently corrupting clinical evidence and masking prescription tampering.
 - **Decision:** Deploy `ConfusionWeightedLexiconGate` (`CW-ALG v3`) combining a 60-pair single-character + 10-ligature + 3-directed OCR confusion cost matrix (`rx_confusion_weights.json`), a curated 75-entry offline Bangladesh essential medicine lexicon (`bd_essential_medicines_v020.json`), Platt-calibrated confidence scoring, an explicit **OOV abstention guard**, and 3-way selective clinical OCR triage (`AUTO_ACCEPT_RX`, `PHARMACIST_REVIEW`, `REJECT_UNREADABLE`).
 - **Verified Evidence & Consequences:**
-  - **Accuracy & OOV Safety:** Achieves `65.96%` Exact match / `20.57%` CER (Platt-calibrated) with only `6.5%` OOV corruption on recurring brands, and `63.88%` Exact / `10.4%` OOV corruption under brand-disjoint cold-start evaluation.
-  - **Selective Clinical Triage:** Achieves `AURC = 0.14543`, reaching `77.48%` Exact accuracy at `80%` coverage with a `47.29%` error catch yield. Offline lexicon validator confirms `18/18` (`100.0%`) Top-1 canonical recovery on representative OCR corruptions (e.g., `Serqe1 -> Sergel`, `L0secti1 -> Losectil`).
+  - **Accuracy & OOV Safety:** The reader alone reads `53.6%` of the test words exactly (CER `23.7%`). The earlier values of the word-list rule were tuned on the test words and are withdrawn.
+  - **Selective Clinical Triage:** Sends uncertain words to a person; no clean test value exists. Offline lexicon validator confirms `18/18` (`100.0%`) Top-1 canonical recovery on representative OCR corruptions (e.g., `Serqe1 -> Sergel`, `L0secti1 -> Losectil`).
   - **Trade-off:** Abstaining on low-confidence/OOV tokens routes ambiguous prescriptions to `PHARMACIST_REVIEW`, trading a modest review load for clinical safety and zero hallucinated drug substitutions.
 
 ### ADR-005: `payment_redirect >= 0.994` SNR Gate + `Single_T20` + `MonoLogReg`
@@ -581,7 +581,7 @@ Aligned with `security/redteam/THREAT_MODEL_STRIDE.md`:
 - **Tampering (Prescriptions & Scores):** Mitigated by `CW-ALG v3` OOV abstention + `MoNCE-Tri v3` zero-violation monotonicity + on-chain `SHA-256` `aiReportHash` anchoring.
 - **Repudiation (Disbursements):** Eliminated via immutable `AasthaMilestoneEscrow.sol` events, verifier quorum approvals, and append-only `monce_tri_evaluations` / `onchain_escrow_campaigns` audit trails.
 - **Information Disclosure (Bangladesh NID & `+880` PII):** Enforced by the Spring Boot PII Redaction Guard, salted SHA-256 NID hashing in PostgreSQL `V1`, and zero-PII on-chain anchoring.
-- **Denial of Service (1,000/day Flood Surges):** Mitigated by `Single_T20` + `MonoLogReg` (`471.72x` speedup), Redis rate limiting, and Mondrian 3-way conformal triage (`86.6%` automation; `113.55 h -> 0.05 h` analyst queue wait).
+- **Denial of Service (1,000/day Flood Surges):** Mitigated by `Single_T20` + `MonoLogReg` (`471.72x` speedup), Redis rate limiting, and Mondrian 3-way conformal triage (effect on the queue not measured with valid accuracy).
 - **Elevation of Privilege:** Enforced via strict smart contract RBAC (`ADMIN_ROLE`, `VERIFIER_QUORUM_ROLE`, `HOSPITAL_ROLE`, `RELAYER_ROLE`) and Spring Boot 3 gateway authorization policies.
 
 ### 7.2 Observability & Deployment Topology

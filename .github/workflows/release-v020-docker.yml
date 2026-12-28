@@ -65,3 +65,17 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: mode=max
           sbom: true
+
+  check-image:
+    name: Run the published image and check it like the website's backend does
+    needs: build-and-push-image
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the image without logging in
+        run: docker run -d --name aastha-ml -p 8000:8000 -e AASTHA_HMAC_KEY=ci-only ghcr.io/smalakar-is-here/aastha-ml:${GITHUB_REF_NAME#v}
+      - run: python3 integration/tests/check_ml_service.py http://localhost:8000
+      - if: failure()
+        run: docker logs aastha-ml

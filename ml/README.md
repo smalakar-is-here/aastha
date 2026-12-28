@@ -26,6 +26,10 @@ docker build -t aastha-ml:slim --build-arg OCR=none . && docker run -p 8000:8000
 - API docs (OpenAPI): http://localhost:8000/docs · health: `/health` · model versions: `/v1/models`
 - Demo UI: http://localhost:8000/demo (synthetic past cases are pre-loaded so linking can be shown)
 - Set `AASTHA_HMAC_KEY` to a real secret outside development; payment numbers are stored only as keyed HMACs.
+- `/v1/analyze/*` uses the link classifier and the monotone XGBoost scorer that were tested in the paper (version 8), the default since
+  28 December 2026. `AASTHA_ENGINE=standard` gives the engine of release 0.2. The format is the same; `/v1/models` shows which engine runs.
+  `/v2/triage/monce-tri`, which the Spring Boot gateway calls, is separate and still uses the fixed-weight formula.
+  Both evaluated models learned from synthetic campaigns only, and their cut-offs differ for Bangla and Latin appeals.
 - Without Docker: `pip install -e ".[ocr,demo,serve]"` then `AASTHA_DEMO=1 uvicorn aastha_ml.api.app:app --port 8000`,
   or the demo alone: `python -m aastha_ml.demo.app` (port 7860).
 

@@ -1,0 +1,61 @@
+{
+  "request": "POST /v1/analyze/campaign",
+  "body": {
+    "campaign_id": "1-honest",
+    "category": "medical",
+    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Rafiqul Islam",
+    "hospital": "Dhaka Medical College Hospital",
+    "amount_bdt": 250000,
+    "payment_number": "01711000001",
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "text": "Dhaka Medical College Hospital\nCOST ESTIMATE\nPatient Name: Rafiqul Islam\nDiagnosis: Chronic Kidney Disease\nTotal: Tk 2,50,000"
+      }
+    ]
+  },
+  "answer": {
+    "campaign_id": "1-honest",
+    "risk_level": "low_concern",
+    "risk_score": 0.025,
+    "claim_fields": {
+      "patient_name": "Rafiqul Islam",
+      "hospital": "Dhaka Medical College Hospital",
+      "amount_bdt": 250000.0,
+      "diagnosis": "chronic kidney disease",
+      "date": null,
+      "phone_hmac": "pay_db0ce98aa531dce46f070ba0"
+    },
+    "documents": [
+      {
+        "doc_id": "doc-1",
+        "doc_type": "cost_estimate",
+        "fields": {
+          "patient_name": "Rafiqul Islam",
+          "hospital": "Dhaka Medical College Hospital",
+          "amount_bdt": 250000.0,
+          "diagnosis": "chronic kidney disease",
+          "date": null,
+          "phone_hmac": null
+        },
+        "phash": null,
+        "ocr_confidence": null
+      }
+    ],
+    "signals": [],
+    "case_matches": [],
+    "model_versions": {
+      "pipeline": "0.3.0",
+      "extractor": "rules+gazetteer-v1",
+      "ocr": "easyocr",
+      "reuse": "phash256-v1",
+      "matcher": "xgb_links_paper_v8",
+      "risk": "xgb_monotone_paper_v8",
+      "ner": "banglabert-ner-v1",
+      "handwriting": "convnext-medcls-v1+trocr-small-rxhand-v1"
+    },
+    "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+  }
+}

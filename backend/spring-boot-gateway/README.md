@@ -1,5 +1,7 @@
 # AASTHA Spring Boot Integration Gateway (`v0.2.0`)
 
+> **Do not use this for the website.** Its `/v2` requests do not match the ML service. Use the client in `backend/src/main/java/com/aastha/backend/ml/` and [the guide](../../integration/ML_INTEGRATION_GUIDE.md).
+
 Spring Boot 3.3 (Java 21, WebFlux) integration gateway for **Project AASTHA** (UIU CSE Software Engineering Lab — Group 7 / Team Anirban).
 
 This service sits between the Next.js / mobile clients and the isolated FastAPI ML v0.2.0 container, providing:

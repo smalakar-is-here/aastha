@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 
+from .. import __version__
 from ..case_linking.matcher import PAYMENT_REDIRECT_MIN_PROB, evaluate_snr_gate
 from ..common.schemas import (
     AnalysisResult,
@@ -27,18 +29,18 @@ from ..document_ai import handwriting, ocr
 from ..document_ai.cw_alg import ConfusionWeightedLexiconGate
 from ..document_ai.extract import extract_fields
 from ..nlp import ner
-from ..pipeline import _MATCHER, MODEL_VERSIONS, Analyzer
+from ..pipeline import _MATCHER, Analyzer
 from ..risk.monce_tri import (
     POSITIVE_FEATURES,
     AttestationGuard,
     MonceTriScorer,
     MondrianConformalTriage,
 )
-from ..vision.reuse import decode_image, phash
+from ..vision.reuse import UnreadableImage, decode_image, phash
 
 app = FastAPI(
     title="Aastha ML Service",
-    version="0.2.0",
+    version=__version__,
     description="AI-assisted verification signals for fundraising campaigns (v0.2.0 SOTA Engine). "
     "Outputs are review signals; humans make final decisions.",
 )
@@ -49,12 +51,17 @@ mondrian_triage = MondrianConformalTriage(alpha=0.03)
 cw_alg_gate = ConfusionWeightedLexiconGate()
 
 
+@app.exception_handler(UnreadableImage)
+def unreadable_image(_: Request, e: UnreadableImage) -> JSONResponse:
+    return JSONResponse({"detail": str(e)}, status_code=422)
+
+
 # ---------- v0.1.0 endpoints (100% backwards-compatible) ----------
 @app.get("/health")
 def health() -> dict:
     return {
         "status": "ok",
-        "version": "0.2.0",
+        "version": __version__,
         "cases_registered": len(analyzer.registry.cases),
         "ocr": ocr.BACKEND,
         "ocr_available": ocr.ocr_available(),
@@ -65,7 +72,7 @@ def health() -> dict:
 
 @app.get("/v1/models")
 def models() -> dict:
-    return MODEL_VERSIONS
+    return analyzer.versions
 
 
 @app.post("/v1/analyze/campaign", response_model=AnalysisResult)
@@ -191,7 +198,7 @@ def health_sota() -> SotaHealthResponse:
     """Return verified v0.2.0 SOTA benchmark metadata and active defense status."""
     return SotaHealthResponse(
         status="ok",
-        service_version="0.2.0",
+        service_version=__version__,
         engines={
             "risk_scorer": monce_tri_scorer.ENGINE_NAME,
             "conformal_triage": "mondrian_conformal_alpha_0.03",
@@ -207,22 +214,21 @@ def health_sota() -> SotaHealthResponse:
         ],
         benchmarks={
             "monce_tri_v3": {
-                "f1": 0.9820,
-                "auroc": 0.9839,
-                "brier": 0.0154,
-                "ece": 0.0041,
-                "recall_at_1pct_fpr_10seed": 0.8806,
+                "f1": 0.822,
+                "auroc": 0.894,
+                "brier": 0.128,
+                "ece": 0.100,
+                "recall_at_5pct_false_alarms": 0.381,
+                "recall_at_1pct_false_alarms": 0.116,
+                "false_alarms_at_cutoff_0_30": 0.117,
                 "monotonicity_violations": 0,
                 "monotonicity_trials": 100000,
                 "conformal_alpha": 0.03,
             },
             "cw_alg_v3": {
-                "exact_match": 0.6596,
-                "cer_platt": 0.2057,
-                "cold_start_exact_r659": 0.6388,
-                "oov_corrupt_rate_r743": 0.104,
-                "selective_triage_aurc": 0.14543,
-                "exact_at_80pct_coverage": 0.7748,
+                # the reader alone; the word-list rule has no clean test value
+                "reader_exact_match": 0.536,
+                "reader_cer": 0.237,
             },
             "case_linking_snr_gate": {
                 "payment_redirect_min_prob": PAYMENT_REDIRECT_MIN_PROB,

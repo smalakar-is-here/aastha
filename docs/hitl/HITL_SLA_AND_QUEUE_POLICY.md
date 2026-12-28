@@ -1,5 +1,7 @@
 # HITL SLA & Surge Queue Policy (`v0.2.0`)
 
+> **Notice, 26 December 2026.** The accuracy, automation and loss values in this document are superseded. They came from a benchmark that leaked the answer, from rules tuned on the test words, or from a simulation built on them. Do not quote them. Current values: [docs/CORRECTIONS_2026-12-26.md](../CORRECTIONS_2026-12-26.md).
+
 ## Verified 72-Hour Flood Surge Benchmark (1,000 Campaigns/Day)
 - **Default Operating Point:** Mondrian Conformal $\alpha = 0.03$ (`3%` target error budget per script stratum).
 - **Automation Rate:** `86.6%` (`AUTO_APPROVE` + `AUTO_FLAG` handled without human queue blocking).
