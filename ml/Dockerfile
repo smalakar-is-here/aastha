@@ -5,7 +5,7 @@
 # Fine-tuned models (NER, handwriting) are mounted at /models (scripts/stage_models.py builds the folder);
 # without them the service runs rules + OCR only and /health reports ner/handwriting as unavailable.
 # API docs: http://localhost:8000/docs   Demo: http://localhost:8000/demo
-FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 ARG OCR=easyocr
 ENV GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
