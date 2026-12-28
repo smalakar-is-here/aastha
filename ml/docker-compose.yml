@@ -1,8 +1,9 @@
-# ML service with its database. Copy .env.example to .env, fill in the three secrets, then:  docker compose up -d --build
+# ML service with its database. Copy .env.example to .env, fill in the three secrets, then:
+#   docker compose pull && docker compose up -d      (or build the image here: docker compose up -d --build)
 services:
   aastha-ml:
     build: .
-    image: aastha-ml:0.4.0
+    image: ghcr.io/smalakar-is-here/aastha-ml:0.4.0
     ports: ["127.0.0.1:8000:8000"]   # reachable from this computer only; the backend on another host needs HTTPS in front
     environment:
       AASTHA_ENV: production
