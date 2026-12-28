@@ -44,7 +44,7 @@ jobs:
         run: cat service.log
 
   image:
-    name: Docker image with PostgreSQL, API key and OCR, before and after a restart
+    name: Docker image with PostgreSQL, two instances, HTTPS, backup, restart
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -63,12 +63,36 @@ jobs:
           echo "::add-mask::$KEY"
           echo "KEY=$KEY" >> "$GITHUB_ENV"
           printf 'AASTHA_API_KEYS=%s\nAASTHA_HMAC_KEY=%s\nAASTHA_DB_PASSWORD=%s\n' "$KEY" "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > ml/.env
-      - run: $COMPOSE up -d --build
+      - run: $COMPOSE --profile https up -d --build
+      - name: Known vulnerabilities in the image that can be fixed
+        run: |
+          trivy() { docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy:/root/.cache aquasec/trivy:0.77.0 image -q --ignore-unfixed "$@" ghcr.io/smalakar-is-here/aastha-ml:0.5.0; }
+          trivy --severity HIGH,CRITICAL
+          trivy --severity CRITICAL --exit-code 1
       - name: Check it like the backend does
         run: python3 integration/tests/check_ml_service.py $URL --key "$KEY" --keep --save integration/examples
       - name: Java client with API key and PDF
         working-directory: backend
         run: AASTHA_ML_BASE_URL=$URL AASTHA_ML_API_KEY="$KEY" AASTHA_ML_OCR=true sh ./mvnw -B -q test -Dtest=AasthaMlClientTest
+      - name: HTTPS, audit log and metrics
+        run: |
+          curl -sfk --retry 10 --retry-all-errors https://localhost/health; echo
+          curl -sf -H "X-API-Key: $KEY" "$URL/v1/audit?limit=3"; echo
+          curl -sf -H "Authorization: Bearer $KEY" $URL/metrics | grep aastha_analyses_total
+          test "$(curl -s -o /dev/null -w '%{http_code}' $URL/v1/audit)$(curl -s -o /dev/null -w '%{http_code}' $URL/metrics)" = 401401
+      - name: Load on two instances with the same database
+        run: |
+          $COMPOSE run -d --name second -p 127.0.0.1:8001:8000 -e AASTHA_RATE_PER_MINUTE=0 aastha-ml
+          $COMPOSE run -d --name third -p 127.0.0.1:8002:8000 -e AASTHA_RATE_PER_MINUTE=0 aastha-ml
+          for p in 8001 8002; do curl -sf --retry 90 --retry-delay 2 --retry-all-errors http://localhost:$p/health > /dev/null; done
+          python3 integration/tests/load_test.py http://localhost:8001 http://localhost:8002 --key "$KEY"
+          docker rm -f second third
+      - name: Restore of a backup
+        run: |
+          FILE=$($COMPOSE exec -T backup sh /backup.sh once | sed -n 's/^saved //p')
+          for id in 1-honest 2-false-claims; do curl -sf -X DELETE -H "X-API-Key: $KEY" $URL/v1/cases/$id; done
+          $COMPOSE stop aastha-ml
+          $COMPOSE exec -T backup sh /backup.sh restore "$FILE"
       - name: New containers, same database
         run: |
           $COMPOSE down
@@ -85,7 +109,7 @@ jobs:
           test "$code" = 200
       - name: Production mode does not start without secrets
         run: |
-          if docker run --rm -e AASTHA_ENV=production ghcr.io/smalakar-is-here/aastha-ml:0.4.0 > log.txt 2>&1; then exit 1; fi
+          if docker run --rm -e AASTHA_ENV=production ghcr.io/smalakar-is-here/aastha-ml:0.5.0 > log.txt 2>&1; then exit 1; fi
           grep "AASTHA_ENV=production needs" log.txt
       - if: always()
         run: $COMPOSE logs aastha-ml | tail -60

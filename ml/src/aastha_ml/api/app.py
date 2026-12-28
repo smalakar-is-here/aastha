@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException, Request, Security
+from fastapi import FastAPI, HTTPException, Query, Request, Security
 from fastapi.responses import JSONResponse, Response
 from fastapi.security import APIKeyHeader
 
@@ -40,6 +40,7 @@ from ..risk.monce_tri import (
 )
 from ..vision.reuse import UnreadableImage, decode_image
 from .guard import Guard, load_settings
+from .observe import ANALYSES, CALLER, CASES, metrics
 
 settings = load_settings()
 app = FastAPI(
@@ -52,6 +53,7 @@ app = FastAPI(
 )
 app.add_middleware(Guard, settings=settings)
 analyzer = Analyzer(store=open_store(os.environ.get("AASTHA_DATABASE_URL")))
+CASES.set_function(lambda: len(analyzer.registry.cases))
 monce_tri_scorer = MonceTriScorer()
 attestation_guard = AttestationGuard()
 mondrian_triage = MondrianConformalTriage(alpha=0.03)
@@ -65,7 +67,7 @@ def unreadable_image(_: Request, e: UnreadableImage) -> JSONResponse:
 
 @app.exception_handler(StorageError)
 def no_database(_: Request, e: StorageError) -> JSONResponse:
-    return JSONResponse({"detail": f"{e}; the campaign was not saved, send it again later"}, status_code=503)
+    return JSONResponse({"detail": f"{e}; nothing was saved, send it again later"}, status_code=503)
 
 
 # ---------- v0.1.0 endpoints (100% backwards-compatible) ----------
@@ -93,13 +95,34 @@ def models() -> dict:
 @app.post("/v1/analyze/campaign", response_model=AnalysisResult)
 def analyze_campaign(c: CampaignIn) -> AnalysisResult:
     """Analyze a campaign submitted on Aastha and register it for future cross-case linking."""
-    return analyzer.analyze(c, register=True)
+    return _analyze(c, register=True)
 
 
 @app.post("/v1/analyze/external-post", response_model=AnalysisResult)
 def analyze_external(c: CampaignIn) -> AnalysisResult:
     """TrustScan: analyze an external (e.g. Facebook) post. Compared against known cases, not stored."""
-    return analyzer.analyze(c, register=False)
+    return _analyze(c, register=False)
+
+
+def _analyze(c: CampaignIn, register: bool) -> AnalysisResult:
+    result = analyzer.analyze(c, register=register, caller=CALLER.get())
+    ANALYSES.labels(result.risk_level.value).inc()
+    return result
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus() -> Response:
+    body, kind = metrics()
+    return Response(body, media_type=kind)
+
+
+@app.get("/v1/audit")
+def audit(campaign_id: str | None = None, limit: int = Query(100, ge=1, le=1000)) -> list[dict]:
+    """Who analyzed or erased which campaign, newest first. Needs a database."""
+    if not analyzer.store:
+        raise HTTPException(404, "without AASTHA_DATABASE_URL there is no audit log")
+    with analyzer.store.exclusive():
+        return analyzer.store.audit(campaign_id, limit)
 
 
 @app.post("/v1/documents/extract", response_model=DocumentResult)
@@ -126,17 +149,17 @@ def read_handwriting(d: HandwritingIn) -> HandwritingResult:
 
 
 @app.get("/v1/cases/{campaign_id}/graph")
-def case_graph(campaign_id: str, radius: int = 2) -> dict:
-    with analyzer.lock:
-        if campaign_id not in analyzer.registry.cases:
-            raise HTTPException(404, "unknown campaign")
-        return analyzer.registry.subgraph(campaign_id, radius)
+def case_graph(campaign_id: str, radius: int = Query(2, ge=1, le=4)) -> dict:
+    graph = analyzer.graph(campaign_id, radius)
+    if graph is None:
+        raise HTTPException(404, "unknown campaign")
+    return graph
 
 
 @app.delete("/v1/cases/{campaign_id}", status_code=204, response_class=Response)
 def erase_case(campaign_id: str) -> None:
     """Forget a campaign, for example when its owner asks for the erasure of their data."""
-    if not analyzer.erase(campaign_id):
+    if not analyzer.erase(campaign_id, caller=CALLER.get()):
         raise HTTPException(404, "unknown campaign")
 
 

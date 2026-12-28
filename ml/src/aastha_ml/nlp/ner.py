@@ -94,7 +94,7 @@ def person_name(ents: list[tuple[str, str]]) -> str | None:
     return (multi or cands)[0]
 
 
-_HOSP_WORD = re.compile(r"হাসপাতাল|মেডিকেল|ক্লিনিক|ইনস্টিটিউট|হেলথ|ডায়াগনস্টিক|hospital|medical|clinic", re.I)
+_HOSP_WORD = re.compile(r"হাসপাতাল|মেডিকেল|ক্লিনিক|ইনস্টিটিউট|হেলথ|ডায়াগনস্টিক|hospital|medical|clinic", re.IGNORECASE)
 
 
 def hospital_names(ents: list[tuple[str, str]]) -> list[str]:

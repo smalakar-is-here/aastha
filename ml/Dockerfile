@@ -5,7 +5,7 @@
 # Fine-tuned models (NER, handwriting) are mounted at /models (scripts/stage_models.py builds the folder);
 # without them the service runs rules + OCR only and /health reports ner/handwriting as unavailable.
 # API docs: http://localhost:8000/docs   Demo: http://localhost:8000/demo
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 ARG OCR=easyocr
 ENV GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
@@ -15,15 +15,12 @@ ENV GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYT
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-# 1) dependencies (cached layer; only rebuilt when this list changes). CPU torch keeps the image small.
-RUN pip install "pydantic>=2" fastapi uvicorn python-multipart pillow imagehash numpy rapidfuzz networkx \
-        "gradio>=5" "xgboost>=2" scikit-learn pandas \
-        "pypdfium2>=4.30" "psycopg[binary]>=3.2" && \
-    if [ "$OCR" = "easyocr" ]; then \
-      pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
-      pip install easyocr "transformers>=4.45" sentencepiece && \
+# 1) dependencies: exact versions with checksums (requirements/README.md); cached until these files change
+COPY requirements/base.txt requirements/ocr.txt /tmp/
+RUN if [ "$OCR" = "easyocr" ]; then \
+      pip install --require-hashes --extra-index-url https://download.pytorch.org/whl/cpu -r /tmp/ocr.txt && \
       python -c "import easyocr; easyocr.Reader(['bn','en'], gpu=False, model_storage_directory='/opt/easyocr/model')"; \
-    fi
+    else pip install --require-hashes -r /tmp/base.txt; fi
 
 # 2) the package itself (fast layer)
 WORKDIR /app
@@ -34,4 +31,4 @@ RUN pip install --no-deps . && useradd -m aastha && mkdir -p /data && chown -R a
 USER aastha
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
-CMD ["uvicorn", "aastha_ml.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "aastha_ml.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

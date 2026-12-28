@@ -26,7 +26,12 @@ from aastha_ml.case_linking.matcher import (
     apply_snr_gate,
     evaluate_snr_gate,
 )
-from aastha_ml.common.schemas import ClinicalOcrTriage, RiskLevel, Signal, TriageDecision
+from aastha_ml.common.schemas import (
+    ClinicalOcrTriage,
+    RiskLevel,
+    Signal,
+    TriageDecision,
+)
 from aastha_ml.document_ai.cw_alg import (
     BD_ESSENTIAL_MEDICINES,
     ConfusionWeightedLexiconGate,
@@ -261,7 +266,7 @@ def test_matcher_snr_gate_payment_redirect_threshold():
 
 # ---------- (f) FastAPI TestClient End-to-End Tests (/v2/* and /v1/*) ----------
 def test_fastapi_v2_and_v1_endpoints():
-    assert __version__ == "0.4.0"
+    assert __version__ == "0.5.0"
     assert app.version == __version__
     client = TestClient(app)
 

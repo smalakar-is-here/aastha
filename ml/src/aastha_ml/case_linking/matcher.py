@@ -9,8 +9,8 @@ Model files (default: aastha_ml/case_linking/models/matcher_xgb.json + .meta.jso
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping
 
 import numpy as np
 

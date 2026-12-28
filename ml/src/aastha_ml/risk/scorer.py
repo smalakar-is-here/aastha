@@ -6,7 +6,14 @@ zero positive monotonicity violations and verified-attestation-only benign-link 
 """
 from __future__ import annotations
 
-from ..common.schemas import CaseMatch, DocumentResult, DocType, ExtractedFields, RiskLevel, Signal
+from ..common.schemas import (
+    CaseMatch,
+    DocType,
+    DocumentResult,
+    ExtractedFields,
+    RiskLevel,
+    Signal,
+)
 from .monce_tri import MonceTriScorer
 
 AMOUNT_TOLERANCE = 0.15  # claim may exceed documented cost by up to 15% (travel, medicine) before flagging
@@ -103,16 +110,23 @@ def linking_signals(matches: list[CaseMatch]) -> list[Signal]:
     return sig
 
 
-def copied_appeal(copies: list[str], matches: list[CaseMatch]) -> tuple[Signal, list[CaseMatch]]:
-    """A fixed rule beside the models: same words, another payment number. Gives the signal and the links not reported yet."""
+def copied_appeal(copies: list[str], matches: list[CaseMatch], numbers_known: bool) -> tuple[Signal, list[CaseMatch]]:
+    """A fixed rule beside the models: same words, not the same payment number. Gives the signal and the links not reported yet."""
     known = {m.campaign_id for m in matches}
     new = [CaseMatch(campaign_id=c, score=1.0, relation="similar_text", shared=["appeal_text"],
-                     reasons=["same words, another payment number"]) for c in copies if c not in known]
+                     reasons=["same words, not the same payment number"]) for c in copies if c not in known]
     more = len(copies) - 1
+    en, bn = (("another payment number", "পেমেন্ট নম্বর ভিন্ন") if numbers_known else
+              ("a payment number is missing", "একটি পেমেন্ট নম্বর নেই"))
     return Signal(code="COPIED_APPEAL", severity=0.6,
-                  message_en=f"The appeal has the same words as campaign {copies[0]}{f' and {more} more' if more else ''}, but another payment number.",
-                  message_bn=f"আবেদনের লেখা ক্যাম্পেইন {copies[0]}{f' ও আরও {more}টির' if more else '-এর'} সাথে হুবহু মিলে যায়, কিন্তু পেমেন্ট নম্বর ভিন্ন।",
+                  message_en=f"The appeal has the same words as campaign {copies[0]}{f' and {more} more' if more else ''}, but {en}.",
+                  message_bn=f"আবেদনের লেখা ক্যাম্পেইন {copies[0]}{f' ও আরও {more}টির' if more else '-এর'} সাথে মিলে যায়, কিন্তু {bn}।",
                   evidence={"campaign_ids": copies}), new
+
+
+def nothing_to_check(docs: list[DocumentResult]) -> bool:
+    """No document, or none in which a name, hospital, amount or illness was found: the claim was not checked at all."""
+    return not any(f.patient_name or f.hospital or f.amount_bdt or f.diagnosis for f in (d.fields for d in docs))
 
 
 def _score_noisy_or(signals: list[Signal]) -> tuple[float, RiskLevel]:

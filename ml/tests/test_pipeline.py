@@ -98,6 +98,7 @@ def test_same_patient_repeat_campaign_not_penalized():
 
 def test_api_roundtrip():
     from fastapi.testclient import TestClient
+
     from aastha_ml.api.app import app
     cl = TestClient(app)
     assert cl.get("/health").json()["status"] == "ok"

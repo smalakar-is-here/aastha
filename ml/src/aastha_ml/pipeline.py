@@ -3,19 +3,34 @@ from __future__ import annotations
 
 import os
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 from . import __version__
 from .case_linking.matcher import load_default as load_matcher
 from .case_linking.registry import CaseRecord, CaseRegistry, pair_features
 from .case_linking.store import CaseStore
-from .common.schemas import AnalysisResult, CampaignIn, DocumentIn, DocumentResult, RiskLevel, Signal
+from .common.schemas import (
+    AnalysisResult,
+    CampaignIn,
+    DocumentIn,
+    DocumentResult,
+    RiskLevel,
+    Signal,
+)
 from .common.text import mask_contacts
 from .document_ai import handwriting as _hw
 from .document_ai import ocr
 from .document_ai.extract import extract_fields, match_diagnosis, match_hospital
 from .document_ai.pages import FileContent, read_file
 from .nlp import ner as _ner
-from .risk.scorer import consistency_signals, copied_appeal, linking_signals, score
+from .risk.scorer import (
+    consistency_signals,
+    copied_appeal,
+    linking_signals,
+    nothing_to_check,
+    score,
+)
 from .vision.reuse import UnreadableImage, decode_image, phash
 
 _MATCHER = load_matcher()
@@ -41,7 +56,7 @@ def document_result(d: DocumentIn, file: FileContent | None) -> DocumentResult:
 class Analyzer:
     """engine: "evaluated" (default), the models tested in paper version 8 (risk/evaluated.py), or "standard", those of release 0.2.
     Without an argument the environment variable AASTHA_ENGINE decides. use_matcher=False (rules only) means "standard".
-    store: the database of the known campaigns, read once here. Without it they are only kept in memory."""
+    store: the database of the known campaigns. Without it they are only kept in memory."""
 
     def __init__(self, registry: CaseRegistry | None = None, use_matcher: bool = True, engine: str | None = None,
                  store: CaseStore | None = None) -> None:
@@ -55,12 +70,10 @@ class Analyzer:
 
             self.engine = EvaluatedEngine()
         self.versions = MODEL_VERSIONS | (self.engine.versions if self.engine else {})
-        self.store, self.lock = store, threading.RLock()  # the lock protects the registry: requests run in several threads
-        saved = store.load() if store else []
-        for rec, _ in saved:
-            self.registry.add(rec, [])
-        for rec, matches in saved:
-            self.registry.link(rec.campaign_id, matches)
+        # the lock protects the registry: requests run in several threads. rev: the last change of the database that it contains
+        self.store, self.lock, self.rev = store, threading.RLock(), -1
+        with self._database():
+            pass
 
     def build_record(self, c: CampaignIn) -> tuple[CaseRecord, list[DocumentResult], list[Signal]]:
         """Extract everything about one campaign (no linking): record + per-document results + signals."""
@@ -89,6 +102,10 @@ class Analyzer:
                     signals.append(Signal(code="DOC_PARTLY_READ", severity=0.1,
                                           message_en=f"Only the first {file.pages_read} of {file.pages} pages of document {d.doc_id} were checked.",
                                           message_bn=f"নথি {d.doc_id}-এর {file.pages} পৃষ্ঠার মধ্যে শুধু প্রথম {file.pages_read} পৃষ্ঠা যাচাই করা হয়েছে।"))
+                if file and file.editor:
+                    signals.append(Signal(code="DOC_EDITED", severity=0.3,
+                                          message_en=f"Document {d.doc_id} was saved with {file.editor}. That is no proof of a forgery: compare it with the original.",
+                                          message_bn=f"নথি {d.doc_id} {file.editor} দিয়ে সংরক্ষণ করা হয়েছে। এটি জালিয়াতির প্রমাণ নয়: মূল নথির সাথে মিলিয়ে দেখুন।"))
             docs.append(document_result(d, file))
         for i, b in enumerate(c.images, 1):
             try:
@@ -103,19 +120,56 @@ class Analyzer:
                          doc_hashes=hashes, doc_fields=[d.fields for d in docs])
         return rec, docs, signals
 
-    def analyze(self, c: CampaignIn, register: bool = True) -> AnalysisResult:
+    @contextmanager
+    def _database(self) -> Iterator[None]:
+        """The registry with all changes of the other instances. No other instance can change anything until the block ends."""
+        with self.lock:
+            if not self.store:
+                yield
+                return
+            with self.store.exclusive():
+                changes = self.store.changes(self.rev)
+                for rev, cid, case in changes:
+                    self.registry.remove(cid)
+                    if case:
+                        self.registry.add(case[0], [])
+                    self.rev = max(self.rev, rev)
+                for _, cid, case in changes:
+                    if case:
+                        self.registry.link(cid, case[1])
+                yield
+
+    def analyze(self, c: CampaignIn, register: bool = True, caller: str = "") -> AnalysisResult:
         rec, docs, signals = self.build_record(c)  # slow (OCR), so outside the lock
         with self.lock:
-            return self._judge(c, rec, docs, signals, register)
+            with self._database():
+                result = self._judge(c, rec, docs, signals)
+                if register and self.store:
+                    rev = self.store.save(rec, result.case_matches)
+                    self.store.note(caller, "analyze", rec.campaign_id, f"{result.risk_level.value} {result.risk_score}")
+            if register:  # only after the database has confirmed: if it fails, the caller gets an error and can send it again
+                self.registry.add(rec, result.case_matches)
+                self.rev = rev if self.store else self.rev
+        return result
 
-    def erase(self, campaign_id: str) -> bool:
+    def erase(self, campaign_id: str, caller: str = "") -> bool:
         """Forget one campaign, in the database and in memory."""
         with self.lock:
-            if self.store:
-                self.store.delete(campaign_id)
-            return self.registry.remove(campaign_id)
+            with self._database():
+                if campaign_id not in self.registry.cases:
+                    return False
+                if self.store:
+                    rev = self.store.erase(campaign_id)
+                    self.store.note(caller, "erase", campaign_id, "erased")
+            self.registry.remove(campaign_id)
+            self.rev = rev if self.store else self.rev
+        return True
 
-    def _judge(self, c: CampaignIn, rec: CaseRecord, docs: list[DocumentResult], signals: list[Signal], register: bool) -> AnalysisResult:
+    def graph(self, campaign_id: str, radius: int) -> dict | None:
+        with self._database():
+            return self.registry.subgraph(campaign_id, radius) if campaign_id in self.registry.cases else None
+
+    def _judge(self, c: CampaignIn, rec: CaseRecord, docs: list[DocumentResult], signals: list[Signal]) -> AnalysisResult:
         claim = rec.fields
         if self.engine:
             from .risk.evaluated import evidence
@@ -130,15 +184,19 @@ class Analyzer:
             matches = self.registry.find_matches(rec)
             signals += linking_signals(matches)
             risk, level = score(signals)
-        if copies := self.registry.copies(rec):  # after the models: the score stays, but a person must look at it
-            signal, new = copied_appeal(copies, matches)
+        # Fixed rules beside the models. The score stays, but such a campaign is never "low concern": a person must look at it.
+        look = nothing_to_check(docs) or any(s.code == "DOC_EDITED" for s in signals)
+        if docs and nothing_to_check(docs):
+            signals.append(Signal(code="NOTHING_FOUND_IN_DOCS", severity=0.5,
+                                  message_en="No name, hospital, amount or illness was found in the documents, so the claim was not checked.",
+                                  message_bn="নথিতে নাম, হাসপাতাল, টাকার পরিমাণ বা রোগ পাওয়া যায়নি, তাই দাবি যাচাই করা হয়নি।"))
+        if copies := self.registry.copies(rec):
+            numbers = rec.fields.phone_hmac and self.registry.cases[copies[0]].fields.phone_hmac
+            signal, new = copied_appeal(copies, matches, bool(numbers))
             signals.append(signal)
-            matches = sorted(matches + new, key=lambda m: -m.score)
-            level = RiskLevel.review if level == RiskLevel.low else level
-        if register:
-            if self.store:  # first the database: if it fails, the caller gets an error and can send the campaign again
-                self.store.save(rec, matches)
-            self.registry.add(rec, matches)
+            matches, look = sorted(matches + new, key=lambda m: -m.score), True
+        if look and level == RiskLevel.low:
+            level = RiskLevel.review
 
         return AnalysisResult(campaign_id=c.campaign_id, risk_level=level, risk_score=risk,
                               claim_fields=claim, documents=docs,
