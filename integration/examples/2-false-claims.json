@@ -3,7 +3,7 @@
   "body": {
     "campaign_id": "2-false-claims",
     "category": "medical",
-    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "text": "আমার বাবা Salma Khatun খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
     "patient_name": "Salma Khatun",
     "hospital": "Square Hospital",
     "amount_bdt": 900000,
@@ -26,7 +26,7 @@
       "amount_bdt": 900000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_be7b9eafd752b68674b0379c"
+      "phone_hmac": "pay_fba54a8cc7110668cebbce35"
     },
     "documents": [
       {

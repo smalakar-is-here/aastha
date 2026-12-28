@@ -3,7 +3,7 @@
   "body": {
     "campaign_id": "3-other-payment-number",
     "category": "medical",
-    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "text": "আমার বাবা Rafiqul Islam খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
     "patient_name": "Rafiqul Islam",
     "hospital": "Dhaka Medical College Hospital",
     "amount_bdt": 250000,
@@ -27,7 +27,7 @@
       "amount_bdt": 250000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_6f7af4ea81620e4507d71ff4"
+      "phone_hmac": "pay_80b301f19722459fc5792e4c"
     },
     "documents": [
       {
@@ -67,6 +67,17 @@
             "patient names match (+3.3)",
             "patient name matches the other campaign's documents (+3.1)",
             "same payment number (+0.7)"
+          ]
+        }
+      },
+      {
+        "code": "COPIED_APPEAL",
+        "severity": 0.6,
+        "message_en": "The appeal has the same words as campaign 1-honest, but another payment number.",
+        "message_bn": "আবেদনের লেখা ক্যাম্পেইন 1-honest-এর সাথে হুবহু মিলে যায়, কিন্তু পেমেন্ট নম্বর ভিন্ন।",
+        "evidence": {
+          "campaign_ids": [
+            "1-honest"
           ]
         }
       }

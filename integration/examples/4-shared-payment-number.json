@@ -3,7 +3,7 @@
   "body": {
     "campaign_id": "4-shared-payment-number",
     "category": "medical",
-    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "text": "আমার বাবা Nasrin Akter খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
     "patient_name": "Nasrin Akter",
     "hospital": "Dhaka Medical College Hospital",
     "amount_bdt": 300000,
@@ -19,14 +19,14 @@
   "answer": {
     "campaign_id": "4-shared-payment-number",
     "risk_level": "review_required",
-    "risk_score": 0.435,
+    "risk_score": 0.442,
     "claim_fields": {
       "patient_name": "Nasrin Akter",
       "hospital": "Dhaka Medical College Hospital",
       "amount_bdt": 300000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_336207ae6a5cb3f018c930fc"
+      "phone_hmac": "pay_d39611217fe2c14444287db7"
     },
     "documents": [
       {
@@ -59,8 +59,7 @@
           "shared": [
             "same_hospital",
             "same_diagnosis",
-            "same_payment",
-            "appeal_text"
+            "same_payment"
           ],
           "reasons": [
             "same payment number (+7.1)",
@@ -78,8 +77,7 @@
         "shared": [
           "same_hospital",
           "same_diagnosis",
-          "same_payment",
-          "appeal_text"
+          "same_payment"
         ],
         "reasons": [
           "same payment number (+7.1)",

@@ -3,7 +3,7 @@
   "body": {
     "campaign_id": "1-honest",
     "category": "medical",
-    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "text": "আমার বাবা Rafiqul Islam খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
     "patient_name": "Rafiqul Islam",
     "hospital": "Dhaka Medical College Hospital",
     "amount_bdt": 250000,
@@ -26,7 +26,7 @@
       "amount_bdt": 250000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_336207ae6a5cb3f018c930fc"
+      "phone_hmac": "pay_d39611217fe2c14444287db7"
     },
     "documents": [
       {
