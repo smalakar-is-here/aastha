@@ -69,6 +69,7 @@ for _ in range(300):  # loading the models takes 1 to 3 minutes
 else:
     sys.exit(f"no service at {BASE}")
 print(f"service {health['version']}: OCR {health['ocr_available']}, names {health['ner_available']}, handwriting {health['handwriting']}")
+NEW = "storage" in health  # 0.4.0 or later: reads PDF files, erases campaigns
 print(f"storage {health.get('storage', 'memory')}, API key {'required' if health.get('api_key_required') else 'not required'}")
 if health.get("api_key_required"):
     status, _ = call("/v1/models", key="wrong")
@@ -101,7 +102,7 @@ analyze("a damaged PDF is reported, not a crash", campaign("5-pdf", "Jamal Uddin
 status, a = call("/v2/triage/monce-tri", campaign("6", "Rafiqul Islam", 250000, "01711000001", estimate("Rafiqul Islam", "2,50,000")))
 check("/v2/triage/monce-tri refuses a whole campaign", status == 422, f"HTTP {status}")
 if health["ocr_available"] and BILL.is_file():
-    for what, file, count in (("a picture", BILL, 1), ("a PDF", PDF, 2)):
+    for what, file, count in (("a picture", BILL, 1 if NEW else None), ("a PDF", PDF, 2))[:2 if NEW else 1]:
         t = time.time()
         status, a = call("/v1/documents/extract", {"doc_id": "bill", "image_b64": base64.b64encode(file.read_bytes()).decode()})
         f = a.get("fields", {})
@@ -111,7 +112,9 @@ else:
     print("SKIP  reading a picture (no OCR in this service)")
 if save:
     (save.parent / "api-contracts" / "openapi-live.json").write_text(json.dumps(call("/openapi.json")[1], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-if "--keep" not in args:
+if not NEW:
+    print("SKIP  PDF files and erasing (need version 0.4.0). Start this service again before the next check.")
+elif "--keep" not in args:
     erase()
 print("all checks passed" if not failed else f"{failed} failed")
 sys.exit(bool(failed))

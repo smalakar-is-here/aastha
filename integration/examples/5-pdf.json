@@ -3,7 +3,7 @@
   "body": {
     "campaign_id": "5-pdf",
     "category": "medical",
-    "text": "আমার বাবা খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "text": "আমার বাবা Jamal Uddin খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
     "patient_name": "Jamal Uddin",
     "hospital": "Dhaka Medical College Hospital",
     "amount_bdt": 100000,
@@ -19,14 +19,14 @@
   "answer": {
     "campaign_id": "5-pdf",
     "risk_level": "low_concern",
-    "risk_score": 0.044,
+    "risk_score": 0.058,
     "claim_fields": {
       "patient_name": "Jamal Uddin",
       "hospital": "Dhaka Medical College Hospital",
       "amount_bdt": 100000.0,
       "diagnosis": "chronic kidney disease",
       "date": null,
-      "phone_hmac": "pay_04175cfa8f0f6c444e544996"
+      "phone_hmac": "pay_afb0cbb6c5e14a7cea15b3ad"
     },
     "documents": [
       {

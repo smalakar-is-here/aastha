@@ -1,6 +1,8 @@
 # Connecting the website to the ML service
 
-For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.4.0 (branch `release/0.4.0`; the published image is still 0.3.0).
+For the backend and frontend of [mahmudul286/Aastha](https://github.com/mahmudul286/Aastha). Service version 0.4.0.
+
+> **The published image is still 0.3.0.** It has no database, no API key, no PDF reading, no erasure and no `COPIED_APPEAL`. The Java client works with both. For 0.4.0, build the image from this repository ([section below](#with-database-and-api-key-040)).
 
 **Already connected to 0.3.0?** Requests and answers are the same. Set `aastha.ml.api-key`, copy the Java files again, and drop your own PDF conversion and the resending of campaigns after a restart.
 
