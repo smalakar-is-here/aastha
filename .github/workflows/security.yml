@@ -21,8 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install pip-audit
+      # Accepted: CVE-2026-137940 (Pillow, no fixed version yet). It needs a TIFF file and the function ImageMath; the service
+      # opens only JPG, PNG and WebP and does not use ImageMath. Remove the exception when Pillow is newer than 13.0.0.
       # "+cpu" is only the build of PyTorch; the database knows the version without it
-      - run: sed -E 's/\+cpu//' ml/requirements/ocr.txt | grep -E '^[a-z0-9].*==' | sed 's/ .*//' > /tmp/r.txt && pip-audit --no-deps --disable-pip -r /tmp/r.txt
+      - run: sed -E 's/\+cpu//' ml/requirements/ocr.txt | grep -E '^[a-z0-9].*==' | sed 's/ .*//' > /tmp/r.txt && pip-audit --ignore-vuln CVE-2026-137940 --no-deps --disable-pip -r /tmp/r.txt
 
   code:
     name: Secrets and configuration

@@ -110,4 +110,3 @@ class EvaluatedEngine:
     def route(self, score: float, text: str) -> RiskLevel:
         low, high = self.meta["route"][script_of(text)]
         return RiskLevel.low if score < low else RiskLevel.high if score > high else RiskLevel.review
-

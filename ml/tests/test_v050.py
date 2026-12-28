@@ -16,6 +16,7 @@ from aastha_ml.api.observe import metrics
 from aastha_ml.case_linking.store import CaseStore, _dump
 from aastha_ml.document_ai import pages
 from aastha_ml.pipeline import Analyzer
+from aastha_ml.vision.reuse import UnreadableImage
 
 LONG = ("আমার বাবা তিন মাস ধরে হাসপাতালে ভর্তি আছেন এবং প্রতি সপ্তাহে তিনবার ডায়ালাইসিস করাতে হচ্ছে। আমাদের পরিবারের পক্ষে এত টাকা "
         "জোগাড় করা আর সম্ভব নয়। জমি বিক্রি করেছি, আত্মীয়দের কাছ থেকে ধার নিয়েছি। দয়া করে যে যতটুকু পারেন সাহায্য করুন। "
@@ -123,8 +124,19 @@ def test_copies_with_small_changes_or_without_a_number():
     for text, pay in ((changed, "01911000003"), (LONG, ""), (changed, "")):
         r = a.analyze(campaign("new", "Kamal Hossain", pay, text=text, hospital="Square Hospital"), register=False)
         assert "COPIED_APPEAL" in codes(r) and r.risk_level.value != "low_concern"
+    # the same patient again without a number is no warning: nobody can say that the number was changed
+    assert "COPIED_APPEAL" not in codes(a.analyze(campaign("again", pay="", text=LONG), register=False))
     other = LONG[:150] + " Our house burned down last night, we lost everything and need clothes, food and a roof for five people."
     assert "COPIED_APPEAL" not in codes(a.analyze(campaign("new", pay="01911000003", text=other), register=False))
+
+
+# ---------- files ----------
+def test_rare_picture_formats_are_refused():
+    for kind in ("TIFF", "GIF", "BMP", "PPM"):
+        buf = io.BytesIO()
+        drawing("bill").save(buf, format=kind)
+        with pytest.raises(UnreadableImage):
+            pages.read_file(base64.b64encode(buf.getvalue()).decode())
 
 
 # ---------- files saved by a program for editing pictures ----------

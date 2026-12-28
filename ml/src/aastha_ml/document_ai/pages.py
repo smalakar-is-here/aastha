@@ -14,7 +14,14 @@ from dataclasses import dataclass, field
 import numpy as np
 from PIL import Image, ImageStat
 
-from ..vision.reuse import FORMATS, UnreadableImage, decode_bytes, is_pdf, open_image, phash
+from ..vision.reuse import (
+    FORMATS,
+    UnreadableImage,
+    decode_bytes,
+    is_pdf,
+    open_image,
+    phash,
+)
 from . import ocr
 from .extract import extract_fields
 

@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2
 # 1) dependencies: exact versions with checksums (requirements/README.md); cached until these files change
 COPY requirements/base.txt requirements/ocr.txt /tmp/
 RUN if [ "$OCR" = "easyocr" ]; then \
-      pip install --require-hashes --extra-index-url https://download.pytorch.org/whl/cpu -r /tmp/ocr.txt && \
+      pip install --require-hashes --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu -r /tmp/ocr.txt && \
       python -c "import easyocr; easyocr.Reader(['bn','en'], gpu=False, model_storage_directory='/opt/easyocr/model')"; \
     else pip install --require-hashes -r /tmp/base.txt; fi
 
