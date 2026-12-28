@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - run: pip install pip-audit
       # Accepted: CVE-2026-137940 (Pillow, no fixed version yet). It needs a TIFF file and the function ImageMath; the service
@@ -31,5 +31,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker run --rm -v "$PWD:/src:ro" aquasec/trivy:0.77.0 fs --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 /src/ml
