@@ -1,10 +1,11 @@
 """Release 0.6.0: background jobs, decisions of the verifiers, quality report and alarms."""
 import threading
 import time
+from contextlib import nullcontext
 
 import pytest
 from fastapi.testclient import TestClient
-from test_v040 import campaign, codes, url  # noqa: F401 - url is a fixture
+from test_v040 import campaign, codes, database, url  # noqa: F401 - url is a fixture
 
 from aastha_ml import quality
 from aastha_ml.api import app as service
@@ -16,11 +17,12 @@ from aastha_ml.case_linking.store import CaseStore
 from aastha_ml.pipeline import Analyzer
 
 
-@pytest.fixture(params=["memory", "database"])
-def analyzer(request, monkeypatch):
-    a = Analyzer(store=None if request.param == "memory" else CaseStore(request.getfixturevalue("url")))
-    monkeypatch.setattr(service, "analyzer", a)
-    return a
+@pytest.fixture(params=["memory", "sqlite", "postgresql"])
+def analyzer(request, monkeypatch, tmp_path):
+    with nullcontext() if request.param == "memory" else database(request.param, tmp_path) as address:
+        a = Analyzer(store=CaseStore(address) if address else None)
+        monkeypatch.setattr(service, "analyzer", a)
+        yield a
 
 
 def body(cid, **kw):
@@ -283,8 +285,8 @@ def test_no_alarm_for_few_campaigns(analyzer):
 
 def test_alarms_for_missed_faults_and_jobs(analyzer):
     for i in range(3):
-        analyzer.analyze(campaign(f"c{i}", f"Person {chr(65 + i)}", f"0171100{i:04d}"))
         with analyzer.desk.exclusive():
+            analyzer.desk.remember(f"c{i}", "low_concern", 0.1, "latin", [], {}, {})
             analyzer.desk.decide(f"c{i}", "faulty", [], "")
     submit(analyzer, campaign("late"))
     run(analyzer, "UPDATE aastha_ml_desk_jobs SET created = ?", desk_module.now(hours=1))

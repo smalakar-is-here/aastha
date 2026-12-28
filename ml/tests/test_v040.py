@@ -3,6 +3,7 @@ import base64
 import io
 import os
 import threading
+from contextlib import contextmanager
 
 import pytest
 from fastapi import FastAPI, Request
@@ -45,9 +46,10 @@ def pdf(*images):
 
 
 # ---------- saved campaigns ----------
-@pytest.fixture(params=["sqlite", "postgresql"])
-def url(request, tmp_path):
-    if request.param == "sqlite":
+@contextmanager
+def database(kind, tmp_path):
+    """The address of an empty database."""
+    if kind == "sqlite":
         yield f"sqlite:///{tmp_path / 'cases.db'}"
         return
     if not POSTGRES:
@@ -62,6 +64,12 @@ def url(request, tmp_path):
     clean()
     yield POSTGRES
     clean()
+
+
+@pytest.fixture(params=["sqlite", "postgresql"])
+def url(request, tmp_path):
+    with database(request.param, tmp_path) as address:
+        yield address
 
 
 def test_after_a_restart_the_answers_are_the_same(url):
