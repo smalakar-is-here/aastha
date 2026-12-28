@@ -1,0 +1,48 @@
+{
+  "request": "POST /v1/analyze/external-post",
+  "body": {
+    "campaign_id": "6-no-document",
+    "category": "medical",
+    "text": "আমার বাবা Tareq Barua খুব অসুস্থ। কিডনি ডায়ালাইসিসের জন্য সাহায্য প্রয়োজন।",
+    "patient_name": "Tareq Barua",
+    "hospital": "Dhaka Medical College Hospital",
+    "amount_bdt": 100000,
+    "payment_number": "01511000006",
+    "documents": []
+  },
+  "answer": {
+    "campaign_id": "6-no-document",
+    "risk_level": "review_required",
+    "risk_score": 0.036,
+    "claim_fields": {
+      "patient_name": "Tareq Barua",
+      "hospital": "Dhaka Medical College Hospital",
+      "amount_bdt": 100000.0,
+      "diagnosis": "chronic kidney disease",
+      "date": null,
+      "phone_hmac": "pay_be7e5a7e396d36e8abe2dbbb"
+    },
+    "documents": [],
+    "signals": [
+      {
+        "code": "NO_EVIDENCE",
+        "severity": 0.5,
+        "message_en": "No supporting documents were provided.",
+        "message_bn": "কোনো সহায়ক নথি দেওয়া হয়নি।",
+        "evidence": {}
+      }
+    ],
+    "case_matches": [],
+    "model_versions": {
+      "pipeline": "0.5.0",
+      "extractor": "rules+gazetteer-v1",
+      "ocr": "easyocr",
+      "reuse": "phash256-v1",
+      "matcher": "xgb_links_paper_v8",
+      "risk": "xgb_monotone_paper_v8",
+      "ner": "off",
+      "handwriting": "cw_alg_v3"
+    },
+    "disclaimer": "AI-assisted signals only. Final decision is made by an authorized human reviewer."
+  }
+}

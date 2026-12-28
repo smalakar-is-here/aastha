@@ -100,7 +100,7 @@ analyze("one payment number for two patients", campaign("4-shared-payment-number
 pdf = base64.b64encode(b"%PDF-1.4\n").decode()
 analyze("a damaged PDF is reported, not a crash", campaign("5-pdf", "Jamal Uddin", 100000, "01611000005", {"doc_id": "doc-1", "doc_type": "invoice", "image_b64": pdf}),
         ["low_concern", "review_required", "high_concern"], ["DOC_UNREADABLE"])
-analyze("no document at all is never low concern", campaign("no-document", "Tareq Barua", 100000, "01511000006", None, documents=[]), LOW_IF_OLD, ["NO_EVIDENCE"], path="/v1/analyze/external-post")
+analyze("no document at all is never low concern", campaign("6-no-document", "Tareq Barua", 100000, "01511000006", None, documents=[]), LOW_IF_OLD, ["NO_EVIDENCE"], path="/v1/analyze/external-post")
 status, a = call("/v2/triage/monce-tri", campaign("6", "Rafiqul Islam", 250000, "01711000001", estimate("Rafiqul Islam", "2,50,000")))
 check("/v2/triage/monce-tri refuses a whole campaign", status == 422, f"HTTP {status}")
 if health["ocr_available"] and BILL.is_file():
