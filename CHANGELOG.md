@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Removed
+- Dependabot. Package updates are made by hand; the weekly scan for known vulnerabilities stays.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added
