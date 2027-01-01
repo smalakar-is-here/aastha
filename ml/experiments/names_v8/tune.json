@@ -1,0 +1,45 @@
+{
+ "half": "tune",
+ "pairs": {
+  "same person": 3616,
+  "same family name": 2732,
+  "same first name": 2300,
+  "any other person": 3615
+ },
+ "old": {
+  "same person": {
+   "at_least_0.75": 0.9596238938053098,
+   "at_least_0.80": 0.9416482300884956
+  },
+  "same family name": {
+   "at_least_0.75": 0.10285505124450951,
+   "at_least_0.80": 0.05490483162518302
+  },
+  "same first name": {
+   "at_least_0.75": 0.17565217391304347,
+   "at_least_0.80": 0.09826086956521739
+  },
+  "any other person": {
+   "at_least_0.75": 0.004426002766251729,
+   "at_least_0.80": 0.0013831258644536654
+  }
+ },
+ "new": {
+  "same person": {
+   "at_least_0.75": 0.9919800884955752,
+   "at_least_0.80": 0.9792588495575221
+  },
+  "same family name": {
+   "at_least_0.75": 0.11127379209370425,
+   "at_least_0.80": 0.046120058565153735
+  },
+  "same first name": {
+   "at_least_0.75": 0.12173913043478261,
+   "at_least_0.80": 0.10173913043478261
+  },
+  "any other person": {
+   "at_least_0.75": 0.008852005532503458,
+   "at_least_0.80": 0.0016597510373443983
+  }
+ }
+}

@@ -1,0 +1,375 @@
+{
+  "chosen": "xgb_mono",
+  "perfect_text": {
+    "campaigns": 500,
+    "faulty": 214,
+    "pairs": 11907,
+    "matcher": {
+      "same_case_consistent": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "document_reuse": {
+        "n": 36,
+        "precision": 0.8260869565217391,
+        "recall": 0.5277777777777778,
+        "f1": 0.6440677966101694,
+        "fp": 4
+      },
+      "payment_shared": {
+        "n": 52,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "payment_redirect": {
+        "n": 45,
+        "precision": 0.9361702127659575,
+        "recall": 0.9777777777777777,
+        "f1": 0.9565217391304348,
+        "fp": 3
+      },
+      "macro_f1": 0.900147383935151
+    },
+    "rules": {
+      "same_case_consistent": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 0.7333333333333333,
+        "f1": 0.8461538461538461,
+        "fp": 0
+      },
+      "document_reuse": {
+        "n": 36,
+        "precision": 0.5476190476190477,
+        "recall": 0.6388888888888888,
+        "f1": 0.5897435897435898,
+        "fp": 19
+      },
+      "payment_shared": {
+        "n": 52,
+        "precision": 0.8813559322033898,
+        "recall": 1.0,
+        "f1": 0.9369369369369369,
+        "fp": 7
+      },
+      "payment_redirect": {
+        "n": 45,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "f1": 0.896551724137931,
+        "fp": 3
+      },
+      "macro_f1": 0.817346524243076
+    },
+    "document_name_found": 1.0,
+    "document_amount_found": 0.87,
+    "claim_extraction_ok": {
+      "banglish": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      },
+      "bn": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      },
+      "en": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      }
+    },
+    "signal_rate": {
+      "honest": {
+        "AMOUNT_EXCEEDS_EVIDENCE": 0.17132867132867133,
+        "DIAGNOSIS_MISMATCH": 0.013986013986013986,
+        "DOCS_DIFFERENT_HOSPITALS": 0.038461538461538464,
+        "HOSPITAL_MISMATCH": 0.017482517482517484,
+        "NO_COST_DOCUMENT": 0.11538461538461539,
+        "PATIENT_NAME_MISMATCH": 0.0034965034965034965
+      },
+      "faulty": {
+        "AMOUNT_EXCEEDS_EVIDENCE": 0.2523364485981308,
+        "DIAGNOSIS_MISMATCH": 0.14953271028037382,
+        "DOCS_DIFFERENT_HOSPITALS": 0.11682242990654206,
+        "HOSPITAL_MISMATCH": 0.13551401869158877,
+        "NO_COST_DOCUMENT": 0.14953271028037382,
+        "PATIENT_NAME_MISMATCH": 0.2757009345794392
+      }
+    }
+  },
+  "ocr_text": {
+    "campaigns": 500,
+    "faulty": 214,
+    "pairs": 11907,
+    "matcher": {
+      "same_case_consistent": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "document_reuse": {
+        "n": 36,
+        "precision": 0.8260869565217391,
+        "recall": 0.5277777777777778,
+        "f1": 0.6440677966101694,
+        "fp": 4
+      },
+      "payment_shared": {
+        "n": 52,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "payment_redirect": {
+        "n": 45,
+        "precision": 0.9361702127659575,
+        "recall": 0.9777777777777777,
+        "f1": 0.9565217391304348,
+        "fp": 3
+      },
+      "macro_f1": 0.900147383935151
+    },
+    "rules": {
+      "same_case_consistent": {
+        "n": 30,
+        "precision": 1.0,
+        "recall": 0.7333333333333333,
+        "f1": 0.8461538461538461,
+        "fp": 0
+      },
+      "document_reuse": {
+        "n": 36,
+        "precision": 0.5476190476190477,
+        "recall": 0.6388888888888888,
+        "f1": 0.5897435897435898,
+        "fp": 19
+      },
+      "payment_shared": {
+        "n": 52,
+        "precision": 0.8813559322033898,
+        "recall": 1.0,
+        "f1": 0.9369369369369369,
+        "fp": 7
+      },
+      "payment_redirect": {
+        "n": 45,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "f1": 0.896551724137931,
+        "fp": 3
+      },
+      "macro_f1": 0.817346524243076
+    },
+    "document_name_found": 0.996,
+    "document_amount_found": 0.87,
+    "claim_extraction_ok": {
+      "banglish": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      },
+      "bn": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      },
+      "en": {
+        "hospital": 1.0,
+        "amount": 1.0,
+        "illness": 1.0,
+        "phone": 1.0,
+        "name": 1.0
+      }
+    },
+    "signal_rate": {
+      "honest": {
+        "AMOUNT_EXCEEDS_EVIDENCE": 0.17132867132867133,
+        "DIAGNOSIS_MISMATCH": 0.013986013986013986,
+        "DOCS_DIFFERENT_HOSPITALS": 0.04895104895104895,
+        "HOSPITAL_MISMATCH": 0.017482517482517484,
+        "NO_COST_DOCUMENT": 0.11538461538461539,
+        "PATIENT_NAME_MISMATCH": 0.0034965034965034965
+      },
+      "faulty": {
+        "AMOUNT_EXCEEDS_EVIDENCE": 0.2523364485981308,
+        "DIAGNOSIS_MISMATCH": 0.14953271028037382,
+        "DOCS_DIFFERENT_HOSPITALS": 0.1261682242990654,
+        "HOSPITAL_MISMATCH": 0.14485981308411214,
+        "NO_COST_DOCUMENT": 0.14953271028037382,
+        "PATIENT_NAME_MISMATCH": 0.2757009345794392
+      }
+    }
+  },
+  "scorers": {
+    "xgb_mono": {
+      "perfect_text": {
+        "recall_at_5fpr": 0.6869158878504673,
+        "auroc": 0.9547496895627736,
+        "recall@cut_5fpr": 0.6355140186915887,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.918918918918919,
+        "f1@cut_5fpr": 0.7513812154696132,
+        "flagged_per_1000@cut_5fpr": 296.0
+      },
+      "ocr_text": {
+        "recall_at_5fpr": 0.7009345794392523,
+        "auroc": 0.9554277498202732,
+        "recall@cut_5fpr": 0.6495327102803738,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.9205298013245033,
+        "f1@cut_5fpr": 0.7616438356164383,
+        "flagged_per_1000@cut_5fpr": 302.0
+      },
+      "difference_ci95": {
+        "recall_at_5fpr": [
+          0.0,
+          0.03181818181818186
+        ],
+        "auroc": [
+          -0.0011980719068756085,
+          0.002879206392365907
+        ]
+      }
+    },
+    "noisy_or": {
+      "perfect_text": {
+        "recall_at_5fpr": 0.4336448598130841,
+        "auroc": 0.9145644075550617,
+        "recall@cut_5fpr": 0.308411214953271,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.8461538461538461,
+        "f1@cut_5fpr": 0.4520547945205479,
+        "flagged_per_1000@cut_5fpr": 156.0
+      },
+      "ocr_text": {
+        "recall_at_5fpr": 0.44299065420560746,
+        "auroc": 0.9156100908437357,
+        "recall@cut_5fpr": 0.3130841121495327,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.8481012658227848,
+        "f1@cut_5fpr": 0.45733788395904434,
+        "flagged_per_1000@cut_5fpr": 158.0
+      },
+      "difference_ci95": {
+        "recall_at_5fpr": [
+          0.0,
+          0.022422913152589843
+        ],
+        "auroc": [
+          -0.0005862637624970302,
+          0.00378623518229492
+        ]
+      }
+    },
+    "logit_mono": {
+      "perfect_text": {
+        "recall_at_5fpr": 0.5747663551401869,
+        "auroc": 0.9433860531991373,
+        "recall@cut_5fpr": 0.5467289719626168,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.9069767441860465,
+        "f1@cut_5fpr": 0.6822157434402333,
+        "flagged_per_1000@cut_5fpr": 258.0
+      },
+      "ocr_text": {
+        "recall_at_5fpr": 0.5934579439252337,
+        "auroc": 0.9444970916933534,
+        "recall@cut_5fpr": 0.5654205607476636,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.9097744360902256,
+        "f1@cut_5fpr": 0.6974063400576369,
+        "flagged_per_1000@cut_5fpr": 266.0
+      },
+      "difference_ci95": {
+        "recall_at_5fpr": [
+          0.0,
+          0.03738317757009346
+        ],
+        "auroc": [
+          -0.0005963263314409745,
+          0.0033125496820349547
+        ]
+      }
+    },
+    "stack_mono": {
+      "perfect_text": {
+        "recall_at_5fpr": 0.7009345794392523,
+        "auroc": 0.9547251813606954,
+        "recall@cut_5fpr": 0.6355140186915887,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.918918918918919,
+        "f1@cut_5fpr": 0.7513812154696132,
+        "flagged_per_1000@cut_5fpr": 296.0
+      },
+      "ocr_text": {
+        "recall_at_5fpr": 0.7149532710280374,
+        "auroc": 0.9555094438272009,
+        "recall@cut_5fpr": 0.6542056074766355,
+        "fpr@cut_5fpr": 0.04195804195804196,
+        "precision@cut_5fpr": 0.9210526315789473,
+        "f1@cut_5fpr": 0.7650273224043715,
+        "flagged_per_1000@cut_5fpr": 304.0
+      },
+      "difference_ci95": {
+        "recall_at_5fpr": [
+          0.0,
+          0.03349282296650713
+        ],
+        "auroc": [
+          -0.0010174391367234388,
+          0.002898797806033086
+        ]
+      }
+    },
+    "shipped_formula": {
+      "perfect_text": {
+        "recall_at_5fpr": 0.37327102803738316,
+        "auroc": 0.9011747598196196,
+        "recall@cut_5fpr": 0.3411214953271028,
+        "fpr@cut_5fpr": 0.03496503496503497,
+        "precision@cut_5fpr": 0.8795180722891566,
+        "f1@cut_5fpr": 0.49158249158249157,
+        "flagged_per_1000@cut_5fpr": 166.0
+      },
+      "ocr_text": {
+        "recall_at_5fpr": 0.3739252336448598,
+        "auroc": 0.9020080386902818,
+        "recall@cut_5fpr": 0.34579439252336447,
+        "fpr@cut_5fpr": 0.03496503496503497,
+        "precision@cut_5fpr": 0.8809523809523809,
+        "f1@cut_5fpr": 0.4966442953020134,
+        "flagged_per_1000@cut_5fpr": 168.0
+      },
+      "difference_ci95": {
+        "recall_at_5fpr": [
+          0.0,
+          0.015284904246058615
+        ],
+        "auroc": [
+          -0.0006388552217984955,
+          0.003127029443411036
+        ]
+      }
+    }
+  }
+}

@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Experiment, not part of the service:** acceptance of handwritten medicine names corrected for words the reader has never seen (VSCA), with plan, code and results in `ml/experiments/vsca_v9/` and `ml/results/vsca_v9/`. On the test words it is a partial success: 85.6% of the accepted words are right for a target of 90% (usual cut-off: 81.5%).
+- Result files of the evaluations of December 2026 (`ml/results/README.md` says what is there and what is not).
+
 ### Removed
 - Dependabot. Package updates are made by hand; the weekly scan for known vulnerabilities stays.
 

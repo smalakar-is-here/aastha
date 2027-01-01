@@ -1,0 +1,57 @@
+{
+ "exact": {
+  "n": 1115,
+  "before": 675,
+  "after": 683,
+  "gain": 0.007174887892376747,
+  "repaired": 24,
+  "damaged": 16,
+  "p": 0.26818725105476915
+ },
+ "equal dosage forms": {
+  "n": 1115,
+  "before": 696,
+  "after": 704,
+  "gain": 0.007174887892376636,
+  "repaired": 25,
+  "damaged": 17,
+  "p": 0.27995623852893914
+ },
+ "known words": {
+  "n": 684,
+  "before": 496,
+  "after": 502,
+  "gain": 0.00877192982456143,
+  "repaired": 14,
+  "damaged": 8,
+  "p": 0.28627872467041016
+ },
+ "new words": {
+  "n": 431,
+  "before": 179,
+  "after": 181,
+  "gain": 0.004640371229698348,
+  "repaired": 10,
+  "damaged": 8,
+  "p": 0.8145294189453125
+ },
+ "accepted by VSCA": {
+  "n": 603,
+  "before": 488,
+  "after": 492,
+  "gain": 0.0066334991708125735,
+  "repaired": 4,
+  "damaged": 0,
+  "p": 0.125
+ },
+ "not accepted": {
+  "n": 512,
+  "before": 187,
+  "after": 191,
+  "gain": 0.0078125,
+  "repaired": 20,
+  "damaged": 16,
+  "p": 0.617719317029696
+ },
+ "helps": false
+}

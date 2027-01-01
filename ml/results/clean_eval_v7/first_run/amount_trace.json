@@ -1,0 +1,9 @@
+{
+ "pairs": 802,
+ "equal_amount": 650,
+ "found": 651,
+ "found_with_other_amount": 179,
+ "hash_above_24": 434,
+ "found_hash_above_24": 329,
+ "found_hash_above_24_with_other_amount": 3
+}

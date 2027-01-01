@@ -1,0 +1,150 @@
+{
+ "images": 714,
+ "combined": {
+  "n": 714,
+  "right": 710,
+  "share": 0.9943977591036415,
+  "ci": [
+   0.988795518207283,
+   0.9985994397759104
+  ]
+ },
+ "single": {
+  "trocrL": {
+   "n": 714,
+   "right": 710,
+   "share": 0.9943977591036415,
+   "ci": [
+    0.988795518207283,
+    0.9985994397759104
+   ]
+  },
+  "trocrB": {
+   "n": 714,
+   "right": 709,
+   "share": 0.9929971988795518,
+   "ci": [
+    0.9859943977591037,
+    0.9985994397759104
+   ]
+  },
+  "cnxv2B-syn": {
+   "n": 714,
+   "right": 711,
+   "share": 0.9957983193277311,
+   "ci": [
+    0.9901960784313726,
+    1.0
+   ]
+  },
+  "cnxS-syn": {
+   "n": 714,
+   "right": 708,
+   "share": 0.9915966386554622,
+   "ci": [
+    0.9845938375350141,
+    0.9971988795518207
+   ]
+  }
+ },
+ "dropped_images_published_labels": {
+  "n": 66,
+  "right": 65,
+  "share": 0.9848484848484849,
+  "ci": [
+   0.9545454545454546,
+   1.0
+  ]
+ },
+ "relabeled": [
+  [
+   "test/231.png",
+   "dinafex",
+   "fixal",
+   "fixal"
+  ],
+  [
+   "test/298.png",
+   "fenadin",
+   "fexo",
+   "fexo"
+  ],
+  [
+   "test/315.png",
+   "fexo",
+   "fenadin",
+   "fenadin"
+  ],
+  [
+   "test/316.png",
+   "fexo",
+   "nexcap",
+   "nexcap"
+  ],
+  [
+   "test/338.png",
+   "fixal",
+   "fenadin",
+   "fenadin"
+  ],
+  [
+   "test/524.png",
+   "montene",
+   "bacaid",
+   "bacaid"
+  ],
+  [
+   "test/561.png",
+   "nexcap",
+   "opton",
+   "opton"
+  ],
+  [
+   "test/568.png",
+   "nexcap",
+   "opton",
+   "opton"
+  ],
+  [
+   "test/629.png",
+   "opton",
+   "nexum",
+   "nexum"
+  ],
+  [
+   "test/711.png",
+   "sergel",
+   "maxpro",
+   "maxpro"
+  ]
+ ],
+ "errors": [
+  [
+   "test/281.png",
+   "exium",
+   "tamen"
+  ],
+  [
+   "test/310.png",
+   "fexo",
+   "esonix"
+  ],
+  [
+   "test/313.png",
+   "fexo",
+   "fixal"
+  ],
+  [
+   "test/653.png",
+   "renova",
+   "lumona"
+  ]
+ ],
+ "reported_by_the_repository": {
+  "best": [
+   708,
+   714
+  ],
+  "one_model": 0.979
+ }
+}

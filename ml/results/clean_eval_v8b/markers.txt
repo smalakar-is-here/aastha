@@ -1,0 +1,20 @@
+6000 campaigns, 2412 faulty | pairs: {'none': 300051, 'payment_shared': 688, 'payment_redirect': 652, 'document_reuse': 448, 'same_case_consistent': 359}
+languages {'bn': 2740, 'en': 2043, 'banglish': 1217}
+group                   n AMOUNT_EXCEEDS DIAGNOSIS_MISM DOCS_DIFFERENT HOSPITAL_MISMA NO_COST_DOCUME PATIENT_NAME_M   docs
+amount_inflated       374           1.00           0.08           0.10           0.03           0.00           0.05   2.00
+diagnosis_mismatch    346           0.18           0.87           0.07           0.04           0.12           0.05   1.88
+doc_reuse             314           0.13           0.00           0.03           0.00           0.26           0.48   1.41
+duplicate_appeal      354           0.16           0.04           0.05           0.03           0.23           0.00   1.45
+honest new           3193           0.17           0.02           0.06           0.02           0.11           0.00   1.89
+honest repeat         395           0.13           0.02           0.02           0.03           0.23           0.00   1.56
+hospital_mismatch     347           0.20           0.06           0.36           0.64           0.09           0.05   1.91
+name_mismatch         328           0.21           0.07           0.05           0.03           0.11           1.00   1.89
+payment_shared        349           0.21           0.05           0.04           0.05           0.06           0.03   1.94
+AMOUNT_EXCEEDS_EVIDENCE    fires 1326  faulty among them 0.56
+DIAGNOSIS_MISMATCH         fires  480  faulty among them 0.84
+DOCS_DIFFERENT_HOSPITALS   fires  448  faulty among them 0.54
+HOSPITAL_MISMATCH          fires  358  faulty among them 0.80
+NO_COST_DOCUMENT           fires  717  faulty among them 0.41
+PATIENT_NAME_MISMATCH      fires  544  faulty among them 0.99
+honest irregularities {'moved_hospital': 105, 'name_variant': 2115, 'asks_above_bill': 1639, 'shared_collector': 108, 'no_cost_document': 717, 'illness_wording': 127, 'older_document': 294, 'other_spelling': 189, 'new_number': 92, 'updated_papers': 107}
+claim extraction {'bn': {'hospital': 1.0, 'amount': 1.0, 'illness': 1.0, 'phone': 1.0, 'name': 0.998}, 'en': {'hospital': 1.0, 'amount': 1.0, 'illness': 1.0, 'phone': 1.0, 'name': 1.0}, 'banglish': {'hospital': 1.0, 'amount': 1.0, 'illness': 1.0, 'phone': 1.0, 'name': 1.0}}

@@ -1,0 +1,1394 @@
+{
+ "three/forms": {
+  "accuracy": 0.6502242152466368,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.4739332730281677,
+  "gap": 0.048002496070471495,
+  "aurc": {
+   "confidence": 0.21443222967342362,
+   "score": 0.15273574005917884
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 313,
+     "accepted": 384,
+     "lo": 0.7759977591036414,
+     "hi": 0.8545957559001254,
+     "new_accepted": 128,
+     "new_right": 83
+    },
+    "0.95": {
+     "right": 91,
+     "accepted": 107,
+     "lo": 0.7799954128440367,
+     "hi": 0.9142857142857143,
+     "new_accepted": 31,
+     "new_right": 22
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 189,
+     "accepted": 216,
+     "lo": 0.8285714285714286,
+     "hi": 0.9174757281553398,
+     "new_accepted": 71,
+     "new_right": 53
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 630,
+     "accepted": 793,
+     "lo": 0.7660123614663257,
+     "hi": 0.8227859389816223,
+     "new_accepted": 248,
+     "new_right": 152
+    },
+    "0.95": {
+     "right": 464,
+     "accepted": 542,
+     "lo": 0.8267413163637847,
+     "hi": 0.8854990000281682,
+     "new_accepted": 145,
+     "new_right": 100
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 586,
+     "accepted": 726,
+     "lo": 0.7782567973938103,
+     "hi": 0.8353745695809187,
+     "new_accepted": 216,
+     "new_right": 135
+    },
+    "0.95": {
+     "right": 349,
+     "accepted": 396,
+     "lo": 0.8488357912648894,
+     "hi": 0.9124668435013262,
+     "new_accepted": 97,
+     "new_right": 68
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 570,
+     "accepted": 700,
+     "lo": 0.7858086277956181,
+     "hi": 0.8426327000757384,
+     "new_accepted": 205,
+     "new_right": 132
+    },
+    "0.95": {
+     "right": 335,
+     "accepted": 376,
+     "lo": 0.8590078328981723,
+     "hi": 0.9217877094972067,
+     "new_accepted": 88,
+     "new_right": 65
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 415,
+     "accepted": 478,
+     "lo": 0.8385093167701864,
+     "hi": 0.897827243293247,
+     "new_accepted": 125,
+     "new_right": 85
+    },
+    "0.95": {
+     "right": 179,
+     "accepted": 186,
+     "lo": 0.9322033898305084,
+     "hi": 0.9885714285714285,
+     "new_accepted": 41,
+     "new_right": 36
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 106,
+     "accepted": 122,
+     "lo": 0.8064516129032258,
+     "hi": 0.9253793018379177,
+     "new_accepted": 34,
+     "new_right": 25
+    },
+    "0.95": {
+     "right": 36,
+     "accepted": 43,
+     "lo": 0.7187299679487179,
+     "hi": 0.9411764705882353,
+     "new_accepted": 9,
+     "new_right": 6
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 505,
+     "accepted": 603,
+     "lo": 0.8080804007820137,
+     "hi": 0.8665541236252727,
+     "new_accepted": 168,
+     "new_right": 113
+    },
+    "0.95": {
+     "right": 297,
+     "accepted": 324,
+     "lo": 0.8861518987341772,
+     "hi": 0.9460336469917308,
+     "new_accepted": 70,
+     "new_right": 59
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 465,
+     "accepted": 543,
+     "lo": 0.8269221915285451,
+     "hi": 0.8857678840827723,
+     "new_accepted": 145,
+     "new_right": 100
+    },
+    "0.95": {
+     "right": 257,
+     "accepted": 277,
+     "lo": 0.8973364498150945,
+     "hi": 0.9580159344472321,
+     "new_accepted": 60,
+     "new_right": 52
+    }
+   }
+  }
+ },
+ "three/exact": {
+  "accuracy": 0.6313901345291479,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.4739332730281677,
+  "gap": 0.048002496070471495,
+  "aurc": {
+   "confidence": 0.22827378655793767,
+   "score": 0.16719325537692645
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 300,
+     "accepted": 363,
+     "lo": 0.7861271676300579,
+     "hi": 0.8648648648648649,
+     "new_accepted": 122,
+     "new_right": 81
+    },
+    "0.95": {
+     "right": 91,
+     "accepted": 107,
+     "lo": 0.7798165137614679,
+     "hi": 0.9130434782608695,
+     "new_accepted": 31,
+     "new_right": 22
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 187,
+     "accepted": 214,
+     "lo": 0.8271009093205355,
+     "hi": 0.9166666666666666,
+     "new_accepted": 70,
+     "new_right": 52
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 542,
+     "accepted": 660,
+     "lo": 0.7911760222381635,
+     "hi": 0.8498403792322378,
+     "new_accepted": 192,
+     "new_right": 126
+    },
+    "0.95": {
+     "right": 21,
+     "accepted": 21,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 12,
+     "new_right": 12
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 450,
+     "accepted": 527,
+     "lo": 0.8230887839986951,
+     "hi": 0.8836735651108474,
+     "new_accepted": 147,
+     "new_right": 106
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 479,
+     "accepted": 570,
+     "lo": 0.8097625718586222,
+     "hi": 0.8709690927757064,
+     "new_accepted": 162,
+     "new_right": 115
+    },
+    "0.95": {
+     "right": 29,
+     "accepted": 30,
+     "lo": 0.8857142857142857,
+     "hi": 1.0,
+     "new_accepted": 15,
+     "new_right": 14
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 23,
+     "accepted": 23,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 12,
+     "new_right": 12
+    },
+    "0.95": {
+     "right": 9,
+     "accepted": 9,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 9,
+     "new_right": 9
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 106,
+     "accepted": 122,
+     "lo": 0.8064453613403351,
+     "hi": 0.924812030075188,
+     "new_accepted": 34,
+     "new_right": 25
+    },
+    "0.95": {
+     "right": 36,
+     "accepted": 43,
+     "lo": 0.7209302325581395,
+     "hi": 0.9393939393939394,
+     "new_accepted": 9,
+     "new_right": 6
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 294,
+     "accepted": 327,
+     "lo": 0.8656716417910447,
+     "hi": 0.9303049482163406,
+     "new_accepted": 87,
+     "new_right": 67
+    },
+    "0.95": {
+     "right": 9,
+     "accepted": 9,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 9,
+     "new_right": 9
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 232,
+     "accepted": 253,
+     "lo": 0.8810386794122853,
+     "hi": 0.9495806462119731,
+     "new_accepted": 67,
+     "new_right": 55
+    },
+    "0.95": {
+     "right": 9,
+     "accepted": 9,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 9,
+     "new_right": 9
+    }
+   }
+  }
+ },
+ "trocrL/forms": {
+  "accuracy": 0.6367713004484304,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.42767819756073505,
+  "gap": 0.0483706120999773,
+  "aurc": {
+   "confidence": 0.18901326058967263,
+   "score": 0.1628552522202591
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 611,
+     "accepted": 812,
+     "lo": 0.7221541844686519,
+     "hi": 0.7828307464892831,
+     "new_accepted": 265,
+     "new_right": 152
+    },
+    "0.95": {
+     "right": 428,
+     "accepted": 507,
+     "lo": 0.8123751466139886,
+     "hi": 0.875,
+     "new_accepted": 124,
+     "new_right": 77
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 567,
+     "accepted": 732,
+     "lo": 0.743242761306242,
+     "hi": 0.8051779994243915,
+     "new_accepted": 229,
+     "new_right": 133
+    },
+    "0.95": {
+     "right": 341,
+     "accepted": 393,
+     "lo": 0.8324249789357704,
+     "hi": 0.9005415145645533,
+     "new_accepted": 78,
+     "new_right": 49
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 630,
+     "accepted": 804,
+     "lo": 0.7548848736808443,
+     "hi": 0.8120413595413595,
+     "new_accepted": 247,
+     "new_right": 146
+    },
+    "0.95": {
+     "right": 481,
+     "accepted": 561,
+     "lo": 0.8276480383085888,
+     "hi": 0.8849593269887672,
+     "new_accepted": 132,
+     "new_right": 84
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 586,
+     "accepted": 725,
+     "lo": 0.7792906472839005,
+     "hi": 0.8373751783166904,
+     "new_accepted": 208,
+     "new_right": 127
+    },
+    "0.95": {
+     "right": 411,
+     "accepted": 470,
+     "lo": 0.8436815414034068,
+     "hi": 0.9038482532751091,
+     "new_accepted": 97,
+     "new_right": 62
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 595,
+     "accepted": 739,
+     "lo": 0.7760969555806513,
+     "hi": 0.8337837837837838,
+     "new_accepted": 217,
+     "new_right": 133
+    },
+    "0.95": {
+     "right": 425,
+     "accepted": 486,
+     "lo": 0.8439953346855984,
+     "hi": 0.903298112144266,
+     "new_accepted": 104,
+     "new_right": 67
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 380,
+     "accepted": 430,
+     "lo": 0.851579673819161,
+     "hi": 0.9139084398583089,
+     "new_accepted": 83,
+     "new_right": 53
+    },
+    "0.95": {
+     "right": 263,
+     "accepted": 287,
+     "lo": 0.8817204301075269,
+     "hi": 0.9468093942178554,
+     "new_accepted": 51,
+     "new_right": 36
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 491,
+     "accepted": 606,
+     "lo": 0.7788940577474833,
+     "hi": 0.8411404416839199,
+     "new_accepted": 170,
+     "new_right": 99
+    },
+    "0.95": {
+     "right": 310,
+     "accepted": 353,
+     "lo": 0.8419540229885057,
+     "hi": 0.9113598655355494,
+     "new_accepted": 66,
+     "new_right": 41
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 558,
+     "accepted": 676,
+     "lo": 0.7962696716208768,
+     "hi": 0.8531980077874973,
+     "new_accepted": 180,
+     "new_right": 110
+    },
+    "0.95": {
+     "right": 372,
+     "accepted": 422,
+     "lo": 0.8488372093023255,
+     "hi": 0.912621359223301,
+     "new_accepted": 81,
+     "new_right": 51
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 523,
+     "accepted": 632,
+     "lo": 0.797145050720935,
+     "hi": 0.8564593301435407,
+     "new_accepted": 161,
+     "new_right": 94
+    },
+    "0.95": {
+     "right": 331,
+     "accepted": 369,
+     "lo": 0.8637600428682501,
+     "hi": 0.9272249448664542,
+     "new_accepted": 65,
+     "new_right": 44
+    }
+   }
+  }
+ },
+ "trocrL/exact": {
+  "accuracy": 0.6179372197309417,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.42767819756073505,
+  "gap": 0.0483706120999773,
+  "aurc": {
+   "confidence": 0.21043044870026098,
+   "score": 0.1681541675369136
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 528,
+     "accepted": 691,
+     "lo": 0.7322169771960567,
+     "hi": 0.7954545454545454,
+     "new_accepted": 209,
+     "new_right": 115
+    },
+    "0.95": {
+     "right": 341,
+     "accepted": 403,
+     "lo": 0.8099737544353538,
+     "hi": 0.8808947772657449,
+     "new_accepted": 80,
+     "new_right": 50
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 463,
+     "accepted": 583,
+     "lo": 0.7606105832775697,
+     "hi": 0.8273038264732343,
+     "new_accepted": 157,
+     "new_right": 90
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 545,
+     "accepted": 661,
+     "lo": 0.795144157814871,
+     "hi": 0.8537753991291727,
+     "new_accepted": 190,
+     "new_right": 122
+    },
+    "0.95": {
+     "right": 134,
+     "accepted": 145,
+     "lo": 0.8790309739058969,
+     "hi": 0.9642920466058763,
+     "new_accepted": 39,
+     "new_right": 36
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 484,
+     "accepted": 573,
+     "lo": 0.814235399590164,
+     "hi": 0.8738412809841382,
+     "new_accepted": 153,
+     "new_right": 102
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 530,
+     "accepted": 643,
+     "lo": 0.793793488372093,
+     "hi": 0.8539686051411715,
+     "new_accepted": 187,
+     "new_right": 119
+    },
+    "0.95": {
+     "right": 65,
+     "accepted": 65,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 22,
+     "new_right": 22
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 245,
+     "accepted": 270,
+     "lo": 0.8712091619318182,
+     "hi": 0.9414278853198312,
+     "new_accepted": 56,
+     "new_right": 43
+    },
+    "0.95": {
+     "right": 47,
+     "accepted": 47,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 15,
+     "new_right": 15
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 433,
+     "accepted": 533,
+     "lo": 0.7783882783882784,
+     "hi": 0.8448630814621133,
+     "new_accepted": 132,
+     "new_right": 78
+    },
+    "0.95": {
+     "right": 247,
+     "accepted": 287,
+     "lo": 0.8191480284656162,
+     "hi": 0.9007359957341715,
+     "new_accepted": 53,
+     "new_right": 31
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 409,
+     "accepted": 475,
+     "lo": 0.8288085864225594,
+     "hi": 0.8907572022384972,
+     "new_accepted": 113,
+     "new_right": 75
+    },
+    "0.95": {
+     "right": 80,
+     "accepted": 80,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 26,
+     "new_right": 26
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 324,
+     "accepted": 364,
+     "lo": 0.856,
+     "hi": 0.9213483146067416,
+     "new_accepted": 79,
+     "new_right": 56
+    },
+    "0.95": {
+     "right": 68,
+     "accepted": 68,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 23,
+     "new_right": 23
+    }
+   }
+  }
+ },
+ "trocrB/forms": {
+  "accuracy": 0.6233183856502242,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.4164318285257309,
+  "gap": 0.05651980250089081,
+  "aurc": {
+   "confidence": 0.19892723777426785,
+   "score": 0.1818554197472604
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 596,
+     "accepted": 793,
+     "lo": 0.7211055276381909,
+     "hi": 0.7807717917675544,
+     "new_accepted": 255,
+     "new_right": 141
+    },
+    "0.95": {
+     "right": 366,
+     "accepted": 430,
+     "lo": 0.815269597344185,
+     "hi": 0.8844342243186583,
+     "new_accepted": 95,
+     "new_right": 59
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 553,
+     "accepted": 705,
+     "lo": 0.7533412983047119,
+     "hi": 0.8135856136787838,
+     "new_accepted": 218,
+     "new_right": 125
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 630,
+     "accepted": 829,
+     "lo": 0.729794933655006,
+     "hi": 0.7887167687587856,
+     "new_accepted": 267,
+     "new_right": 153
+    },
+    "0.95": {
+     "right": 471,
+     "accepted": 572,
+     "lo": 0.7913039532865146,
+     "hi": 0.8529969034900878,
+     "new_accepted": 160,
+     "new_right": 101
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 600,
+     "accepted": 780,
+     "lo": 0.739076114689543,
+     "hi": 0.7982274439168167,
+     "new_accepted": 244,
+     "new_right": 143
+    },
+    "0.95": {
+     "right": 372,
+     "accepted": 441,
+     "lo": 0.8092239738497187,
+     "hi": 0.8766534910385614,
+     "new_accepted": 111,
+     "new_right": 72
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 598,
+     "accepted": 778,
+     "lo": 0.7384384158987858,
+     "hi": 0.7976807836239556,
+     "new_accepted": 242,
+     "new_right": 141
+    },
+    "0.95": {
+     "right": 421,
+     "accepted": 503,
+     "lo": 0.8036782427695005,
+     "hi": 0.8674463937621832,
+     "new_accepted": 133,
+     "new_right": 86
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 295,
+     "accepted": 344,
+     "lo": 0.8205128205128205,
+     "hi": 0.892128279883382,
+     "new_accepted": 77,
+     "new_right": 51
+    },
+    "0.95": {
+     "right": 201,
+     "accepted": 216,
+     "lo": 0.8936145587076437,
+     "hi": 0.9615430622009569,
+     "new_accepted": 54,
+     "new_right": 42
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 471,
+     "accepted": 564,
+     "lo": 0.8038491600181618,
+     "hi": 0.8642206391639832,
+     "new_accepted": 143,
+     "new_right": 91
+    },
+    "0.95": {
+     "right": 163,
+     "accepted": 185,
+     "lo": 0.832401427325863,
+     "hi": 0.9257142857142857,
+     "new_accepted": 41,
+     "new_right": 27
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 560,
+     "accepted": 716,
+     "lo": 0.7513592597895339,
+     "hi": 0.8115947160980417,
+     "new_accepted": 220,
+     "new_right": 131
+    },
+    "0.95": {
+     "right": 317,
+     "accepted": 370,
+     "lo": 0.8202509226364985,
+     "hi": 0.8904109589041096,
+     "new_accepted": 86,
+     "new_right": 58
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 517,
+     "accepted": 636,
+     "lo": 0.7818174682460397,
+     "hi": 0.84194465035829,
+     "new_accepted": 185,
+     "new_right": 117
+    },
+    "0.95": {
+     "right": 278,
+     "accepted": 320,
+     "lo": 0.8303557900432901,
+     "hi": 0.9041533546325878,
+     "new_accepted": 72,
+     "new_right": 49
+    }
+   }
+  }
+ },
+ "trocrB/exact": {
+  "accuracy": 0.6044843049327354,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.4164318285257309,
+  "gap": 0.05651980250089081,
+  "aurc": {
+   "confidence": 0.22405456088654493,
+   "score": 0.19282847833390132
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 514,
+     "accepted": 661,
+     "lo": 0.7459125897954396,
+     "hi": 0.8090277617119721,
+     "new_accepted": 191,
+     "new_right": 107
+    },
+    "0.95": {
+     "right": 176,
+     "accepted": 207,
+     "lo": 0.8,
+     "hi": 0.8973007623007623,
+     "new_accepted": 46,
+     "new_right": 28
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 406,
+     "accepted": 502,
+     "lo": 0.7736596650090304,
+     "hi": 0.8433747516160677,
+     "new_accepted": 117,
+     "new_right": 67
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 535,
+     "accepted": 672,
+     "lo": 0.7652435626789403,
+     "hi": 0.8266671779141104,
+     "new_accepted": 205,
+     "new_right": 129
+    },
+    "0.95": {
+     "right": 18,
+     "accepted": 20,
+     "lo": 0.75,
+     "hi": 1.0,
+     "new_accepted": 20,
+     "new_right": 18
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 429,
+     "accepted": 522,
+     "lo": 0.7896773182957393,
+     "hi": 0.854969975498874,
+     "new_accepted": 151,
+     "new_right": 101
+    },
+    "0.95": {
+     "right": 0,
+     "accepted": 0,
+     "lo": NaN,
+     "hi": NaN,
+     "new_accepted": 0,
+     "new_right": 0
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 470,
+     "accepted": 581,
+     "lo": 0.7770034843205574,
+     "hi": 0.8406779661016949,
+     "new_accepted": 171,
+     "new_right": 108
+    },
+    "0.95": {
+     "right": 9,
+     "accepted": 9,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 9,
+     "new_right": 9
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 29,
+     "accepted": 31,
+     "lo": 0.8333333333333334,
+     "hi": 1.0,
+     "new_accepted": 31,
+     "new_right": 29
+    },
+    "0.95": {
+     "right": 18,
+     "accepted": 20,
+     "lo": 0.75,
+     "hi": 1.0,
+     "new_accepted": 20,
+     "new_right": 18
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 356,
+     "accepted": 431,
+     "lo": 0.7892309470809002,
+     "hi": 0.8615041682073347,
+     "new_accepted": 95,
+     "new_right": 55
+    },
+    "0.95": {
+     "right": 5,
+     "accepted": 6,
+     "lo": 0.5,
+     "hi": 1.0,
+     "new_accepted": 4,
+     "new_right": 3
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 389,
+     "accepted": 461,
+     "lo": 0.8102678571428571,
+     "hi": 0.8765957446808511,
+     "new_accepted": 128,
+     "new_right": 90
+    },
+    "0.95": {
+     "right": 18,
+     "accepted": 20,
+     "lo": 0.75,
+     "hi": 1.0,
+     "new_accepted": 20,
+     "new_right": 18
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 303,
+     "accepted": 355,
+     "lo": 0.8164355605255801,
+     "hi": 0.8895770510554226,
+     "new_accepted": 98,
+     "new_right": 67
+    },
+    "0.95": {
+     "right": 9,
+     "accepted": 9,
+     "lo": 1.0,
+     "hi": 1.0,
+     "new_accepted": 9,
+     "new_right": 9
+    }
+   }
+  }
+ },
+ "q3vl4b/forms": {
+  "accuracy": 0.6134529147982063,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.44892859956749287,
+  "gap": 0.048291765779028564,
+  "aurc": {
+   "confidence": 0.1914045690844329,
+   "score": 0.17296212677599593
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 579,
+     "accepted": 743,
+     "lo": 0.7490091154536411,
+     "hi": 0.809212051237365,
+     "new_accepted": 209,
+     "new_right": 124
+    },
+    "0.95": {
+     "right": 360,
+     "accepted": 415,
+     "lo": 0.8341460483114446,
+     "hi": 0.8990620855175898,
+     "new_accepted": 70,
+     "new_right": 45
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 555,
+     "accepted": 690,
+     "lo": 0.775070749518633,
+     "hi": 0.834612901341916,
+     "new_accepted": 184,
+     "new_right": 115
+    },
+    "0.95": {
+     "right": 216,
+     "accepted": 243,
+     "lo": 0.847450225741988,
+     "hi": 0.9283086253369272,
+     "new_accepted": 33,
+     "new_right": 23
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 599,
+     "accepted": 786,
+     "lo": 0.7310606060606061,
+     "hi": 0.7926521163342196,
+     "new_accepted": 219,
+     "new_right": 117
+    },
+    "0.95": {
+     "right": 441,
+     "accepted": 516,
+     "lo": 0.8233056744070121,
+     "hi": 0.8851501521747506,
+     "new_accepted": 105,
+     "new_right": 68
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 568,
+     "accepted": 715,
+     "lo": 0.7636102314389167,
+     "hi": 0.8246887901046742,
+     "new_accepted": 182,
+     "new_right": 105
+    },
+    "0.95": {
+     "right": 392,
+     "accepted": 452,
+     "lo": 0.8348826686309586,
+     "hi": 0.8986493927848553,
+     "new_accepted": 88,
+     "new_right": 59
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 587,
+     "accepted": 752,
+     "lo": 0.7503089353612168,
+     "hi": 0.811055045793672,
+     "new_accepted": 202,
+     "new_right": 115
+    },
+    "0.95": {
+     "right": 408,
+     "accepted": 477,
+     "lo": 0.8223497668694232,
+     "hi": 0.8875261783329638,
+     "new_accepted": 94,
+     "new_right": 61
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 287,
+     "accepted": 311,
+     "lo": 0.8914455292584497,
+     "hi": 0.9517684887459807,
+     "new_accepted": 51,
+     "new_right": 39
+    },
+    "0.95": {
+     "right": 197,
+     "accepted": 205,
+     "lo": 0.9311887061056627,
+     "hi": 0.9856459330143541,
+     "new_accepted": 36,
+     "new_right": 30
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 481,
+     "accepted": 580,
+     "lo": 0.7986686060145841,
+     "hi": 0.8599649910233393,
+     "new_accepted": 129,
+     "new_right": 81
+    },
+    "0.95": {
+     "right": 206,
+     "accepted": 228,
+     "lo": 0.8620648604269293,
+     "hi": 0.9411764705882353,
+     "new_accepted": 32,
+     "new_right": 23
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 484,
+     "accepted": 580,
+     "lo": 0.8030284370801611,
+     "hi": 0.866089393820269,
+     "new_accepted": 132,
+     "new_right": 80
+    },
+    "0.95": {
+     "right": 304,
+     "accepted": 338,
+     "lo": 0.8654970760233918,
+     "hi": 0.9309309309309309,
+     "new_accepted": 57,
+     "new_right": 41
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 443,
+     "accepted": 524,
+     "lo": 0.8132461142279039,
+     "hi": 0.87674026547784,
+     "new_accepted": 109,
+     "new_right": 68
+    },
+    "0.95": {
+     "right": 271,
+     "accepted": 292,
+     "lo": 0.8969064110824743,
+     "hi": 0.9565217391304348,
+     "new_accepted": 47,
+     "new_right": 37
+    }
+   }
+  }
+ },
+ "q3vl4b/exact": {
+  "accuracy": 0.5937219730941704,
+  "new": 0.3865470852017937,
+  "share_estimated": 0.44892859956749287,
+  "gap": 0.048291765779028564,
+  "aurc": {
+   "confidence": 0.2112569217551355,
+   "score": 0.18904479651207837
+  },
+  "rules": {
+   "confidence": {
+    "0.9": {
+     "right": 521,
+     "accepted": 654,
+     "lo": 0.7656710443416107,
+     "hi": 0.8265838563272144,
+     "new_accepted": 163,
+     "new_right": 101
+    },
+    "0.95": {
+     "right": 277,
+     "accepted": 327,
+     "lo": 0.8066393220753365,
+     "hi": 0.885453216374269,
+     "new_accepted": 52,
+     "new_right": 33
+    }
+   },
+   "confidence, SGR bound": {
+    "0.9": {
+     "right": 468,
+     "accepted": 579,
+     "lo": 0.7754724423025527,
+     "hi": 0.840355970081182,
+     "new_accepted": 129,
+     "new_right": 78
+    },
+    "0.95": {
+     "right": 208,
+     "accepted": 242,
+     "lo": 0.8141565494039348,
+     "hi": 0.9027264922257754,
+     "new_accepted": 33,
+     "new_right": 22
+    }
+   },
+   "score": {
+    "0.9": {
+     "right": 500,
+     "accepted": 600,
+     "lo": 0.802955063301295,
+     "hi": 0.8622461525593844,
+     "new_accepted": 139,
+     "new_right": 90
+    },
+    "0.95": {
+     "right": 73,
+     "accepted": 77,
+     "lo": 0.8918918918918919,
+     "hi": 0.9883720930232558,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   },
+   "score, SGR bound": {
+    "0.9": {
+     "right": 431,
+     "accepted": 500,
+     "lo": 0.8309270817639843,
+     "hi": 0.8915687751004016,
+     "new_accepted": 106,
+     "new_right": 73
+    },
+    "0.95": {
+     "right": 59,
+     "accepted": 63,
+     "lo": 0.8688524590163934,
+     "hi": 0.9859203834115805,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   },
+   "score, covariate shift": {
+    "0.9": {
+     "right": 492,
+     "accepted": 584,
+     "lo": 0.8120909398242055,
+     "hi": 0.8712522045855379,
+     "new_accepted": 132,
+     "new_right": 88
+    },
+    "0.95": {
+     "right": 59,
+     "accepted": 63,
+     "lo": 0.8688524590163934,
+     "hi": 0.9859203834115805,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   },
+   "score, worst block": {
+    "0.9": {
+     "right": 76,
+     "accepted": 81,
+     "lo": 0.8805970149253731,
+     "hi": 0.987012987012987,
+     "new_accepted": 4,
+     "new_right": 0
+    },
+    "0.95": {
+     "right": 59,
+     "accepted": 63,
+     "lo": 0.8688524590163934,
+     "hi": 0.9859203834115805,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   },
+   "confidence, VSCA weights": {
+    "0.9": {
+     "right": 340,
+     "accepted": 404,
+     "lo": 0.8045112781954887,
+     "hi": 0.8767450126749696,
+     "new_accepted": 68,
+     "new_right": 43
+    },
+    "0.95": {
+     "right": 199,
+     "accepted": 228,
+     "lo": 0.8266653225806452,
+     "hi": 0.9145299145299145,
+     "new_accepted": 32,
+     "new_right": 22
+    }
+   },
+   "VSCA": {
+    "0.9": {
+     "right": 327,
+     "accepted": 370,
+     "lo": 0.850125968992248,
+     "hi": 0.9157608695652174,
+     "new_accepted": 76,
+     "new_right": 52
+    },
+    "0.95": {
+     "right": 71,
+     "accepted": 75,
+     "lo": 0.8888888888888888,
+     "hi": 0.9879518072289156,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   },
+   "VSCA, safe": {
+    "0.9": {
+     "right": 280,
+     "accepted": 314,
+     "lo": 0.8558551649809318,
+     "hi": 0.924658565769929,
+     "new_accepted": 64,
+     "new_right": 45
+    },
+    "0.95": {
+     "right": 67,
+     "accepted": 71,
+     "lo": 0.8823529411764706,
+     "hi": 0.9873417721518988,
+     "new_accepted": 3,
+     "new_right": 0
+    }
+   }
+  }
+ }
+}

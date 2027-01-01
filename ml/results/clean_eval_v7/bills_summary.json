@@ -1,0 +1,255 @@
+{
+  "seed": 2026,
+  "n": 240,
+  "sec_per_page": 38.77538864115874,
+  "cells": {
+    "en/clean": {
+      "n": 40,
+      "cer": 0.014287702821592394,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 1.0,
+      "amount_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "amount_true_text": 1.0,
+      "name": 0.9,
+      "name_ci95": [
+        0.7694822464406407,
+        0.9604204715925885
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 1.0,
+      "amount_plain_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 0,
+      "broken": 0,
+      "mcnemar_p": 1.0
+    },
+    "en/scan": {
+      "n": 40,
+      "cer": 0.00901598344085925,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.975,
+      "amount_ci95": [
+        0.8711863091181636,
+        0.9955731685462955
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.975,
+      "amount_plain_ci95": [
+        0.8711863091181636,
+        0.9955731685462955
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 0,
+      "broken": 0,
+      "mcnemar_p": 1.0
+    },
+    "en/photo": {
+      "n": 40,
+      "cer": 0.00610610132226888,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 1.0,
+      "amount_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 1.0,
+      "amount_plain_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 0,
+      "broken": 0,
+      "mcnemar_p": 1.0
+    },
+    "en/all": {
+      "n": 120,
+      "cer": 0.009803262528240176,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9689808331071251,
+        0.9999999999999999
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.9916666666666667,
+      "amount_ci95": [
+        0.9543037082724115,
+        0.9985274442829282
+      ],
+      "amount_true_text": 1.0,
+      "name": 0.9666666666666667,
+      "name_ci95": [
+        0.9174196619077891,
+        0.9869624489921943
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.9916666666666667,
+      "amount_plain_ci95": [
+        0.9543037082724115,
+        0.9985274442829282
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 0,
+      "broken": 0,
+      "mcnemar_p": 1.0
+    },
+    "bn/clean": {
+      "n": 40,
+      "cer": 0.051632588190064534,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.875,
+      "amount_ci95": [
+        0.7388788003201471,
+        0.9454049978360052
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.9,
+      "amount_plain_ci95": [
+        0.7694822464406407,
+        0.9604204715925885
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 1,
+      "broken": 2,
+      "mcnemar_p": 1.0
+    },
+    "bn/scan": {
+      "n": 40,
+      "cer": 0.0432679685721967,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.825,
+      "amount_ci95": [
+        0.6805000953869541,
+        0.9125458630150444
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.525,
+      "amount_plain_ci95": [
+        0.3749736199712279,
+        0.670645299905849
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 12,
+      "broken": 0,
+      "mcnemar_p": 0.00048828125
+    },
+    "bn/photo": {
+      "n": 40,
+      "cer": 0.041415472178209796,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.9,
+      "amount_ci95": [
+        0.7694822464406407,
+        0.9604204715925885
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9123783975415363,
+        1.0
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.125,
+      "amount_plain_ci95": [
+        0.05459500216399486,
+        0.26112119967985287
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 31,
+      "broken": 0,
+      "mcnemar_p": 9.313225746154785e-10
+    },
+    "bn/all": {
+      "n": 120,
+      "cer": 0.04543867631349034,
+      "hospital": 1.0,
+      "hospital_ci95": [
+        0.9689808331071251,
+        0.9999999999999999
+      ],
+      "hospital_true_text": 1.0,
+      "amount": 0.8666666666666667,
+      "amount_ci95": [
+        0.7943520335972863,
+        0.9162339106812721
+      ],
+      "amount_true_text": 1.0,
+      "name": 1.0,
+      "name_ci95": [
+        0.9689808331071251,
+        0.9999999999999999
+      ],
+      "name_true_text": 1.0,
+      "amount_plain": 0.5166666666666667,
+      "amount_plain_ci95": [
+        0.42813580344928737,
+        0.6041635576542835
+      ],
+      "amount_plain_true_text": 1.0,
+      "fixed": 44,
+      "broken": 2,
+      "mcnemar_p": 3.0752289603697136e-11
+    }
+  }
+}

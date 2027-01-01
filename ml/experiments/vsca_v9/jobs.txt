@@ -1,0 +1,20 @@
+9500 trocrB_fold0_s5 --model microsoft/trocr-base-handwritten --tag trocrB --job fold0 --seed 5 --epochs 10 --lr 3e-5 --micro 8 --read rx --save 1
+9500 trocrB_fold1_s5 --model microsoft/trocr-base-handwritten --tag trocrB --job fold1 --seed 5 --epochs 10 --lr 3e-5 --micro 8 --read rx --save 1
+9500 trocrB_fold2_s5 --model microsoft/trocr-base-handwritten --tag trocrB --job fold2 --seed 5 --epochs 10 --lr 3e-5 --micro 8 --read rx --save 1
+9500 trocrB_fold3_s5 --model microsoft/trocr-base-handwritten --tag trocrB --job fold3 --seed 5 --epochs 10 --lr 3e-5 --micro 8 --read rx --save 1
+9500 trocrB_fold4_s5 --model microsoft/trocr-base-handwritten --tag trocrB --job fold4 --seed 5 --epochs 10 --lr 3e-5 --micro 8 --read rx --save 1
+9500 ctl_fold0_s5 --init AASTHA_DIR/results/gpu/trocrB_fold0_s5_weights --tag ctl --job fold0 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx
+9500 vsc_fold0_s5 --init AASTHA_DIR/results/gpu/trocrB_fold0_s5_weights --tag vsc --job fold0 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/vsc_fold0.json
+9500 raw_fold0_s5 --init AASTHA_DIR/results/gpu/trocrB_fold0_s5_weights --tag raw --job fold0 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/raw_fold0.json
+9500 ctl_fold1_s5 --init AASTHA_DIR/results/gpu/trocrB_fold1_s5_weights --tag ctl --job fold1 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx
+9500 vsc_fold1_s5 --init AASTHA_DIR/results/gpu/trocrB_fold1_s5_weights --tag vsc --job fold1 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/vsc_fold1.json
+9500 raw_fold1_s5 --init AASTHA_DIR/results/gpu/trocrB_fold1_s5_weights --tag raw --job fold1 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/raw_fold1.json
+9500 ctl_fold2_s5 --init AASTHA_DIR/results/gpu/trocrB_fold2_s5_weights --tag ctl --job fold2 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx
+9500 vsc_fold2_s5 --init AASTHA_DIR/results/gpu/trocrB_fold2_s5_weights --tag vsc --job fold2 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/vsc_fold2.json
+9500 raw_fold2_s5 --init AASTHA_DIR/results/gpu/trocrB_fold2_s5_weights --tag raw --job fold2 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/raw_fold2.json
+9500 ctl_fold3_s5 --init AASTHA_DIR/results/gpu/trocrB_fold3_s5_weights --tag ctl --job fold3 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx
+9500 vsc_fold3_s5 --init AASTHA_DIR/results/gpu/trocrB_fold3_s5_weights --tag vsc --job fold3 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/vsc_fold3.json
+9500 raw_fold3_s5 --init AASTHA_DIR/results/gpu/trocrB_fold3_s5_weights --tag raw --job fold3 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/raw_fold3.json
+9500 ctl_fold4_s5 --init AASTHA_DIR/results/gpu/trocrB_fold4_s5_weights --tag ctl --job fold4 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx
+9500 vsc_fold4_s5 --init AASTHA_DIR/results/gpu/trocrB_fold4_s5_weights --tag vsc --job fold4 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/vsc_fold4.json
+9500 raw_fold4_s5 --init AASTHA_DIR/results/gpu/trocrB_fold4_s5_weights --tag raw --job fold4 --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --pseudo AASTHA_DIR/results/pseudo/raw_fold4.json

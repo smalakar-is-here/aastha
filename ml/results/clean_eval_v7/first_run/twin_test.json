@@ -1,0 +1,520 @@
+{
+ "links": {
+  "rules": {
+   "same_case_consistent": {
+    "n": 294,
+    "precision": 0.9966101694915255,
+    "recall": 1.0,
+    "f1": 0.99830220713073,
+    "fp": 1
+   },
+   "document_reuse": {
+    "n": 462,
+    "precision": 0.289586305278174,
+    "recall": 0.4393939393939394,
+    "f1": 0.34909716251074807,
+    "fp": 498
+   },
+   "payment_shared": {
+    "n": 684,
+    "precision": 1.0,
+    "recall": 0.9985380116959064,
+    "f1": 0.9992684711046086,
+    "fp": 0
+   },
+   "payment_redirect": {
+    "n": 528,
+    "precision": 0.7026666666666667,
+    "recall": 0.9981060606060606,
+    "f1": 0.8247261345852895,
+    "fp": 223
+   },
+   "macro_f1": 0.7928484938328441
+  },
+  "learned": {
+   "same_case_consistent": {
+    "n": 294,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "document_reuse": {
+    "n": 462,
+    "precision": 0.8358862144420132,
+    "recall": 0.8268398268398268,
+    "f1": 0.8313384113166485,
+    "fp": 75
+   },
+   "payment_shared": {
+    "n": 684,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "payment_redirect": {
+    "n": 528,
+    "precision": 0.9606741573033708,
+    "recall": 0.9715909090909091,
+    "f1": 0.9661016949152542,
+    "fp": 21
+   },
+   "macro_f1": 0.9493600265579757
+  },
+  "without_amount": {
+   "same_case_consistent": {
+    "n": 294,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "document_reuse": {
+    "n": 462,
+    "precision": 0.4831730769230769,
+    "recall": 0.43506493506493504,
+    "f1": 0.45785876993166286,
+    "fp": 215
+   },
+   "payment_shared": {
+    "n": 684,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "payment_redirect": {
+    "n": 528,
+    "precision": 0.9551401869158879,
+    "recall": 0.9678030303030303,
+    "f1": 0.9614299153339605,
+    "fp": 24
+   },
+   "macro_f1": 0.8548221713164058
+  },
+  "without_page_hashes": {
+   "same_case_consistent": {
+    "n": 294,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "document_reuse": {
+    "n": 462,
+    "precision": 0.7751479289940828,
+    "recall": 0.8506493506493507,
+    "f1": 0.8111455108359134,
+    "fp": 114
+   },
+   "payment_shared": {
+    "n": 684,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fp": 0
+   },
+   "payment_redirect": {
+    "n": 528,
+    "precision": 0.96045197740113,
+    "recall": 0.9659090909090909,
+    "f1": 0.9631728045325779,
+    "fp": 21
+   },
+   "macro_f1": 0.9435795788421228
+  }
+ },
+ "twins": {
+  "number of another campaign / shared collector": {
+   "faulty": 307,
+   "honest": 104,
+   "auroc": 0.5067130209638353,
+   "p": 0.4577114427860697,
+   "guessing_95": [
+    0.4265769857178653,
+    0.5660196379353546
+   ],
+   "single_inputs": {
+    "hospital_mismatch": 0.5050425958406415,
+    "documents_from_two_hospitals": 0.5004698070658983,
+    "amount_excess": 0.48797293911300427,
+    "amount_flag": 0.4772926584815836,
+    "no_cost_document": 0.49760398396391886,
+    "name_difference": 0.5331370583813582,
+    "name_flag": 0.5232711099974944,
+    "diagnosis_mismatch": 0.5034922325231771,
+    "p_document_reuse": 0.4873152092207466,
+    "n_document_reuse": 0.4985279378601854,
+    "p_payment_shared": 0.5407792533199699,
+    "n_payment_shared": 0.5108212227511902,
+    "p_payment_redirect": 0.46977574542721123,
+    "n_payment_redirect": 0.5
+   }
+  },
+  "re-post, other number / family appeals again with a new number": {
+   "faulty": 325,
+   "honest": 80,
+   "auroc": 0.9178974358974359,
+   "p": 0.004975124378109453,
+   "guessing_95": [
+    0.4213822115384615,
+    0.5806700320512821
+   ],
+   "single_inputs": {
+    "hospital_mismatch": 0.495,
+    "documents_from_two_hospitals": 0.49519230769230765,
+    "amount_excess": 0.5442692307692307,
+    "amount_flag": 0.5240384615384616,
+    "no_cost_document": 0.5666346153846155,
+    "name_difference": 0.4675,
+    "name_flag": 0.4650961538461539,
+    "diagnosis_mismatch": 0.504423076923077,
+    "p_document_reuse": 0.5048076923076923,
+    "n_document_reuse": 0.5276153846153846,
+    "p_payment_shared": 0.42246153846153844,
+    "n_payment_shared": 0.5,
+    "p_payment_redirect": 0.9145769230769231,
+    "n_payment_redirect": 0.5216923076923077
+   }
+  },
+  "all pages from another hospital / moved hospital": {
+   "faulty": 187,
+   "honest": 68,
+   "auroc": 0.5598196497850477,
+   "p": 0.11940298507462686,
+   "guessing_95": [
+    0.3914451609520814,
+    0.5825200534759357
+   ],
+   "single_inputs": {
+    "hospital_mismatch": 0.5,
+    "documents_from_two_hospitals": 0.5,
+    "amount_excess": 0.49382667505504874,
+    "amount_flag": 0.4879679144385027,
+    "no_cost_document": 0.5274064171122995,
+    "name_difference": 0.4628814092481912,
+    "name_flag": 0.49131016042780745,
+    "diagnosis_mismatch": 0.49933155080213903,
+    "p_document_reuse": 0.42548757470902804,
+    "n_document_reuse": 0.5,
+    "p_payment_shared": 0.4569440075495439,
+    "n_payment_shared": 0.5,
+    "p_payment_redirect": 0.46378578169235607,
+    "n_payment_redirect": 0.49799465240641716
+   }
+  },
+  "one page from another hospital / older document": {
+   "faulty": 112,
+   "honest": 214,
+   "auroc": 0.4300108477970627,
+   "p": 0.9751243781094527,
+   "guessing_95": [
+    0.43005969765242547,
+    0.5776723130841122
+   ],
+   "single_inputs": {
+    "hospital_mismatch": 0.5,
+    "documents_from_two_hospitals": 0.5537383177570093,
+    "amount_excess": 0.5187750333778371,
+    "amount_flag": 0.4951602136181576,
+    "no_cost_document": 0.4462616822429907,
+    "name_difference": 0.49624499332443267,
+    "name_flag": 0.4998331108144193,
+    "diagnosis_mismatch": 0.5108477970627504,
+    "p_document_reuse": 0.5126001335113485,
+    "n_document_reuse": 0.5021278371161548,
+    "p_payment_shared": 0.5231975967957276,
+    "n_payment_shared": 0.5,
+    "p_payment_redirect": 0.526952603471295,
+    "n_payment_redirect": 0.4976635514018692
+   }
+  },
+  "other illness / illness worded differently": {
+   "faulty": 275,
+   "honest": 60,
+   "auroc": 0.5177979797979798,
+   "p": 0.38308457711442784,
+   "guessing_95": [
+    0.3957623737373738,
+    0.5990090909090909
+   ],
+   "single_inputs": {
+    "hospital_mismatch": 0.49893939393939396,
+    "documents_from_two_hospitals": 0.5113636363636364,
+    "amount_excess": 0.5013030303030303,
+    "amount_flag": 0.5343939393939394,
+    "no_cost_document": 0.520151515151515,
+    "name_difference": 0.5063636363636363,
+    "name_flag": 0.5168181818181818,
+    "diagnosis_mismatch": 0.48424242424242425,
+    "p_document_reuse": 0.5138787878787879,
+    "n_document_reuse": 0.4887878787878788,
+    "p_payment_shared": 0.5187272727272727,
+    "n_payment_shared": 0.5,
+    "p_payment_redirect": 0.47836363636363644,
+    "n_payment_redirect": 0.5
+   }
+  }
+ },
+ "pairs": {
+  "none": {
+   "n": 440569,
+   "name_sim": [
+    0.667,
+    0.075
+   ],
+   "name_vs_other_docs": [
+    0.667,
+    0.073
+   ],
+   "same_hospital": [
+    0.0,
+    0.716
+   ],
+   "same_diagnosis": [
+    0.0,
+    0.841
+   ],
+   "same_payment": [
+    0.0,
+    1.0
+   ],
+   "both_have_payment": [
+    1.0,
+    1.0
+   ],
+   "min_doc_hamming": [
+    48.0,
+    0.054
+   ],
+   "doc_reused": [
+    0.0,
+    0.999
+   ],
+   "text_sim": [
+    0.154,
+    0.007
+   ],
+   "amount_ratio": [
+    0.5,
+    0.003
+   ],
+   "cross_source": [
+    1.0,
+    0.72
+   ],
+   "a_has_docs": [
+    1.0,
+    1.0
+   ]
+  },
+  "same_case_consistent": {
+   "n": 294,
+   "name_sim": [
+    1.0,
+    0.857
+   ],
+   "name_vs_other_docs": [
+    1.0,
+    0.762
+   ],
+   "same_hospital": [
+    1.0,
+    1.0
+   ],
+   "same_diagnosis": [
+    1.0,
+    0.997
+   ],
+   "same_payment": [
+    1.0,
+    1.0
+   ],
+   "both_have_payment": [
+    1.0,
+    1.0
+   ],
+   "min_doc_hamming": [
+    20.0,
+    0.054
+   ],
+   "doc_reused": [
+    0.0,
+    0.633
+   ],
+   "text_sim": [
+    1.0,
+    0.167
+   ],
+   "amount_ratio": [
+    0.8,
+    0.014
+   ],
+   "cross_source": [
+    1.0,
+    0.738
+   ],
+   "a_has_docs": [
+    1.0,
+    1.0
+   ]
+  },
+  "document_reuse": {
+   "n": 462,
+   "name_sim": [
+    0.333,
+    0.091
+   ],
+   "name_vs_other_docs": [
+    0.4,
+    0.097
+   ],
+   "same_hospital": [
+    1.0,
+    1.0
+   ],
+   "same_diagnosis": [
+    1.0,
+    0.998
+   ],
+   "same_payment": [
+    0.0,
+    1.0
+   ],
+   "both_have_payment": [
+    1.0,
+    1.0
+   ],
+   "min_doc_hamming": [
+    24.0,
+    0.076
+   ],
+   "doc_reused": [
+    0.0,
+    0.554
+   ],
+   "text_sim": [
+    0.148,
+    0.013
+   ],
+   "amount_ratio": [
+    1.0,
+    0.861
+   ],
+   "cross_source": [
+    1.0,
+    0.721
+   ],
+   "a_has_docs": [
+    1.0,
+    1.0
+   ]
+  },
+  "payment_shared": {
+   "n": 684,
+   "name_sim": [
+    0.4,
+    0.094
+   ],
+   "name_vs_other_docs": [
+    0.4,
+    0.088
+   ],
+   "same_hospital": [
+    0.0,
+    0.943
+   ],
+   "same_diagnosis": [
+    0.0,
+    0.86
+   ],
+   "same_payment": [
+    1.0,
+    1.0
+   ],
+   "both_have_payment": [
+    1.0,
+    1.0
+   ],
+   "min_doc_hamming": [
+    74.0,
+    0.067
+   ],
+   "doc_reused": [
+    0.0,
+    1.0
+   ],
+   "text_sim": [
+    0.143,
+    0.007
+   ],
+   "amount_ratio": [
+    0.667,
+    0.007
+   ],
+   "cross_source": [
+    1.0,
+    0.718
+   ],
+   "a_has_docs": [
+    1.0,
+    1.0
+   ]
+  },
+  "payment_redirect": {
+   "n": 528,
+   "name_sim": [
+    1.0,
+    0.919
+   ],
+   "name_vs_other_docs": [
+    1.0,
+    0.79
+   ],
+   "same_hospital": [
+    1.0,
+    1.0
+   ],
+   "same_diagnosis": [
+    1.0,
+    0.996
+   ],
+   "same_payment": [
+    0.0,
+    1.0
+   ],
+   "both_have_payment": [
+    1.0,
+    1.0
+   ],
+   "min_doc_hamming": [
+    22.0,
+    0.07
+   ],
+   "doc_reused": [
+    0.0,
+    0.561
+   ],
+   "text_sim": [
+    1.0,
+    0.384
+   ],
+   "amount_ratio": [
+    1.0,
+    0.657
+   ],
+   "cross_source": [
+    1.0,
+    0.718
+   ],
+   "a_has_docs": [
+    1.0,
+    1.0
+   ]
+  },
+  "similar_text": {
+   "n": 0
+  }
+ }
+}

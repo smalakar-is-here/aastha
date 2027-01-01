@@ -1,0 +1,42 @@
+{
+ "name": "trocrB_fold0_s5",
+ "args": {
+  "model": "microsoft/trocr-base-handwritten",
+  "tag": "trocrB",
+  "job": "fold0",
+  "out": "AASTHA_DIR/results/gpu",
+  "epochs": 10.0,
+  "lr": 3e-05,
+  "bs": 16,
+  "micro": 8,
+  "synth": 0.5,
+  "smooth": 0.1,
+  "ema": 0.999,
+  "square": 1,
+  "seed": 5,
+  "beams": 8,
+  "limit": 0,
+  "read": "rx",
+  "save": 1,
+  "init": "",
+  "pseudo": "",
+  "repeat": 2
+ },
+ "loss_end": 1.4913523197174072,
+ "minutes": 180.14560156265895,
+ "gpu": "NVIDIA H200-1-35C MIG 1g.35gb",
+ "transformers": "5.20.2",
+ "torch": "2.16.0+cu132",
+ "train_images": 6534,
+ "synthetic_per_epoch": 3267,
+ "rx": {
+  "n": 893,
+  "raw": 0.5173572228443449,
+  "views": 0.522956326987682,
+  "in_beams": 0.6730123180291153,
+  "in_candidates": 0.7010078387458006,
+  "seen": 0.8284960422163589,
+  "new": 0.28793774319066145,
+  "share_seen": 0.4244120940649496
+ }
+}

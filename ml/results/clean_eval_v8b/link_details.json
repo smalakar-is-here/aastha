@@ -1,0 +1,122 @@
+{
+ "seeds": [
+  20001,
+  20010
+ ],
+ "related_pairs": {
+  "payment_redirect": 960,
+  "payment_shared": 1037,
+  "same_case_consistent": 497,
+  "document_reuse": 758
+ },
+ "missed_by_candidate_search": {
+  "payment_redirect": 0,
+  "payment_shared": 0,
+  "same_case_consistent": 0,
+  "document_reuse": 2
+ },
+ "document_reuse_by_distance": {
+  "0-24": {
+   "n": 514,
+   "learned": 0.7568093385214008,
+   "rules": 1.0
+  },
+  "25-48": {
+   "n": 226,
+   "learned": 0.05752212389380531,
+   "rules": 0.0
+  },
+  "49-256": {
+   "n": 16,
+   "learned": 0.0,
+   "rules": 0.0
+  }
+ },
+ "payment_redirect_by_name": {
+  "same (similarity 0.9 or more)": {
+   "n": 832,
+   "learned": 0.984375,
+   "rules": 1.0
+  },
+  "0.6 to 0.9": {
+   "n": 125,
+   "learned": 0.816,
+   "rules": 0.0
+  },
+  "below 0.6": {
+   "n": 3,
+   "learned": 0.0,
+   "rules": 0.0
+  }
+ },
+ "false_reports": {
+  "learned/document_reuse": {
+   "n": 89,
+   "true_relation": {
+    "none": 87,
+    "payment_redirect": 2
+   },
+   "distance_quartiles": [
+    18.0,
+    22.0,
+    26.0
+   ],
+   "share_with_distance_22_or_more": 0.550561797752809,
+   "share_same_hospital": 0.9101123809814453,
+   "share_same_illness": 1.0,
+   "name_similarity_median": 0.0
+  },
+  "learned/payment_redirect": {
+   "n": 16,
+   "true_relation": {
+    "none": 16
+   },
+   "distance_quartiles": [
+    44.0,
+    48.0,
+    54.0
+   ],
+   "share_with_distance_22_or_more": 1.0,
+   "share_same_hospital": 1.0,
+   "share_same_illness": 1.0,
+   "name_similarity_median": 0.7799999713897705
+  },
+  "rules/document_reuse": {
+   "n": 951,
+   "true_relation": {
+    "none": 870,
+    "same_case_consistent": 17,
+    "payment_redirect": 64
+   },
+   "distance_quartiles": [
+    20.0,
+    22.0,
+    24.0
+   ],
+   "share_with_distance_22_or_more": 0.6919032597266036,
+   "share_same_hospital": 0.4879074692726135,
+   "share_same_illness": 0.5362775921821594,
+   "name_similarity_median": 0.06935486942529678
+  },
+  "rules/payment_redirect": {
+   "n": 26,
+   "true_relation": {
+    "none": 26
+   },
+   "distance_quartiles": [
+    50.0,
+    56.0,
+    72.0
+   ],
+   "share_with_distance_22_or_more": 1.0,
+   "share_same_hospital": 0.9615384340286255,
+   "share_same_illness": 1.0,
+   "name_similarity_median": 0.9535898566246033
+  }
+ },
+ "unrelated_pairs": {
+  "n": 498839,
+  "distance_24_or_less": 871,
+  "distance_10_or_less": 2
+ }
+}

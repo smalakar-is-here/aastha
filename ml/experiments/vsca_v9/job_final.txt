@@ -1,0 +1,1 @@
+9500 vsc_full_s5 --init AASTHA_DIR/checkpoints/trocrB_full_weights --tag vsc --job full --seed 5 --epochs 3 --lr 1e-5 --micro 8 --read rx --save 1 --pseudo AASTHA_DIR/results/pseudo/vsc_full.json

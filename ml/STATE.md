@@ -1,6 +1,15 @@
 # ML STATE
 
-_Last updated: 2026-12-28 (version 0.6.0 is published; the evaluated link and risk models are the default)_
+_Last updated: 2027-01-02 (version 0.6.0 is current; experiment on accepting handwritten words added)_
+
+## Experiment: accepting handwritten words when the vocabulary changes (2027-01-02, not in the service)
+- Plan, code and all results: [experiments/vsca_v9/README.md](experiments/vsca_v9/README.md), [results/vsca_v9/](results/vsca_v9/).
+- **Method (VSCA):** estimates without labels how many words of a batch the reader has never seen, and corrects the cut-off for accepting readings.
+- **Training blocks, target 90%:** the hardest block reaches 88.3% right; 68.8% with the confidence of the readers.
+- **Test words, scored once: partial success.** 48.7% accepted, 85.6% right (confidence: 81.5%). The plan had asked for 88%.
+- **Training on accepted words** helps on the training blocks (+1.4 points; +2.2 with the uncorrected score, which is the better filter), but brings no significant gain on the test images (683 instead of 675 of 1,115 words, p = 0.27).
+- 142 training labels of RxHandBD are probably wrong: [results/vsca_v9/label_check.csv](results/vsca_v9/label_check.csv), not checked by a person yet.
+- Do not use the test words of RxHandBD to choose a model.
 
 ## Version 0.6.0 (2026-12-28, current)
 - Background jobs, decisions of the verifiers, quality report and alarms, module for the Spring Boot backend, panel for the verifier page, kit for the test on real appeals. Models, rules and scores are those of 0.5.0.

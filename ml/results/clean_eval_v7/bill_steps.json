@@ -1,0 +1,242 @@
+{
+  "en/clean": {
+    "n": 40,
+    "as_read": 1.0,
+    "joined": 1.0,
+    "regroup": 1.0,
+    "full": 1.0,
+    "sum_found": 0.85,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 1.0,
+    "as_read->joined": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "regroup->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "en/scan": {
+    "n": 40,
+    "as_read": 0.975,
+    "joined": 0.975,
+    "regroup": 0.975,
+    "full": 0.975,
+    "sum_found": 0.8,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.875,
+    "as_read->joined": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "regroup->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "en/photo": {
+    "n": 40,
+    "as_read": 1.0,
+    "joined": 1.0,
+    "regroup": 1.0,
+    "full": 1.0,
+    "sum_found": 0.95,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 1.0,
+    "as_read->joined": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "regroup->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "en/all": {
+    "n": 120,
+    "as_read": 0.9916666666666667,
+    "joined": 0.9916666666666667,
+    "regroup": 0.9916666666666667,
+    "full": 0.9916666666666667,
+    "sum_found": 0.8666666666666667,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.9375,
+    "as_read->joined": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "regroup->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "bn/clean": {
+    "n": 40,
+    "as_read": 0.9,
+    "joined": 0.925,
+    "regroup": 0.725,
+    "full": 0.875,
+    "sum_found": 0.675,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.6153846153846154,
+    "as_read->joined": {
+      "fixed": 1,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 8,
+      "p": 0.0078125
+    },
+    "regroup->full": {
+      "fixed": 6,
+      "broken": 0,
+      "p": 0.03125
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 2,
+      "p": 0.5
+    }
+  },
+  "bn/scan": {
+    "n": 40,
+    "as_read": 0.525,
+    "joined": 0.825,
+    "regroup": 0.725,
+    "full": 0.825,
+    "sum_found": 0.525,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.631578947368421,
+    "as_read->joined": {
+      "fixed": 12,
+      "broken": 0,
+      "p": 0.00048828125
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 4,
+      "p": 0.125
+    },
+    "regroup->full": {
+      "fixed": 4,
+      "broken": 0,
+      "p": 0.125
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "bn/photo": {
+    "n": 40,
+    "as_read": 0.125,
+    "joined": 0.9,
+    "regroup": 0.9,
+    "full": 0.9,
+    "sum_found": 0.625,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.7333333333333333,
+    "as_read->joined": {
+      "fixed": 31,
+      "broken": 0,
+      "p": 9.313225746154785e-10
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "regroup->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 0,
+      "p": 1.0
+    }
+  },
+  "bn/all": {
+    "n": 120,
+    "as_read": 0.5166666666666667,
+    "joined": 0.8833333333333333,
+    "regroup": 0.7833333333333333,
+    "full": 0.8666666666666667,
+    "sum_found": 0.6083333333333333,
+    "exact_when_sum_found": 1.0,
+    "exact_when_not": 0.6595744680851063,
+    "as_read->joined": {
+      "fixed": 44,
+      "broken": 0,
+      "p": 1.1368683772161603e-13
+    },
+    "joined->regroup": {
+      "fixed": 0,
+      "broken": 12,
+      "p": 0.00048828125
+    },
+    "regroup->full": {
+      "fixed": 10,
+      "broken": 0,
+      "p": 0.001953125
+    },
+    "joined->full": {
+      "fixed": 0,
+      "broken": 2,
+      "p": 0.5
+    }
+  }
+}

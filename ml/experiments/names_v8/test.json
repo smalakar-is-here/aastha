@@ -1,0 +1,45 @@
+{
+ "half": "test",
+ "pairs": {
+  "same person": 3786,
+  "same family name": 2877,
+  "same first name": 2390,
+  "any other person": 3785
+ },
+ "old": {
+  "same person": {
+   "at_least_0.75": 0.9587955625990491,
+   "at_least_0.80": 0.9381933438985737
+  },
+  "same family name": {
+   "at_least_0.75": 0.10184219673270768,
+   "at_least_0.80": 0.05735140771637122
+  },
+  "same first name": {
+   "at_least_0.75": 0.1698744769874477,
+   "at_least_0.80": 0.10836820083682008
+  },
+  "any other person": {
+   "at_least_0.75": 0.002642007926023778,
+   "at_least_0.80": 0.0007926023778071334
+  }
+ },
+ "new": {
+  "same person": {
+   "at_least_0.75": 0.9907554146856841,
+   "at_least_0.80": 0.9804543053354464
+  },
+  "same family name": {
+   "at_least_0.75": 0.12547792839763644,
+   "at_least_0.80": 0.05074730622175878
+  },
+  "same first name": {
+   "at_least_0.75": 0.12887029288702928,
+   "at_least_0.80": 0.11129707112970712
+  },
+  "any other person": {
+   "at_least_0.75": 0.007926023778071334,
+   "at_least_0.80": 0.0010568031704095112
+  }
+ }
+}

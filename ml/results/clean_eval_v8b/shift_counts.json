@@ -1,0 +1,324 @@
+{
+ "p05": {
+  "campaigns": 3000,
+  "faulty": 154,
+  "xgb_mono": {
+   "faulty_flagged": 104,
+   "honest_flagged": 129,
+   "by_block": [
+    [
+     40,
+     30,
+     34
+    ],
+    [
+     38,
+     40,
+     51
+    ],
+    [
+     57,
+     45,
+     52
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 52,
+   "honest_flagged": 118,
+   "by_block": [
+    [
+     23,
+     16,
+     13
+    ],
+    [
+     43,
+     37,
+     38
+    ],
+    [
+     57,
+     45,
+     52
+    ]
+   ]
+  }
+ },
+ "p10": {
+  "campaigns": 3000,
+  "faulty": 291,
+  "xgb_mono": {
+   "faulty_flagged": 185,
+   "honest_flagged": 131,
+   "by_block": [
+    [
+     68,
+     58,
+     59
+    ],
+    [
+     43,
+     44,
+     44
+    ],
+    [
+     100,
+     96,
+     95
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 91,
+   "honest_flagged": 99,
+   "by_block": [
+    [
+     30,
+     31,
+     30
+    ],
+    [
+     31,
+     38,
+     30
+    ],
+    [
+     100,
+     96,
+     95
+    ]
+   ]
+  }
+ },
+ "p20": {
+  "campaigns": 3000,
+  "faulty": 600,
+  "xgb_mono": {
+   "faulty_flagged": 388,
+   "honest_flagged": 100,
+   "by_block": [
+    [
+     137,
+     123,
+     128
+    ],
+    [
+     32,
+     34,
+     34
+    ],
+    [
+     216,
+     192,
+     192
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 195,
+   "honest_flagged": 89,
+   "by_block": [
+    [
+     64,
+     65,
+     66
+    ],
+    [
+     28,
+     30,
+     31
+    ],
+    [
+     216,
+     192,
+     192
+    ]
+   ]
+  }
+ },
+ "n00": {
+  "campaigns": 3000,
+  "faulty": 1205,
+  "xgb_mono": {
+   "faulty_flagged": 743,
+   "honest_flagged": 13,
+   "by_block": [
+    [
+     235,
+     263,
+     245
+    ],
+    [
+     8,
+     2,
+     3
+    ],
+    [
+     414,
+     402,
+     389
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 299,
+   "honest_flagged": 33,
+   "by_block": [
+    [
+     98,
+     106,
+     95
+    ],
+    [
+     14,
+     11,
+     8
+    ],
+    [
+     414,
+     402,
+     389
+    ]
+   ]
+  }
+ },
+ "n05": {
+  "campaigns": 3000,
+  "faulty": 1154,
+  "xgb_mono": {
+   "faulty_flagged": 730,
+   "honest_flagged": 36,
+   "by_block": [
+    [
+     219,
+     255,
+     256
+    ],
+    [
+     10,
+     13,
+     13
+    ],
+    [
+     373,
+     383,
+     398
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 337,
+   "honest_flagged": 55,
+   "by_block": [
+    [
+     107,
+     126,
+     104
+    ],
+    [
+     19,
+     18,
+     18
+    ],
+    [
+     373,
+     383,
+     398
+    ]
+   ]
+  }
+ },
+ "n20": {
+  "campaigns": 3000,
+  "faulty": 1141,
+  "xgb_mono": {
+   "faulty_flagged": 769,
+   "honest_flagged": 161,
+   "by_block": [
+    [
+     259,
+     253,
+     257
+    ],
+    [
+     53,
+     59,
+     49
+    ],
+    [
+     381,
+     378,
+     382
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 456,
+   "honest_flagged": 127,
+   "by_block": [
+    [
+     142,
+     167,
+     147
+    ],
+    [
+     39,
+     46,
+     42
+    ],
+    [
+     381,
+     378,
+     382
+    ]
+   ]
+  }
+ },
+ "r00": {
+  "campaigns": 3000,
+  "faulty": 1220,
+  "xgb_mono": {
+   "faulty_flagged": 791,
+   "honest_flagged": 96,
+   "by_block": [
+    [
+     251,
+     272,
+     268
+    ],
+    [
+     32,
+     30,
+     34
+    ],
+    [
+     392,
+     421,
+     407
+    ]
+   ]
+  },
+  "noisy_or": {
+   "faulty_flagged": 408,
+   "honest_flagged": 84,
+   "by_block": [
+    [
+     137,
+     148,
+     123
+    ],
+    [
+     37,
+     20,
+     27
+    ],
+    [
+     392,
+     421,
+     407
+    ]
+   ]
+  }
+ }
+}

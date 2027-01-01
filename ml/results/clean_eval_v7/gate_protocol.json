@@ -1,0 +1,95 @@
+{
+  "created": "2026-12-25T22:38:30.711768+00:00",
+  "known_words": 446,
+  "new_words": 4017,
+  "new_share": 0.3,
+  "tuning": {
+    "raw": {
+      "score": 0.6651553766447753,
+      "known": 0.7757847533632287,
+      "new": 0.4070201643017177,
+      "right_reading_changed_to_wrong": 0.0,
+      "se_of_difference_to_best": 0.008832926186116327,
+      "setting": {}
+    },
+    "distance": {
+      "score": 0.6823394072947818,
+      "known": 0.7892376681614349,
+      "new": 0.43291013193925815,
+      "right_reading_changed_to_wrong": 0.09235474006116208,
+      "se_of_difference_to_best": 0.00797329585572693,
+      "setting": [
+        "own+med",
+        0.25,
+        0.05
+      ]
+    },
+    "confusion": {
+      "score": 0.6894377706406962,
+      "known": 0.7959641255605381,
+      "new": 0.44087627582773214,
+      "right_reading_changed_to_wrong": 0.10519877675840979,
+      "se_of_difference_to_best": 0.007822825555015527,
+      "setting": [
+        0.65,
+        "own+med",
+        0.25,
+        0.05
+      ]
+    },
+    "likelihood": {
+      "score": 0.7090139887540732,
+      "known": 0.8139013452914798,
+      "new": 0.46427682350012445,
+      "right_reading_changed_to_wrong": 0.0782874617737003,
+      "se_of_difference_to_best": 0.006361708065006551,
+      "setting": [
+        "own+med",
+        0,
+        6
+      ]
+    },
+    "learned": {
+      "score": 0.7070687247360155,
+      "known": 0.8071748878923767,
+      "new": 0.47348767737117253,
+      "right_reading_changed_to_wrong": 0.0856269113149847,
+      "se_of_difference_to_best": 0.006211483279861126,
+      "setting": [
+        "own+med"
+      ]
+    },
+    "reranker": {
+      "score": 0.7114761702227417,
+      "known": 0.8094170403587444,
+      "new": 0.4829474732387354,
+      "right_reading_changed_to_wrong": 0.072782874617737,
+      "se_of_difference_to_best": 0.0,
+      "setting": {
+        "loglik/10": 2.8543776673897026,
+        "tokens/5": -0.0070244746415225115,
+        "in_training_labels": 0.2430086133274054,
+        "log_count/3": 0.8002843025975857,
+        "in_medicine_list": 2.2094514050451664,
+        "is_reader_text": 0.3725894145137071,
+        "distance": -2.1372988218667506
+      }
+    }
+  },
+  "gold_among_candidates": {
+    "known": 0.9035874439461884,
+    "new": 0.6634304207119741
+  },
+  "best": "reranker",
+  "chosen": "likelihood",
+  "rule": "simplest gate whose score is within one standard error (paired) of the best",
+  "primary_test": "likelihood vs raw on the test words, exact match, two-sided exact McNemar; the other gates vs raw with Holm correction",
+  "tested": "likelihood",
+  "accept_cutoffs": {
+    "raw@0.9": -0.004641133668341708,
+    "raw@0.95": -0.00027,
+    "reranker@0.9": 0.9109490277883496,
+    "reranker@0.95": 0.9825353863226525
+  },
+  "script_sha256": "7e9570c90d3b68ee4186cbac024514d9221c5b255689d7de695e6dbea40db9f1"
+}

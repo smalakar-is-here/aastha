@@ -1,0 +1,42 @@
+{
+ "name": "ctl_fold0_s5",
+ "args": {
+  "model": "microsoft/trocr-large-handwritten",
+  "tag": "ctl",
+  "job": "fold0",
+  "out": "AASTHA_DIR/results/gpu",
+  "epochs": 3.0,
+  "lr": 1e-05,
+  "bs": 16,
+  "micro": 8,
+  "synth": 0.5,
+  "smooth": 0.1,
+  "ema": 0.999,
+  "square": 1,
+  "seed": 5,
+  "beams": 8,
+  "limit": 0,
+  "read": "rx",
+  "save": 0,
+  "init": "AASTHA_DIR/results/gpu/trocrB_fold0_s5_weights",
+  "pseudo": "",
+  "repeat": 2
+ },
+ "loss_end": 1.4621484279632568,
+ "minutes": 58.65402199029923,
+ "gpu": "NVIDIA H200-1-35C MIG 1g.35gb",
+ "transformers": "5.20.2",
+ "torch": "2.16.0+cu132",
+ "train_images": 6534,
+ "synthetic_per_epoch": 3267,
+ "rx": {
+  "n": 893,
+  "raw": 0.528555431131019,
+  "views": 0.5352743561030235,
+  "in_beams": 0.6685330347144457,
+  "in_candidates": 0.6931690929451287,
+  "seen": 0.8496042216358839,
+  "new": 0.2918287937743191,
+  "share_seen": 0.4244120940649496
+ }
+}
