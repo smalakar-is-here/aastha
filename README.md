@@ -1,3 +1,11 @@
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/smalakar-is-here/smalakar-is-here/main/assets/repo-aastha-dark.svg"><img alt="AASTHA: Helping people check fundraising appeals in Bangla and English" src="https://raw.githubusercontent.com/smalakar-is-here/smalakar-is-here/main/assets/repo-aastha-light.svg" width="100%"></picture>
+
+[Research profile](https://github.com/smalakar-is-here) &emsp; [Website](https://smalakar-is-here.github.io/)
+
+</div>
+
 # Project AASTHA
 
 [![Release](https://img.shields.io/github/v/release/smalakar-is-here/aastha?label=release)](https://github.com/smalakar-is-here/aastha/releases)
@@ -10,6 +18,12 @@
 UIU CSE, Software Engineering Lab, Group 7 (Team Anirban)
 
 AASTHA helps a human verifier check medical, disaster and emergency appeals in Bangla and English. The ML service reads the documents, compares them with the appeal, looks for links to other campaigns, and returns a risk level with its reasons. **It gives advice only: a person decides every case.**
+
+| At a glance | |
+|:--|:--|
+| **Purpose** | Helps a human verifier check medical, disaster and emergency appeals in Bangla and English |
+| **Measured** | Finds 66.8% of faulty campaigns at 5% false alarms, on generated campaigns. The quality on real appeals is unknown |
+| **Status** | Course project, Software Engineering Lab, UIU. ML service 0.6.0 is published |
 
 ## Start the ML service
 
